@@ -40,27 +40,27 @@ id	voice	en	jp
 003:232b	a3:3	Did you learn your hiragana?	ひらがな　おぼえたかな？
 003:2343	9e:8	Let's play again!	また　あそぼうね。
 003:2358	ad:1	It's a promise!	やくそくよ。
-003:32e7	4:8	That's the "あ" (a) row.\nWant to look at it?	そのぎょうは「あ」ぎょうだよ。\n「あ」ぎょうを　みるの？
-003:331d	12:4	That's the "か" (ka) row.\nShall we look at it?	それは　「か」ぎょうよ。\n「か」ぎょうに　するのね？
-003:3351	f:c	That's the "さ" (sa) row.\nWant to look at it?	「さ」ぎょうよ。\n「さ」ぎょうに　するの？
-003:3380	5:9	That's the "た" (ta) row.\nWant to look at it?	このぎょうは「た」ぎょうだよ。\n「た」のぎょうを　みるの？
-003:33b7	2f:9	That's the "な" (na) row.\nShall we look at it?	「な」ぎょうよ。\n「な」ぎょうを　みるの？
-003:33e6	5:a	Want to look at this row?\nIt's the "は" (ha) row.	「は」のぎょうを　みるの？\nここは「は」のぎょうよ。
-003:341a	6:6	That's the "ま" (ma) row.\nWant to look at it?	ここは　「ま」の　ぎょうだよ。\n「ま」ぎょうに　するの？
-003:3450	2f:d	That's the "や" (ya) row.\nShall we look at it?	「や」ぎょうだけど\n「や」ぎょうを　みるの？
-003:3480	1e:f	That's the "ら" (ra) row.\nWant to look at it?	「ら」ぎょうよ。\n「ら」ぎょうを　みるわね？
-003:34b0	1b:2	That's the "わ" (wa) row.\nWant to look at it?	「わ」の　ぎょうだよ。\n「わ」の　ぎょうをみる？
+003:32e7	4:8	That's the "あ" (a) line.\nWant to look at it?	そのぎょうは「あ」ぎょうだよ。\n「あ」ぎょうを　みるの？
+003:331d	12:4	That's the "か" (ka) line.\nShall we look at it?	それは　「か」ぎょうよ。\n「か」ぎょうに　するのね？
+003:3351	f:c	That's the "さ" (sa) line.\nWant to look at it?	「さ」ぎょうよ。\n「さ」ぎょうに　するの？
+003:3380	5:9	That's the "た" (ta) line.\nWant to look at it?	このぎょうは「た」ぎょうだよ。\n「た」のぎょうを　みるの？
+003:33b7	2f:9	That's the "な" (na) line.\nShall we look at it?	「な」ぎょうよ。\n「な」ぎょうを　みるの？
+003:33e6	5:a	Want to look at this line?\nIt's the "は" (ha) line.	「は」のぎょうを　みるの？\nここは「は」のぎょうよ。
+003:341a	6:6	That's the "ま" (ma) line.\nWant to look at it?	ここは　「ま」の　ぎょうだよ。\n「ま」ぎょうに　するの？
+003:3450	2f:d	That's the "や" (ya) line.\nShall we look at it?	「や」ぎょうだけど\n「や」ぎょうを　みるの？
+003:3480	1e:f	That's the "ら" (ra) line.\nWant to look at it?	「ら」ぎょうよ。\n「ら」ぎょうを　みるわね？
+003:34b0	1b:2	That's the "わ" (wa) line.\nWant to look at it?	「わ」の　ぎょうだよ。\n「わ」の　ぎょうをみる？
 003:34e2	9f:1	Want to look at this letter?	この　もじを　みるの？
-003:350b	f:a	That's the "あ" (a) row.\nWant to look at it?	そのぎょうは　「あ」ぎょうよ。\n「あ」ぎょうを　みるのね？
-003:3542	1e:7	That's the "か" (ka) row.\nWant to check it out?	それは「か」ぎょうだよ。\n「か」ぎょうに　するんだね？
-003:3577	23:3	That's the "さ" (sa) row.\nWant to look at it?	「さ」ぎょうよ。\n「さ」ぎょうに　するの？
-003:35a6	4:7	That's the "た" (ta) row.\nWant to look at it?	このぎょうは「た」のぎょうよ。\n「た」の　ぎょうを　みるのね？
-003:35df	5c:c	That's the "な" (na) row.\nWant to check it out?	「な」ぎょうだよ。\n「な」ぎょうを　みるかい？
-003:3610	6:5	Want to look at this row?\nIt's the "は" (ha) row.	「は」の　ぎょうを　みるの？\nここは　「は」の　ぎょうよ。
-003:3647	d:5	That's the "ま" (ma) row.\nWant to look at it?	ここは　「ま」の　ぎょうよ。\n「ま」ぎょうに　するの？
-003:367c	54:0	That's the "や" (ya) row.\nWant to check it out?	「や」ぎょうだけど\n「や」ぎょうを　みるかい？
-003:36ad	23:4	That's the "ら" (ra) row.\nWant to look at it?	「ら」ぎょうよ。\n「ら」ぎょうを　みるね？
-003:36dc	2e:b	That's the "わ" (wa) row.\nWant to look at it?	「わ」の　ぎょうよ。\n「わ」の　ぎょうをみる？
+003:350b	f:a	That's the "あ" (a) line.\nWant to look at it?	そのぎょうは　「あ」ぎょうよ。\n「あ」ぎょうを　みるのね？
+003:3542	1e:7	That's the "か" (ka) line.\nWant to check it out?	それは「か」ぎょうだよ。\n「か」ぎょうに　するんだね？
+003:3577	23:3	That's the "さ" (sa) line.\nWant to look at it?	「さ」ぎょうよ。\n「さ」ぎょうに　するの？
+003:35a6	4:7	That's the "た" (ta) line.\nWant to look at it?	このぎょうは「た」のぎょうよ。\n「た」の　ぎょうを　みるのね？
+003:35df	5c:c	That's the "な" (na) line.\nWant to check it out?	「な」ぎょうだよ。\n「な」ぎょうを　みるかい？
+003:3610	6:5	Want to look at this line?\nIt's the "は" (ha) line.	「は」の　ぎょうを　みるの？\nここは　「は」の　ぎょうよ。
+003:3647	d:5	That's the "ま" (ma) line.\nWant to look at it?	ここは　「ま」の　ぎょうよ。\n「ま」ぎょうに　するの？
+003:367c	54:0	That's the "や" (ya) line.\nWant to check it out?	「や」ぎょうだけど\n「や」ぎょうを　みるかい？
+003:36ad	23:4	That's the "ら" (ra) line.\nWant to look at it?	「ら」ぎょうよ。\n「ら」ぎょうを　みるね？
+003:36dc	2e:b	That's the "わ" (wa) line.\nWant to look at it?	「わ」の　ぎょうよ。\n「わ」の　ぎょうをみる？
 003:370d	93:b	You want to look\nat this letter, right?	このもじを　みるんだよね？
 003:3751	2:c	Choose with [triangle] or [square],\nthen press [circle] to pick it!	[triangle]　[square]ボタンで　えらんで\n[circle]ボタンで　きめてね。
 003:3789	17:f	The [cross] button takes you back\nto the screen before.	[cross]ボタンで　まえの　がめんに\nもどれるよ。
@@ -723,7 +723,7 @@ id	voice	en	jp
 003:a9fb	44:0	You often see them\nat shrines and temples.	じんじゃや　おてらで\nよくみかけるわね。
 003:aa3c	6f:e	"わ" (wa) as in wani (crocodile)!	わにの　わー。
 003:aa4e	68:7	It's an animal\nwith a great big mouth!	くちの　おおきな\nどうぶつだよ。
-003:aa7a	8:7	and gohan o taberu (eat a meal)!\nThat's how you use it!	ごはんをたべる　といった\nつかいかたを　するんだよ。
+003:aa7a	8:7	and gohan o taberu (eat rice)!\nThat's how you use it!	ごはんをたべる　といった\nつかいかたを　するんだよ。
 003:aab3	3c:a	and yakan (kettle)!\nThat's how you use it.	やかん　というような\nつかいかたを　するのよ。
 003:aaf5	75:a	"あ" (a) as in Ami-chan!	あみちゃんの　あー。
 003:ab0a	52:f	Ami-chan loves studying,\ndoesn't she?	あみちゃんは　おべんきょうが\nすきよね。
@@ -809,7 +809,7 @@ id	voice	en	jp
 003:b66b	5d:b	I'd love to ride a rocket\nall the way to outer space!	ろけっとに　のって\nうちゅうに　いってみたいね。
 003:b6ae	93:a	"わ" (wa) as in wataame\n(cotton candy)!	わたあめの　わー。
 003:b6c2	43:7	It's a soft, fluffy,\nyummy treat!	ふわふわして　おいしい\nおやつだよ。
-003:b6ef	17:c	and gohan o taberu (eat a meal)!\nThat's how you use it!	ごはんをたべる　といった\nつかいかたを　するんだよ。
+003:b6ef	17:c	and gohan o taberu (eat rice)!\nThat's how you use it!	ごはんをたべる　といった\nつかいかたを　するんだよ。
 003:b728	29:2	and yakan (kettle)!\nThat's how you use it!	やかん　というような\nつかいかたを　するんだよ。
 003:b80b	75:9	Thank you for playing\nwith all of the hiragana.	ひらがなを　ぜんぶ\nあそんでくれて　ありがとう。
 003:b84e	52:c	From now on, you can chat with me,\ntoo, about all sorts of things!	こんどは　わたしとも\nいろんなおしゃべりができるぞ。

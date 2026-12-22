@@ -11,11 +11,12 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Line:     `python -X utf8 tools/debug/viewer.py 202:048d [--script 1] [--rom CUE --evp EVE_M.EVP]` (any dialogue line in the game's own box; ids: `tools/evscript.py text`)
 - Marker:   `python -X utf8 tools/marker.py` -> build/marker.cue (every line shows its id); `python -X utf8 tools/boxcheck.py` = width gate (`shots` renews its proof from that disc)
 - Text:     `python -X utf8 tools/batches.py fix FILE` (id, tab, English), `check`, `chapters`; review: `tools/review.py batch|story [NAME ..]`; all of phase 6: `python -X utf8 tools/translated.py` (`stale` names the reviews a text change made old)
-- Pictures: tables in `gfx/` -> `python -X utf8 tools/gfx.py sheet OUT.png GROUP|NAME.. --zoom 2` (Japanese beside English), `check`; originals: `tools/images.py sheet`; into the archives: `tools/pictures.py`
+- Pictures: tables in `gfx/` -> `python -X utf8 tools/gfx.py sheet OUT.png GROUP|NAME.. --zoom 2` (Japanese beside English), `check`; originals: `tools/images.py sheet`; into the archives: `tools/pictures.py`; colour only: `gfx/tints/tints.tsv` (`tools/tints.py`)
 - Movies:   `gfx/movies/captions.tsv` -> `python -X utf8 tools/movies.py sheet OUT.png` (captions on their frames), `check`; drawn by `asm/movie.asm` + `tools/captions.py`; in the emulator: `sh tools/routes/movie_shots.sh` -> `work/qa/movies`
 - Save:     `python -X utf8 tools/debug/save.py make OUT.mcd --stories --stickers` (memory card with any progress; load it with `--sav OUT.mcd --route tools/routes/load.txt`)
 - QA:       `python -X utf8 tools/qa.py` (phase 8 gate, ~1 minute). After a new disc: `sh tools/routes/everything.sh 3` in the background (all emulator runs, resumable), `tools/qa.py sheets` (prints the review command), then the gate. Never wrap `tools/tour.py` or `tools/sheets.py` in `timeout`: it breaks their process pools
-- Release:  `python -X utf8 tools/release.py --version X.Y` (phase 9; patch + verify; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version X.Y --force` (phase 9; ~5 minutes: build, all gates, patch, re-apply, audit, zip in `release/`; zip README: `docs/patch/README.md`; never publish without the user). Japanese left on the disc: `tools/leftover.py`
+- Playtest: `docs/playtester-brief.md`, findings in `docs/bugs.md`; start states: `work/play/start/`, battles `work/states/event_2NN.sstate`
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths

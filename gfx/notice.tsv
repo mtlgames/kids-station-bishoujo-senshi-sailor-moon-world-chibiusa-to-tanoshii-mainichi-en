@@ -16,7 +16,7 @@ OP/12.0	-	14,38,206,20	15	notice_kid	0	when you see this mark,
 OP/12.0	-	14,58,206,20	15	notice_kid	0	never turn off the power,
 OP/12.0	-	14,78,206,20	15	notice_kid	0	press reset, or take out
 OP/12.0	-	14,98,206,20	15	notice_kid	0	the memory card!
-OP/12.0	-	156,132,160,20	16	notice_btn	0	Yes
+OP/12.0	-	156,132,160,20	16	notice_btn	0	OK
 OP/12.0	-	98,157,113,18	13	notice_head	0	For Parents
 OP/12.0	-	42,180,274,20	13	notice_par	0	While playing, when this mark is shown,
 OP/12.0	-	42,196,274,20	13	notice_par	0	do not turn off the power, press RESET,

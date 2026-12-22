@@ -1,7 +1,7 @@
 id	voice	en	jp
 210:02d7	20:7	So, what are we\ngoing to play next?	さあ　つぎは　どんな\nあそびを　するの？
 210:02f7	b:b	Let me see... Hee hee,\nwhat should we do?	そうだね…\nうふふ　なにに　しようかな。
-210:0316	20:8	Oh! There are some pigeons\nand sparrows over there.	あっ　あそこに　はと　と\nすずめが　いるね。
+210:0316	20:8	Oh! There are pigeons\nand sparrows over there.	あっ　あそこに　はと　と\nすずめが　いるね。
 210:037a	4e:8	Wow, they're so cute!	わあ　かわいいね。
 210:039b	6b:0	Look! There are pigeons\nand sparrows!	ほら　はと　と　すずめが\nいるよ。
 210:03e8	46:0	How about we count them and see\nwhich there are more of?	どっちが　おおいか\nかぞえてみようか？
@@ -33,8 +33,8 @@ id	voice	en	jp
 210:10ae	a4:6	S-so, see you later!	じゃ…じゃあね！
 210:10d8	96:6	Ah! Mako-chan!!	あっ　まこちゃん！！
 210:10ed	20:9	Well then, who should I\nplay with neeext?	じゃあ　こんどは\nだれと　あそぼうかな～。
-210:1125	20:a	Huh? Were there\nmore pigeons?	あれ？　はとの　ほうが\nおおかったかな？
-210:1151	10:d	Huh? Were there\nmore sparrows?	あれ？　すずめの　ほうが\nおおかったかな？
+210:1125	20:a	Huh? Are there really\nmore pigeons?	あれ？　はとの　ほうが\nおおかったかな？
+210:1151	10:d	Huh? Are there really\nmore sparrows?	あれ？　すずめの　ほうが\nおおかったかな？
 210:1174	8f:e	Let's count them\none more time!	もういちど\nかぞえて　みようね。
 210:1195	8:e	Which are there more of? Choose\nwith [triangle] or [square]!	[triangle]　[square]ボタンで\nおおいほうを　えらんでね。
 210:11b5	79:5	This one's a little tricky,\nso do your best!	ちょっと　むずかしいから\nがんばってね。

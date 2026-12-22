@@ -15,12 +15,12 @@ id	voice	en	jp
 227:0675	73:f	The question is,\nwhat do you say?	なんていうか\nきいてきたわ！
 227:06ad	2c:f	Umm... What was it again?	えーっと…　なんだったかな。
 227:06c6	49:6	Let's all think\nabout it together!	みんな　いっしょに\nかんがえようよ。
-227:075f	9c:e	It's "Good morning."	おはよう　だよ。
-227:077f	91:e	It's "Hello."	こんにちは　だよ。
-227:07a0	91:f	It's "Good evening."	こんばんは　だよ。
-227:07c1	8b:8	It's "Thank you."	ありがとう　だよ。
-227:07e2	98:6	It's "I'm sorry."	ごめんなさい　だよ。
-227:07fb	6:e	Choose the right greeting\nwith [triangle] or [square]!	ただしい　あいさつを\n[triangle]　[square]ボタンで　えらんでね。
+227:075f	9c:e	This card says "Good morning."	おはよう　だよ。
+227:077f	91:e	This card says "Hello."	こんにちは　だよ。
+227:07a0	91:f	This card says "Good evening."	こんばんは　だよ。
+227:07c1	8b:8	This card says "Thank you."	ありがとう　だよ。
+227:07e2	98:6	This card says "I'm sorry."	ごめんなさい　だよ。
+227:07fb	6:e	Choose the right words\nwith [triangle] or [square]!	ただしい　あいさつを\n[triangle]　[square]ボタンで　えらんでね。
 227:08b5	98:7	That's exactly right!	だいせいかいよ！
 227:08e0	7c:2	Now's your chance,\nSailor Mercury!	いまだよ！\nセーラーマーキュリー！
 227:0941	1:f	Shine Aqua\nIllusiooon!	シャイン　アクア\nイリュージョーン！
@@ -32,7 +32,7 @@ id	voice	en	jp
 227:0ab4	27:e	When we apologize, we say\n"I'm sorry," right?	あやまるときは\nごめんなさいだね。
 227:0ada	7c:3	Thank you! You saved me!	ありがとう　たすかったわ！
 227:0af2	ac:4	Hee hee hee!	えへへへへ！
-227:0b04	1d:f	Tee hee, you know all about\ngreetings now, don't you?	うふふ　あいさつは\nもう　だいじょうぶね！
+227:0b04	1d:f	Tee hee, you know just what\nto say now, don't you?	うふふ　あいさつは\nもう　だいじょうぶね！
 227:0b26	f:3	It's thanks to everyone!\nThank you for telling me!	みんなの　おかげだよ\nおしえてくれて　ありがとう！
 227:0be2	83:d	Oh, that wasn't it.	あれ　ちがったわ。
 227:0ce4	6d:0	In the morning, you say\n"Good morning"!	あさの　あいさつは\nおはようだ！
@@ -44,9 +44,9 @@ id	voice	en	jp
 227:0e1d	1:f	Shine Aqua\nIllusiooon!	シャイン　アクア\nイリュージョーン！
 227:0ea1	83:e	Farewell, Sailor Guardians!	さらばだ　セーラーせんしたち！
 227:0ee0	6d:2	Phew. That was close!	ふう　たすかったわ。
-227:0f07	14:3	I'm sorry. I got\nthe greeting wrong!	ごめんね　あいさつ\nまちがえちゃった！
-227:0f2f	1a:9	It's all right. Let's start\nlearning our greetings.	いいのよ。　これから\nあいさつを　おぼえましょう。
-227:0f5e	22:5	Yeah! Let's all do our best\nto learn them, everyone!	うん　みんなも\nがんばって　おぼえようね。
+227:0f07	14:3	I'm sorry. I got\nthe words wrong!	ごめんね　あいさつ\nまちがえちゃった！
+227:0f2f	1a:9	It's all right. Let's start\nlearning what to say.	いいのよ。　これから\nあいさつを　おぼえましょう。
+227:0f5e	22:5	Yeah! Let's all do our best\nto learn it, everyone!	うん　みんなも\nがんばって　おぼえようね。
 227:0f9c	1a:a	What do we say to greet people\nin the morning?	あさの　あいさつは\nなんていうのかな？
 227:0fc6	11:e	What do we say to greet people\nduring the day?	ひるの　あいさつは\nなんていうのかな？
 227:0ff0	f:4	What do we say to greet people\nin the evening?	よるの　あいさつは\nなんていうのかな？

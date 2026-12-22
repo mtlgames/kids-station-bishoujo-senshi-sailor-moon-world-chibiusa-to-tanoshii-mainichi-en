@@ -8,6 +8,7 @@ The dump in rom/ is checked against rom.sha1 first. Close any emulator that has 
 """
 import argparse
 import hashlib
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -74,8 +75,13 @@ def main():
         sys.exit(0 if identity() else 1)
     unpack.unpack()
     OUT.parent.mkdir(exist_ok=True)
+    last = OUT.with_suffix(".bin")
+    before = (sha1(last), last.stat()) if last.exists() else None
     image = disc.build(OUT, changes())
-    print(f"{OUT.relative_to(ROOT)}: sha1 of the .bin {sha1(image)}")
+    now = sha1(image)
+    if before and before[0] == now:  # the same disc keeps its date: tools/qa.py asks which shots are newer than it
+        os.utime(image, ns=(before[1].st_atime_ns, before[1].st_mtime_ns))
+    print(f"{OUT.relative_to(ROOT)}: sha1 of the .bin {now}{' (unchanged)' if before and before[0] == now else ''}")
 
 
 if __name__ == "__main__":

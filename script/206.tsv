@@ -5,7 +5,7 @@ id	voice	en	jp
 206:033b	20:0	(I need to go potty...\nWhere is it?)	（トイレにいきたいけど\nどこかな？）
 206:035a	45:e	(But it's a little embarrassing...)	（でもちょっとはずかしいし…）
 206:03c2	57:5	Chibiusa-chan looks like\nshe needs some help.	ちびうさちゃんが\nこまってるわよ。
-206:050d	31:7	She speaks right up and says\nshe needs to use the toilet.	トイレに　いきたいって\nちゃんと　いうのね。
+206:050d	31:7	She could speak right up and say\nshe needs to use the toilet.	トイレに　いきたいって\nちゃんと　いうのね。
 206:053b	25:a	Is it embarrassing to say\nyou need to use the toilet?	トイレに　いきたいって\nいうのは　はずかしい？
 206:056e	8:c	What should she do?\nChoose with [triangle] or [square]!	どうしたらいいか\n[triangle]　[square]ボタンで　えらんでね。
 206:05b5	25:b	Hey, Rei-chan,\nI need to use the toilet.	ねえ　レイちゃん\nトイレに　いきたいの。
@@ -24,9 +24,9 @@ id	voice	en	jp
 206:0aca	1c:1	There are lots of toilet rules,\naren't there?	トイレの　やくそくって\nいろいろ　あったでしょ。
 206:0b14	d:f	That's right. Then let's\ngo over them here.	そうね。　だったら\nここで　たしかめてみようね。
 206:0b4c	25:c	When you go to the toilet,\nwhat do you do first?	トイレに　はいったら\nまず　なにをするのかな？
-206:0bc0	9b:6	She's flushing the toilet.	みずを　ながしているわね。
-206:0be5	a8:d	She's washing her hands.	てを　あらっているわね。
-206:0c09	57:6	She's pulling down her underpants\nand sitting down.	パンツを　ぬいでから\nすわっているわね。
+206:0bc0	9b:6	This one is flushing the toilet.	みずを　ながしているわね。
+206:0be5	a8:d	This one is washing hands.	てを　あらっているわね。
+206:0c09	57:6	This one is pulling down\nthe underpants and sitting down.	パンツを　ぬいでから\nすわっているわね。
 206:0c57	37:a	Choose with\n[triangle] or [square]!	[triangle]　[square]ボタンの　なかから\nえらんでね。
 206:0c82	e:0	Choose with\n[triangle], [square] or [circle]!	[triangle]　[square]　[circle]ボタンの　なかから\nえらんでね。
 206:0cdd	18:9	That's right!\nFirst, when you go to the toilet,	そのとおり！\nまず　トイレにいったら
@@ -39,16 +39,16 @@ id	voice	en	jp
 206:0e2b	4d:f	Yeah, you have to\nflush the toilet!	うん　みずを\nながすんだよね。
 206:0e5b	8f:b	After you flush the toilet,	トイレで　みずを　ながしたら
 206:0e74	79:e	what do you do next?\nChoose the answer!	つぎに　なにを　するのか\nえらんでね。
-206:0f0f	a8:f	Now, choose one!	さあ　えらんでね。
+206:0f0f	a8:f	Now, go ahead and choose!	さあ　えらんでね。
 206:0f3d	45:f	Yes, let's wash our hands\nnice and clean.	うん　きれいに\nてを　あらおうね。
 206:0f5c	25:d	Yes, that's it! Now you know\nall about using the toilet!	うん　そうよ！\nもうトイレは　バッチリね！
 206:0f80	37:b	Hee hee...\nThank you for teaching me.	えへへ…。\nおしえてくれて　ありがとう。
 206:0fb2	25:e	There's something you need to do\nbefore you flush.	みずを　ながすまえに\nやることが　あるわよ。
 206:0fe0	2a:f	There's something you need to do\nbefore you wash your hands.	てを　あらうまえに\nやることが　あるわよ。
-206:11fe	3e:8	When you go to the toilet,\nwhat do you do?	トイレに　はいったら\nなにを　するのかな？
+206:11fe	3e:8	When you go to the toilet,\nwhat do you do first?	トイレに　はいったら\nなにを　するのかな？
 206:122b	e:1	After you wipe your bottom,\nwhat do you do next?	トイレで　おしりをふいたら\nつぎに　なにを　するのかな？
 206:125f	15:d	After you flush the toilet,\nwhat do you do next?	トイレで　みずを　ながしたら\nつぎに　なにを　するのかな？
-206:12a4	6a:a	When you go to the toilet,\nwhat do you do?	トイレに　はいったら\nなにを　するのかな？
+206:12a4	6a:a	When you go to the toilet,\nwhat do you do first?	トイレに　はいったら\nなにを　するのかな？
 206:12c6	96:3	What do you do next?	つぎは　なにをするのかな？
 206:12eb	9:a	Choose with [triangle] or [square]\nand tell me!	[triangle]　[square]ボタンの　なかから\nえらんで　おしえてね。
 206:131a	3:f	Choose with [triangle], [square]\nor [circle] and tell me!	[triangle]　[square]　[circle]ボタンの　なかから\nえらんで　おしえてね。

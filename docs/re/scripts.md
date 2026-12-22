@@ -62,3 +62,11 @@ it decides which questions they ask and how many answers they show. The battles 
 
 Debug strings show the bank names: `f[...]` is bank 14 (`f[100]` = the stage step), `p[...]` a parameter bank. Bank 11
 is saved: its variables are in `debug.md`.
+
+## When a battle comes
+
+Verified in play (playtests of 2026-12-23: 227, 230 and 231 came up by themselves once a skill was held low): command `DC`
+(EVENT.BIN 0x8007219C) at the end of a story's third event reads the save's six skills (`debug.md`, "Save"), not the story.
+Skill -20 or lower: battle 226 + skill number; else 20 or higher: 232 + skill number; else none. Each event moves its own skill (up 5
+without a mistake, down with them), so a new save sees no battle for several stories. The chapters of `docs/synopsis.md` pair
+battles with stories only for reading.

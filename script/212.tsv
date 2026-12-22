@@ -11,9 +11,9 @@ id	voice	en	jp
 212:0584	c1:2	Good morning.	おはよう。
 212:05a6	ba:3	Hello.	こんにちは。
 212:05c9	ba:4	Good evening.	こんばんは。
-212:0622	8f:f	This is a greeting\nfor the morning.	これは　あさのあいさつね。
-212:0647	90:0	This is a greeting\nfor the daytime.	これは　ひるのあいさつね。
-212:066c	89:6	This is a greeting\nfor the evening.	これは　よるのあいさつね。
+212:0622	8f:f	This one is\nthe morning greeting.	これは　あさのあいさつね。
+212:0647	90:0	This one is\nthe daytime greeting.	これは　ひるのあいさつね。
+212:066c	89:6	This one is\nthe evening greeting.	これは　よるのあいさつね。
 212:0692	1c:2	Choose with\n[triangle] or [square]!	[triangle]　[square]ボタンの　なかから\nえらんでね。
 212:06bd	8:f	Choose with\n[triangle], [square] or [circle]!	[triangle]　[square]　[circle]ボタンの　なかから\nえらんでね。
 212:0718	b2:3	Good morning!	おはよう！

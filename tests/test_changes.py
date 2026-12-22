@@ -21,6 +21,7 @@ import gfx  # noqa: E402
 import images  # noqa: E402
 import movies  # noqa: E402
 import pictures  # noqa: E402
+import tints  # noqa: E402
 import unpack  # noqa: E402
 import wordtiles  # noqa: E402
 from test_text import walk  # noqa: E402
@@ -97,7 +98,8 @@ def leaves(pack, blob):
 
 
 def test_only_the_redrawn_pictures_change(new):
-    english, seen = gfx.english(), set()
+    english, tinted, seen = gfx.english(), tints.pictures(), set()
+    assert tinted and not english.keys() & tinted.keys()
     for pack, path in images.FILES.items():
         before, after = leaves(pack, old(path)), leaves(pack, new[path])
         assert before.keys() == after.keys()
@@ -106,6 +108,10 @@ def test_only_the_redrawn_pictures_change(new):
                 assert blob.startswith(english[name]) and not any(blob[len(english[name]):]), name
                 assert dve.decode(blob)[:2] == dve.decode(before[name])[:2], f"{name}: size or palette"
                 seen.add(name)
+            elif name in tinted:  # another palette, the same pixels
+                assert blob.startswith(tinted[name]) and not any(blob[len(tinted[name]):]), name
+                (head, palette, rows), was = dve.decode(blob)[:3], dve.decode(before[name])[:3]
+                assert (head, rows) == (was[0], was[2]) and palette != was[1], name
             else:
                 assert blob == before[name], name
     assert seen == set(english)

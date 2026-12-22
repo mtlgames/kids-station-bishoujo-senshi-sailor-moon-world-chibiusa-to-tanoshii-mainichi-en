@@ -6,6 +6,7 @@ its packed bytes may be more than the original's; the archives grow, and the buf
 import archive
 import gfx
 import images
+import tints
 
 # Buffers the game allocates for a file it loads in one piece (docs/re/disc.md, "Load buffers")
 WHOLE = {"OP": 0x37000, "K_PAK": 0x8000, "M_CRD": 0x4E000, "KEIKOKU": 0x4000}
@@ -43,9 +44,9 @@ def packed(pack, slots):
 
 
 def changes(pictures=None):
-    """The changed files of the disc: path -> bytes. pictures: name -> DVE bytes, all English ones by default."""
+    """The changed files of the disc: path -> bytes. pictures: name -> DVE bytes, all English and tinted ones by default."""
     todo, out = {}, {}
-    for name, data in (gfx.english() if pictures is None else pictures).items():
+    for name, data in (gfx.english() | tints.pictures() if pictures is None else pictures).items():
         pack, slot, part = spot(name)
         todo.setdefault(pack, {}).setdefault(slot, {})[part] = data
     for pack, slots in todo.items():
