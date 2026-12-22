@@ -1,0 +1,273 @@
+id	size	bpp	bytes	group	jp	copies	note
+KEIKOKU/0.0	320x240	8	12288	notice	‥‥よいこのみんなへ‥‥ テレビゲームをするときは へやをあかるくしてテレビ からはなれてあそぼうね！	-	health notice at boot
+M_CRD/1.0	320x240	4	11487	memcard	メモリーカードの じゅんびが できていないよ。 よういしていい？ はい いいえ	-	each card: kana for children above, kanji for parents (保護者のみなさまへ) below
+M_CRD/2.0	320x240	4	10526	memcard	メモリーカードを きろくができるように じゅんびするね。	-	-
+M_CRD/4.0	320x240	4	8001	memcard	メモリーカードの じゅんびを しないよ。	-	-
+M_CRD/5.0	320x240	4	10027	memcard	メモリーカードに きろくを とっているよ。	-	-
+M_CRD/7.0	320x240	4	5844	memcard	きろくが できなかったよ。	-	-
+M_CRD/11.0	320x240	4	11928	memcard	メモリーカードを しらべているよ。	-	-
+M_CRD/12.0	320x240	4	13020	memcard	メモリーカードが はいっていないよ。 このゲームの セーブデータが はいっている メモリーカードを いれてね。	-	-
+M_CRD/13.0	320x240	4	9519	memcard	メモリーカードが こわれているよ。 (load)	-	-
+M_CRD/14.0	320x240	4	9184	memcard	セーブデータが おかしいよ！	-	-
+M_CRD/15.0	320x240	4	15918	memcard	メモリーカードの なかみが いっぱいだよ。	-	-
+M_CRD/16.0	320x240	4	8458	memcard	ロードを しているよ。	-	-
+M_CRD/18.0	320x240	4	15380	memcard	メモリーカードが はいっていないよ。 きろくを するためには １ブロックより おおくのあきがある	-	-
+M_CRD/19.0	320x240	4	9620	memcard	メモリーカードが こわれているよ。 (save)	-	-
+M_CRD/21.0	320x240	4	16012	memcard	このままでもゲームはあそべるけど データは きろくされないよ。	-	-
+M_CRD/23.0	320x240	4	8818	memcard	メモリーカードにセーブデータがないよ。 あたらしく つくる？	-	-
+M_CRD/24.0	320x240	4	9560	memcard	まえのデータに うわがきしていい？	-	-
+M_CRD/26.0	320x240	4	8640	memcard	よういしないと データがきろくできないけどいい？	-	-
+M_CRD/27.0	320x240	4	6555	memcard	きろくはとらなかったよ。	-	-
+M_CRD/28.0	320x240	4	5940	memcard	うわがきしなかったよ。	-	-
+M_CRD/31.0	320x240	4	15436	memcard	ロードができなかったよ。 ロードするときは このゲームのデータがはいっている メモリーカードを いれてね。	-	-
+M_CRD/32.0	320x240	4	13684	memcard	よういが できなかったよ。	-	-
+M_CRD/33.0	320x240	4	13540	memcard	きろくが とれなかったよ。	-	-
+M_CRD/34.0	320x240	4	13239	memcard	ロードが できなかったよ。	-	-
+M_CRD/35.0	320x240	4	5301	memcard	ロードが おわったよ。	-	-
+OP/1.0	192x48	8	5340	title	ボタンを おしてね！	-	title screen prompt
+OP/2.0	320x240	8	57113	notice	このゲームは メモリーカードを つかうと きろくを とることが できるよ。	-	memory-card notice at boot
+OP/3.0	208x152	4	4425	parents	正解／回数 現在の難易度 かず ことば かたち いろ しつけ ゲーム	-	parents' screen: results table
+OP/4.0	88x152	4	960	parents	遊ぶ時間	-	-
+OP/5.0	64x48	4	1358	parents	かんたん ふつう むずかしい	-	-
+OP/8.0	48x120	4	2620	parents	∞ 30分 60分 90分 120分	-	selected play times
+OP/9.0	48x100	4	1468	parents	∞ 30分 60分 90分 120分	-	unselected play times
+OP/12.0	320x240	8	55632	notice	ゲームちゅうに このマークがでているときは ぜったいにでんげんをきったり	-	saving-mark notice at boot
+OP/13.0	320x44	4	2940	title	© 武内直子・PNP・テレビ朝日・東映アニメーション © BANDAI 2001	-	-
+OP/14.0	88x40	8	4048	logo	セーラームーン (emblem)	-	gold emblem, stylised letters
+OP/15.0	160x72	8	6808	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち (left)	-	left half of the title logo
+OP/16.0	160x72	8	6537	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち (right)	-	right half of the title logo
+OP/17.0	288x56	8	5655	parents	△□：遊ぶ時間をえらぶ ○：遊ぶ時間を設定し、タイトル画面に戻る	-	help bar
+K_PAK/1.0	128x32	4	1146	common	はい	-	-
+K_PAK/2.0	128x32	4	1418	common	いいえ	-	-
+K_PAK/11.0	64x64	4	1306	common	お	-	one letter per image, spells おめでとう with 12-15
+K_PAK/12.0	64x64	4	1335	common	め	-	-
+K_PAK/13.0	64x64	4	968	common	で	-	-
+K_PAK/14.0	64x64	4	963	common	と	-	-
+K_PAK/15.0	64x64	4	1014	common	う	-	-
+K_PAK/16.0	96x96	4	2758	common	セーブちゅう	-	saving mark
+MINI/0.1	136x112	8	8409	menu	おはなし	-	main menu (event 000)
+MINI/0.2	116x112	8	8241	menu	ほかのあそび	-	main menu (event 000)
+MINI/0.3	116x112	8	7012	menu	シールアルバム	-	main menu (event 000)
+MINI/1.1	120x192	8	15231	menu	きれいなかだん レイちゃんのいえ	-	story select (event 001), two cards per image
+MINI/1.2	120x192	8	13695	menu	いっしょにあそぼう おかいもの	-	story select (event 001), two cards per image
+MINI/1.3	120x192	8	14843	menu	ゆうえんち おるすばん	-	story select (event 001), two cards per image
+MINI/1.4	120x192	8	15021	menu	ひかわじんじゃ デパート	-	story select (event 001), two cards per image
+MINI/1.5	120x32	4	813	menu	すすむ	-	story select (event 001), two cards per image
+MINI/1.6	76x28	4	792	menu	もどる	MINI/10.13 MINI/19.5 MINI/79.10 MINI/80.18	story select (event 001), two cards per image
+MINI/2.0	192x144	8	19699	menu	きれいなかだん	-	large story card
+MINI/3.0	192x144	8	16892	menu	レイちゃんのいえ	-	-
+MINI/4.0	192x144	8	15951	menu	いっしょにあそぼう	-	-
+MINI/5.0	192x144	8	16652	menu	おかいもの	-	-
+MINI/6.0	192x144	8	15035	menu	ゆうえんち	-	-
+MINI/7.0	192x144	8	19317	menu	おるすばん	-	-
+MINI/8.0	192x144	8	18629	menu	ひかわじんじゃ	-	-
+MINI/9.0	192x144	8	18252	menu	デパート	-	-
+MINI/10.12	76x28	4	808	menu	えらぶ	MINI/79.2	talk menu (event 002)
+MINI/12.2	152x88	8	8256	picture	た さ か あ ち し き い	-	talk topic picture: kana tiles
+MINI/14.1	152x88	8	8645	picture	おみくじ	-	talk topic pictures
+MINI/14.3	152x88	8	10339	picture	０月 ７ (にち)	-	talk topic pictures
+MINI/19.1	144x96	8	8705	menu	５０おんひょう	-	other games menu (event 006)
+MINI/19.2	144x96	8	8240	menu	おしゃべり	-	other games menu (event 006)
+MINI/19.3	144x96	8	8646	menu	ミニゲームアルバム	-	other games menu (event 006)
+MINI/19.4	144x96	8	7413	menu	おまけ	-	other games menu (event 006)
+MINI/19.6	32x120	4	949	menu	すすむ	-	other games menu (event 006)
+MINI/19.7	32x120	4	888	menu	すすむ	MINI/79.1	other games menu (event 006)
+MINI/23.0	96x96	8	3960	picture	(えほん)	-	picture-book cover, barely legible
+MINI/76.1	144x120	4	5685	kana	は ま や ら わ ん (chart, right-hand block of five columns)	MINI/77.1	hiragana chart, Chibiusa's side (event 006)
+MINI/76.2	120x120	4	4613	kana	あ か さ た な (chart)	MINI/77.2	hiragana chart, Chibiusa's side (event 006)
+MINI/76.3	192x160	4	6637	kana	は ま や ら わ ん (large tiles)	MINI/77.3	hiragana chart, Chibiusa's side (event 006)
+MINI/76.4	160x160	4	7424	kana	あ か さ た な (large tiles)	MINI/77.4	hiragana chart, Chibiusa's side (event 006)
+MINI/79.1	32x120	4	888	menu	すすむ	MINI/19.7	mini-game album (event 005)
+MINI/79.2	76x28	4	808	menu	えらぶ	MINI/10.12	mini-game album (event 005)
+MINI/79.10	76x28	4	792	menu	もどる	MINI/1.6 MINI/10.13 MINI/19.5 MINI/80.18	mini-game album (event 005)
+MINI/80.17	76x28	4	788	menu	きめる	-	sticker album (event 004)
+MINI/105.0	320x240	8	49927	picture	みくじ だいきち	-	sticker: fortune stick
+MINI/116.0	64x120	8	3751	names	タキシードかめん	-	name plate
+MINI/117.0	64x120	8	3107	names	ルナ	-	name plate
+MINI/170.4	128x64	4	1042	janken	ぐー	-	eyecatch rock-paper-scissors
+MINI/170.5	128x64	4	2067	janken	ちょき	-	eyecatch rock-paper-scissors
+MINI/170.6	128x64	4	1133	janken	ぱー	-	eyecatch rock-paper-scissors
+MINI/202.16	72x68	8	3467	story	あお	-	event 202: flower colours
+MINI/202.17	72x68	8	3503	story	あか	-	event 202: flower colours
+MINI/202.18	72x68	8	3569	story	きいろ	-	event 202: flower colours
+MINI/203.13	72x68	8	2616	story	チューリップ	-	event 203: flower names
+MINI/203.14	72x68	8	2616	story	ひまわり	-	event 203: flower names
+MINI/203.15	72x68	8	2702	story	カーネーション	-	event 203: flower names
+MINI/203.16	72x68	8	2654	story	たんぽぽ	-	event 203: flower names
+MINI/206.9	96x92	8	4458	story	トイレに いきたい という	-	event 206: manners choice
+MINI/206.10	96x92	8	4445	story	トイレの ことは いわない	-	event 206: manners choice
+MINI/207.32	208x56	4	2619	story	すた～と	-	event 207: ball game
+MINI/208.15	88x32	4	1034	story	おてほん	-	event 208: building blocks
+MINI/208.33	88x32	4	962	story	きめる	-	event 208: building blocks
+MINI/209.7	32x52	4	598	wordgame	ぼ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.8	32x52	4	605	wordgame	う	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.9	32x52	4	482	wordgame	し	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.12	32x52	4	612	wordgame	に	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.13	32x52	4	568	wordgame	ん	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.14	32x52	4	655	wordgame	ぎ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.15	32x52	4	486	wordgame	ょ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.19	96x40	4	1136	wordgame	にんぎょ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.20	96x40	4	1133	wordgame	んぎょう	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.21	96x40	4	1149	wordgame	にぎょう	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.22	32x52	4	535	wordgame	す	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.23	32x52	4	577	wordgame	い	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.24	32x52	4	614	wordgame	か	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.27	96x40	4	850	wordgame	いか	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.28	96x40	4	830	wordgame	すい	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.29	96x40	4	828	wordgame	すか	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.31	32x52	4	554	wordgame	ず	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.32	32x52	4	622	wordgame	め	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.35	96x40	4	814	wordgame	すず	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.36	96x40	4	840	wordgame	すめ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.37	96x40	4	845	wordgame	ずめ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.38	32x52	4	538	wordgame	つ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.39	32x52	4	610	wordgame	み	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.40	32x52	4	636	wordgame	き	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.43	96x40	4	855	wordgame	つき	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.44	96x40	4	892	wordgame	きみ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.45	96x40	4	825	wordgame	みつ	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.46	32x52	4	519	wordgame	く	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.47	32x52	4	626	wordgame	る	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.48	32x52	4	603	wordgame	ま	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.51	96x40	4	828	wordgame	くま	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.52	96x40	4	890	wordgame	るま	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.53	96x40	4	833	wordgame	くる	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/210.19	32x32	4	391	counters	わ	MINI/237.32	event 210: counter for birds
+MINI/210.20	32x32	4	423	counters	ば	MINI/237.33	event 210: counter for birds
+MINI/211.1	320x240	8	69221	counters	八百屋 (shop sign in the background)	-	event 211: shopping
+MINI/211.15	64x24	4	816	counters	みかん	-	event 211: shopping
+MINI/211.16	64x24	4	816	counters	りんご	-	event 211: shopping
+MINI/211.17	64x24	4	816	counters	いちご	-	event 211: shopping
+MINI/211.18	64x24	4	764	counters	メロン	-	event 211: shopping
+MINI/211.19	56x20	4	608	counters	みかん (small)	-	event 211: shopping
+MINI/211.20	56x20	4	608	counters	りんご (small)	-	event 211: shopping
+MINI/211.21	56x20	4	608	counters	いちご (small)	-	event 211: shopping
+MINI/211.22	56x20	4	608	counters	メロン (small)	-	event 211: shopping
+MINI/211.31	32x32	4	379	counters	こ	-	event 211: shopping
+MINI/211.40	20x20	4	248	counters	こ (small)	-	event 211: shopping
+MINI/211.41	80x32	4	555	counters	１こ	-	event 211: shopping
+MINI/211.42	80x32	4	680	counters	２こ	-	event 211: shopping
+MINI/211.43	80x32	4	685	counters	３こ	-	event 211: shopping
+MINI/211.44	80x32	4	635	counters	４こ	-	event 211: shopping
+MINI/211.45	80x32	4	656	counters	５こ	-	event 211: shopping
+MINI/211.46	80x32	4	673	counters	６こ	-	event 211: shopping
+MINI/211.47	80x32	4	623	counters	７こ	-	event 211: shopping
+MINI/211.48	80x32	4	687	counters	８こ	-	event 211: shopping
+MINI/211.49	80x32	4	679	counters	９こ	-	event 211: shopping
+MINI/212.12	80x72	8	3471	story	あさの あいさつ	-	event 212: greetings
+MINI/212.13	80x72	8	3419	story	ひるの あいさつ	-	event 212: greetings
+MINI/212.14	80x72	8	3425	story	よるの あいさつ	-	event 212: greetings
+MINI/212.15	128x48	8	2899	story	おはよう	-	event 212: greetings
+MINI/212.16	128x48	8	3196	story	こんにちは	-	event 212: greetings
+MINI/212.17	128x48	8	2941	story	こんばんは	-	event 212: greetings
+MINI/213.47	208x56	4	2619	story	すた～と	-	event 213: lunch box
+MINI/214.19	72x32	4	723	story	みる	-	event 214: crossing the road
+MINI/214.20	72x32	4	893	story	わたる	-	event 214: crossing the road
+MINI/217.19	88x32	4	857	story	きめる	-	event 217: colouring
+MINI/218.15	104x32	4	1169	story	かたづける	-	event 218: tidying up
+MINI/218.16	72x32	4	846	story	すてる	-	event 218: tidying up
+MINI/220.7	128x160	4	3271	story	おみくじ	-	event 220: fortune sticks
+MINI/220.8	160x96	4	2533	story	みくじ (close-up)	-	event 220: fortune sticks
+MINI/220.9	80x128	4	1433	story	しょうきち	-	event 220: fortune sticks
+MINI/220.10	80x128	4	1470	story	ちゅうきち	-	event 220: fortune sticks
+MINI/220.11	80x128	4	1411	story	だいきち	-	event 220: fortune sticks
+MINI/221.8	32x52	4	496	wordgame	く	-	event 221: riddle answers with one kana missing
+MINI/221.9	32x52	4	601	wordgame	る	-	event 221: riddle answers with one kana missing
+MINI/221.10	32x52	4	611	wordgame	ま	-	event 221: riddle answers with one kana missing
+MINI/221.11	32x52	4	597	wordgame	さ	-	event 221: riddle answers with one kana missing
+MINI/221.12	32x52	4	589	wordgame	か	-	event 221: riddle answers with one kana missing
+MINI/221.13	32x52	4	615	wordgame	な	-	event 221: riddle answers with one kana missing
+MINI/221.14	32x52	4	575	wordgame	ら	-	event 221: riddle answers with one kana missing
+MINI/221.15	32x52	4	550	wordgame	ん	-	event 221: riddle answers with one kana missing
+MINI/221.16	32x52	4	585	wordgame	ぼ	-	event 221: riddle answers with one kana missing
+MINI/221.17	32x52	4	593	wordgame	え	-	event 221: riddle answers with one kana missing
+MINI/221.18	32x52	4	613	wordgame	ぴ	-	event 221: riddle answers with one kana missing
+MINI/221.19	32x52	4	519	wordgame	つ	-	event 221: riddle answers with one kana missing
+MINI/221.20	32x52	4	625	wordgame	あ	-	event 221: riddle answers with one kana missing
+MINI/221.21	32x52	4	624	wordgame	が	-	event 221: riddle answers with one kana missing
+MINI/221.22	32x52	4	621	wordgame	お	-	event 221: riddle answers with one kana missing
+MINI/221.23	32x52	4	519	wordgame	り	-	event 221: riddle answers with one kana missing
+MINI/221.24	32x52	4	599	wordgame	ご	-	event 221: riddle answers with one kana missing
+MINI/221.26	72x36	4	662	wordgame	な	-	event 221: riddle answers with one kana missing
+MINI/221.27	72x36	4	618	wordgame	ら	-	event 221: riddle answers with one kana missing
+MINI/221.28	72x36	4	640	wordgame	え	-	event 221: riddle answers with one kana missing
+MINI/221.29	72x36	4	643	wordgame	さ	-	event 221: riddle answers with one kana missing
+MINI/221.30	72x36	4	595	wordgame	り	-	event 221: riddle answers with one kana missing
+MINI/224.27	88x32	4	962	story	きめる	-	event 224: dress-up doll
+MINI/225.6	72x68	4	1020	story	あか	-	event 225: mixing colours
+MINI/225.7	72x68	4	1087	story	あお	-	event 225: mixing colours
+MINI/225.8	72x68	4	1130	story	きいろ	-	event 225: mixing colours
+MINI/225.9	72x68	4	968	story	しろ	-	event 225: mixing colours
+MINI/227.17	88x36	4	565	counters	１つ	-	event 232: counting battle
+MINI/227.18	88x36	4	701	counters	２つ	-	event 232: counting battle
+MINI/227.19	88x36	4	740	counters	３つ	-	event 232: counting battle
+MINI/227.20	88x36	4	656	counters	４つ	-	event 232: counting battle
+MINI/227.21	88x36	4	678	counters	５つ	-	event 232: counting battle
+MINI/227.22	88x36	4	714	counters	６つ	-	event 232: counting battle
+MINI/227.23	88x36	4	645	counters	７つ	-	event 232: counting battle
+MINI/227.24	88x36	4	725	counters	８つ	-	event 232: counting battle
+MINI/227.25	88x36	4	716	counters	９つ	-	event 232: counting battle
+MINI/227.45	16x16	4	176	counters	こ	-	event 232: counting battle
+MINI/227.46	40x24	4	468	counters	ひく	-	event 232: counting battle
+MINI/229.18	160x24	4	1094	wordgame	めがね	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.22	160x24	4	1293	wordgame	あさがお	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.23	160x24	4	975	wordgame	わに	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.24	160x24	4	1218	wordgame	おにぎり	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.25	160x24	4	1182	wordgame	にわとり	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.26	160x24	4	902	wordgame	りす	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.27	160x24	4	1095	wordgame	すいか	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.28	160x24	4	1119	wordgame	すずめ	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.29	160x24	4	1467	wordgame	かすたねっと	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.30	160x24	4	1118	wordgame	めがね	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.31	160x24	4	1097	wordgame	とけい	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.32	160x24	4	952	wordgame	ねこ	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.33	160x24	4	942	wordgame	いか	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.34	160x24	4	942	wordgame	いぬ	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.35	160x24	4	1204	wordgame	ころっけ	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.36	160x24	4	1248	wordgame	かすてら	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.37	160x24	4	1334	wordgame	ぬいぐるみ	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.38	160x24	4	1248	wordgame	けしごむ	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.39	160x24	4	1160	wordgame	らくだ	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.40	160x24	4	1083	wordgame	みるく	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.41	160x24	4	1344	wordgame	むしめがね	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.42	160x24	4	964	wordgame	くま	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.43	160x24	4	1143	wordgame	くるま	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.44	160x24	4	1251	wordgame	まんぼう	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.45	160x24	4	890	wordgame	うし	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.46	160x24	4	1243	wordgame	しんごう	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.73	160x32	4	1814	wordgame	にがさない	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/229.74	160x32	4	1340	wordgame	にがす	-	event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+MINI/230.19	88x32	4	923	story	きつね	-	event 234: animal shadows
+MINI/230.20	88x32	4	917	story	うさぎ	-	event 234: animal shadows
+MINI/230.21	88x32	4	747	story	ぞう	-	event 234: animal shadows
+MINI/230.22	88x32	4	887	story	きりん	-	event 234: animal shadows
+MINI/232.17	96x92	8	3170	story	おはよう	-	event 227: greetings battle
+MINI/232.18	96x92	8	3174	story	こんにちは	-	event 227: greetings battle
+MINI/232.19	96x92	8	3120	story	こんばんは	-	event 227: greetings battle
+MINI/232.20	96x92	8	3219	story	ありがとう	-	event 227: greetings battle
+MINI/232.21	96x92	8	3224	story	ごめんなさい	-	event 227: greetings battle
+MINI/234.4	120x48	4	1869	counters	つ １２３４５６７８９	-	event 231: clock balloons
+MINI/236.20	96x92	8	4698	story	あか	-	event 229: red and blue
+MINI/236.21	96x92	8	4529	story	あお	-	event 229: red and blue
+MINI/255.0	320x240	8	50125	unused	公園と空の背景	-	placeholder art, never loaded by an event
+MINI/255.7	120x224	8	14991	unused	普通	-	placeholder art, never loaded by an event
+MINI/171.0	320x240	8	72808	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/172.0	320x240	8	56775	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/173.0	320x240	8	68413	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/174.0	320x240	8	62876	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/175.0	320x240	8	59281	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/176.0	320x240	8	66908	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/177.0	320x240	8	43925	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/178.0	320x240	8	54681	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/189.0	320x240	8	46183	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/190.0	320x240	8	47029	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/191.0	320x240	8	48166	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/192.0	320x240	8	45693	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/193.0	320x240	8	47366	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/194.0	320x240	8	48979	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/195.0	320x240	8	46147	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/196.0	320x240	8	46138	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/197.0	320x240	8	48122	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/198.0	320x240	8	46078	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/199.0	320x240	8	45766	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art
+MINI/200.0	320x240	8	47620	logo	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	eyecatch title card, logo in the art

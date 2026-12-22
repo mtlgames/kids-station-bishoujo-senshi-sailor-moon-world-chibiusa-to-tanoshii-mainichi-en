@@ -1,0 +1,346 @@
+# Lettered images found on the contact sheets of every DVE on the disc.
+# archive/entry [group] note     then one line per image: offset inside the entry (hex) = Japanese
+KEIKOKU/0 [notice] health notice at boot
+0 = ‥‥よいこのみんなへ‥‥ テレビゲームをするときは へやをあかるくしてテレビ からはなれてあそぼうね！
+M_CRD/1 [memcard] each card: kana for children above, kanji for parents (保護者のみなさまへ) below
+0 = メモリーカードの じゅんびが できていないよ。 よういしていい？ はい いいえ
+M_CRD/2 [memcard]
+0 = メモリーカードを きろくができるように じゅんびするね。
+M_CRD/4 [memcard]
+0 = メモリーカードの じゅんびを しないよ。
+M_CRD/5 [memcard]
+0 = メモリーカードに きろくを とっているよ。
+M_CRD/7 [memcard]
+0 = きろくが できなかったよ。
+M_CRD/11 [memcard]
+0 = メモリーカードを しらべているよ。
+M_CRD/12 [memcard]
+0 = メモリーカードが はいっていないよ。 このゲームの セーブデータが はいっている メモリーカードを いれてね。
+M_CRD/13 [memcard]
+0 = メモリーカードが こわれているよ。 (load)
+M_CRD/14 [memcard]
+0 = セーブデータが おかしいよ！
+M_CRD/15 [memcard]
+0 = メモリーカードの なかみが いっぱいだよ。
+M_CRD/16 [memcard]
+0 = ロードを しているよ。
+M_CRD/18 [memcard]
+0 = メモリーカードが はいっていないよ。 きろくを するためには １ブロックより おおくのあきがある
+M_CRD/19 [memcard]
+0 = メモリーカードが こわれているよ。 (save)
+M_CRD/21 [memcard]
+0 = このままでもゲームはあそべるけど データは きろくされないよ。
+M_CRD/23 [memcard]
+0 = メモリーカードにセーブデータがないよ。 あたらしく つくる？
+M_CRD/24 [memcard]
+0 = まえのデータに うわがきしていい？
+M_CRD/26 [memcard]
+0 = よういしないと データがきろくできないけどいい？
+M_CRD/27 [memcard]
+0 = きろくはとらなかったよ。
+M_CRD/28 [memcard]
+0 = うわがきしなかったよ。
+M_CRD/31 [memcard]
+0 = ロードができなかったよ。 ロードするときは このゲームのデータがはいっている メモリーカードを いれてね。
+M_CRD/32 [memcard]
+0 = よういが できなかったよ。
+M_CRD/33 [memcard]
+0 = きろくが とれなかったよ。
+M_CRD/34 [memcard]
+0 = ロードが できなかったよ。
+M_CRD/35 [memcard]
+0 = ロードが おわったよ。
+OP/1 [title] title screen prompt
+0 = ボタンを おしてね！
+OP/2 [notice] memory-card notice at boot
+0 = このゲームは メモリーカードを つかうと きろくを とることが できるよ。
+OP/3 [parents] parents' screen: results table
+0 = 正解／回数 現在の難易度 かず ことば かたち いろ しつけ ゲーム
+OP/4 [parents]
+0 = 遊ぶ時間
+OP/5 [parents]
+0 = かんたん ふつう むずかしい
+OP/8 [parents] selected play times
+0 = ∞ 30分 60分 90分 120分
+OP/9 [parents] unselected play times
+0 = ∞ 30分 60分 90分 120分
+OP/12 [notice] saving-mark notice at boot
+0 = ゲームちゅうに このマークがでているときは ぜったいにでんげんをきったり
+OP/13 [title]
+0 = © 武内直子・PNP・テレビ朝日・東映アニメーション © BANDAI 2001
+OP/14 [logo] gold emblem, stylised letters
+0 = セーラームーン (emblem)
+OP/15 [logo] left half of the title logo
+0 = 美少女戦士セーラームーンワールド ちびうさとたのしいまいにち (left)
+OP/16 [logo] right half of the title logo
+0 = 美少女戦士セーラームーンワールド ちびうさとたのしいまいにち (right)
+OP/17 [parents] help bar
+0 = △□：遊ぶ時間をえらぶ ○：遊ぶ時間を設定し、タイトル画面に戻る
+K_PAK/1 [common]
+0 = はい
+K_PAK/2 [common]
+0 = いいえ
+K_PAK/11 [common] one letter per image, spells おめでとう with 12-15
+0 = お
+K_PAK/12 [common]
+0 = め
+K_PAK/13 [common]
+0 = で
+K_PAK/14 [common]
+0 = と
+K_PAK/15 [common]
+0 = う
+K_PAK/16 [common] saving mark
+0 = セーブちゅう
+MINI/0 [menu] main menu (event 000)
+e4e8 = おはなし
+105c4 = ほかのあそび
+125f8 = シールアルバム
+MINI/1 [menu] story select (event 001), two cards per image
+abd8 = きれいなかだん レイちゃんのいえ
+e758 = いっしょにあそぼう おかいもの
+11cd8 = ゆうえんち おるすばん
+156d4 = ひかわじんじゃ デパート
+19184 = すすむ
+194b4 = もどる
+MINI/2 [menu] large story card
+0 = きれいなかだん
+MINI/3 [menu]
+0 = レイちゃんのいえ
+MINI/4 [menu]
+0 = いっしょにあそぼう
+MINI/5 [menu]
+0 = おかいもの
+MINI/6 [menu]
+0 = ゆうえんち
+MINI/7 [menu]
+0 = おるすばん
+MINI/8 [menu]
+0 = ひかわじんじゃ
+MINI/9 [menu]
+0 = デパート
+MINI/10 [menu] talk menu (event 002)
+b64c = えらぶ
+MINI/12 [picture] talk topic picture: kana tiles
+78c0 = た さ か あ ち し き い
+MINI/14 [picture] talk topic pictures
+45e8 = おみくじ
+9268 = ０月 ７ (にち)
+MINI/19 [menu] other games menu (event 006)
+e508 = ５０おんひょう
+1070c = おしゃべり
+1273c = ミニゲームアルバム
+14904 = おまけ
+16914 = すすむ
+16ccc = すすむ
+MINI/23 [picture] picture-book cover, barely legible
+18 = (えほん)
+MINI/76 [kana] hiragana chart, Chibiusa's side (event 006)
+90 = は ま や ら わ ん (chart, right-hand block of five columns)
+16c8 = あ か さ た な (chart)
+28d0 = は ま や ら わ ん (large tiles)
+42c0 = あ か さ た な (large tiles)
+MINI/79 [menu] mini-game album (event 005)
+abf8 = すすむ
+af70 = えらぶ
+21ee8 = もどる
+MINI/80 [menu] sticker album (event 004)
+22b94 = きめる
+MINI/105 [picture] sticker: fortune stick
+0 = みくじ だいきち
+MINI/116 [names] name plate
+0 = タキシードかめん
+MINI/117 [names] name plate
+0 = ルナ
+MINI/170 [janken] eyecatch rock-paper-scissors
+10e8 = ぐー
+14fc = ちょき
+1d10 = ぱー
+MINI/202 [story] event 202: flower colours
+4a878 = あお
+4b604 = あか
+4c3b4 = きいろ
+MINI/203 [story] event 203: flower names
+48c20 = チューリップ
+49658 = ひまわり
+4a090 = カーネーション
+4ab20 = たんぽぽ
+MINI/206 [story] event 206: manners choice
+35c64 = トイレに いきたい という
+36dd0 = トイレの ことは いわない
+MINI/207 [story] event 207: ball game
+3c3f4 = すた～と
+MINI/208 [story] event 208: building blocks
+2e28c = おてほん
+37ed8 = きめる
+MINI/209 [wordgame] event 209: word made of kana tiles, pick the hidden word inside it
+1f624 = ぼ
+1f87c = う
+1fadc = し
+2127c = に
+214e0 = ん
+21718 = ぎ
+219a8 = ょ
+23094 = にんぎょ
+23504 = んぎょう
+23974 = にぎょう
+23df4 = す
+2400c = い
+24250 = か
+259f4 = いか
+25d48 = すい
+26088 = すか
+265dc = ず
+26808 = め
+28254 = すず
+28584 = すめ
+288cc = ずめ
+28c1c = つ
+28e38 = み
+2909c = き
+2a81c = つき
+2ab74 = きみ
+2aef0 = みつ
+2b22c = く
+2b434 = る
+2b6a8 = ま
+2d1b0 = くま
+2d4ec = るま
+2d868 = くる
+MINI/210 [counters] event 210: counter for birds
+395e8 = わ
+39770 = ば
+MINI/211 [counters] event 211: shopping
+fb7c = 八百屋 (shop sign in the background)
+3d960 = みかん
+3dc90 = りんご
+3dfc0 = いちご
+3e2f0 = メロン
+3e5ec = みかん (small)
+3e84c = りんご (small)
+3eaac = いちご (small)
+3ed0c = メロン (small)
+3fa78 = こ
+4031c = こ (small)
+40414 = １こ
+40640 = ２こ
+408e8 = ３こ
+40b98 = ４こ
+40e14 = ５こ
+410a4 = ６こ
+41348 = ７こ
+415b8 = ８こ
+41868 = ９こ
+MINI/212 [story] event 212: greetings
+39db8 = あさの あいさつ
+3ab48 = ひるの あいさつ
+3b8a4 = よるの あいさつ
+3c608 = おはよう
+3d15c = こんにちは
+3ddd8 = こんばんは
+MINI/213 [story] event 213: lunch box
+54f50 = すた～と
+MINI/214 [story] event 214: crossing the road
+19490 = みる
+19764 = わたる
+MINI/217 [story] event 217: colouring
+2cd90 = きめる
+MINI/218 [story] event 218: tidying up
+11b80 = かたづける
+12014 = すてる
+MINI/220 [story] event 220: fortune sticks
+201f8 = おみくじ
+20ec0 = みくじ (close-up)
+218a8 = しょうきち
+21e44 = ちゅうきち
+22404 = だいきち
+MINI/221 [wordgame] event 221: riddle answers with one kana missing
+206fc = く
+208ec = る
+20b48 = ま
+20dac = さ
+21004 = か
+21254 = な
+214bc = ら
+216fc = ん
+21924 = ぼ
+21b70 = え
+21dc4 = ぴ
+2202c = つ
+22234 = あ
+224a8 = が
+22718 = お
+22988 = り
+22b90 = ご
+23128 = な
+233c0 = ら
+2362c = え
+238ac = さ
+23b30 = り
+MINI/224 [story] event 224: dress-up doll
+4a7fc = きめる
+MINI/225 [story] event 225: mixing colours
+2073c = あか
+20b38 = あお
+20f78 = きいろ
+213e4 = しろ
+MINI/227 [counters] event 232: counting battle
+2336c = １つ
+235a4 = ２つ
+23864 = ３つ
+23b48 = ４つ
+23dd8 = ５つ
+24080 = ６つ
+2434c = ７つ
+245d4 = ８つ
+248ac = ９つ
+2605c = こ
+2610c = ひく
+MINI/229 [wordgame] event 233: shiritori chain; each image is a word plate plus a strip with its last kana
+35988 = めがね
+360c4 = あさがお
+365d4 = わに
+369a4 = おにぎり
+36e68 = にわとり
+37308 = りす
+37690 = すいか
+37ad8 = すずめ
+37f38 = かすたねっと
+384f4 = めがね
+38954 = とけい
+38da0 = ねこ
+39158 = いか
+39508 = いぬ
+398b8 = ころっけ
+39d6c = かすてら
+3a24c = ぬいぐるみ
+3a784 = けしごむ
+3ac64 = らくだ
+3b0ec = みるく
+3b528 = むしめがね
+3ba68 = くま
+3be2c = くるま
+3c2a4 = まんぼう
+3c788 = うし
+3cb04 = しんごう
+3d0c8 = にがさない
+3d7e0 = にがす
+MINI/230 [story] event 234: animal shadows
+2635c = きつね
+266f8 = うさぎ
+26a90 = ぞう
+26d7c = きりん
+MINI/232 [story] event 227: greetings battle
+37bbc = おはよう
+38820 = こんにちは
+39488 = こんばんは
+3a0b8 = ありがとう
+3ad4c = ごめんなさい
+MINI/234 [counters] event 231: clock balloons
+30838 = つ １２３４５６７８９
+MINI/236 [story] event 229: red and blue
+501d8 = あか
+51434 = あお
+MINI/255 [unused] placeholder art, never loaded by an event
+48 = 公園と空の背景
+21500 = 普通
