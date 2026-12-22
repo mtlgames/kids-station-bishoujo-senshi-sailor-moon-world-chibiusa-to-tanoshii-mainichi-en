@@ -2,13 +2,13 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release (phase 8, QA in the emulator, done 2026-12-23). `build.py` makes the whole English disc: text,
-  engine, pictures, riddle tiles, movie captions.
+- **Phase:** 9. Release: done 2026-12-23, version 1.0 built and verified in `release/`, not published. `build.py` makes the
+  whole English disc: text, engine, pictures, riddle tiles, movie captions.
 - **Done:**
   - Phase 0: repo, hooks, emulator, disc tools.
   - Phase 1: formats in `docs/re/` (index: `docs/re/README.md`), proven by `python -X utf8 tools/recon/check.py`. All 45
     event scripts disassemble (`tools/evscript.py`), images decode and re-encode (`tools/dve.py`), the graphics-text
-    survey is `docs/re/graphics.tsv` (273 rows; every image on the disc was looked at, by two readers). No earlier
+    survey is `docs/re/graphics.tsv` (274 rows; every image on the disc was looked at by two readers). No earlier
     patch was found.
   - Phase 2: debug tool in `tools/debug/` (notes: `docs/re/debug.md`), proven by `python -X utf8 tools/debug/check.py`
     (3.5 minutes): 184 scenes from a cold boot, each with a state and a proof shot in `work/states`; 4 stress saves loaded
@@ -41,30 +41,36 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `tools/review.py batch` and `story` (only what changed is read again), then each with `verdicts`. Change a line with
     `python -X utf8 tools/batches.py fix FILE` (id, tab, English; it also changes the line's repeats), a picture in its
     table, then `python -X utf8 tools/gfx.py sheet OUT.png NAME`.
-  - Phase 7: everything goes in through `changes()` in `build.py`: `tools/pictures.py` (254 pictures; it refuses an entry
-    too big for the game's load buffer), `tools/wordtiles.py` (the riddles of event 221 spell English), `tools/captions.py` +
+  - Phase 7: everything goes in through `changes()` in `build.py`: `tools/pictures.py` (258 pictures; it refuses an entry
+    too big for the game's load buffer), `tools/tints.py` (green go lights, D16), `tools/wordtiles.py` (the riddles of event 221 spell English), `tools/captions.py` +
     `asm/movie.asm` (captions with fades over the movies, D15; `docs/re/disc.md`). Proven by `python -X utf8 tools/check.py`
     (18 s): lints and tests; `tests/test_changes.py` takes every changed file apart and compares the built disc with the
     dump. In the emulator: smoke; all 184 scenes, 4 saves and 3,204 lines of `tools/debug/check.py build/sailor_moon_world_en.cue`
     (which also proves that nothing writes over the captions in memory); every caption of every
     movie seen in shots (`sh tools/routes/movie_shots.sh`).
-  - Phase 8: proven by `python -X utf8 tools/qa.py` (25 s) on the disc with sha1 `b23a11fe..`: every menu, event and game
-    played by itself, 192 scenes and stress-save menus, every line drawn letter for letter as the font has it, all 273
-    lettered pictures (5 that the pixel search can't find: `docs/re/pictures_seen.tsv`), all 21 captions, 195 sheets passed
-    by the review agent. What it can't show: how the story reads in play, and wrong choices in rare orders; that is the
-    playtest of phase 9.
-- **Next:** Phase 9 (skill, `references/pipeline.md` §Release): `tools/release.py` from the skill's `assets/release.py`,
-  agent playtesters through every chapter (`docs/bugs.md`), README. Any new disc needs phase 8 again (about an hour):
+  - Phase 8: proven by `python -X utf8 tools/qa.py` (25 s), repeated on the release disc with sha1 `103ea9a8..`: every menu,
+    event and game played by itself, 192 scenes and stress-save menus, every line drawn letter for letter as the font has
+    it, all lettered pictures (those that the pixel search can't find: `docs/re/pictures_seen.tsv`), all 21 captions, 196
+    sheets passed by the review agent.
+  - Phase 9: 13 agent playtesters went through the first start, all eight stories, all twelve battles, the menus, the
+    chats with all eight characters and all 32 sticker talks; every report is fixed or ruled in `docs/bugs.md`. Proven by
+    `python -X utf8 tools/release.py --version 1.0 --force`: build, tests, smoke, no Japanese left, the phase 8 gate, patch
+    made, applied again and compared, audited for original data, zipped with `docs/patch/README.md`.
+- **Next:** nothing is open. Publishing (repo public, GitHub release with the zip) is the user's step. Player reports: GitHub
+  issues, see AGENTS.md. Any new disc needs phase 8 again (about an hour):
   `sh tools/routes/everything.sh 5` (300 MB an emulator, fewer if memory is short; it skips finished runs),
   `tools/tour.py pictures --missing`, `tools/qa.py sheets`, the review command it prints, the gate. So collect fixes before
-  building. A trial patch (`xdelta3 -9 -B` with the
+  building. The patch (`xdelta3 -9 -B` with the
   size of the disc) is 1.2 MB: the clean frames of `OP_01` are taken from the player's own disc; with a smaller `-B` they
   would end up in the patch.
 - **Open bugs:** none.
 - **Waiting on the user:** (not blocking)
+  - Publishing: the GitHub release with `release/Sailor_Moon_World_EN_v1.0.zip`, and the repo's visibility.
+  - The "go" traffic lights are tinted green to match the English (D16); the original draws them sky blue. Delete the rows
+    of `gfx/tints/tints.tsv` if you want the original colour.
+  - Not tested on a real console.
   - Check that the PCSX-Redux window in `tools/pcsx/` takes your keyboard; unattended runs only prove headless input.
   - Captions in the movies (karaoke in `DC_00.STR`, cast in `OP_01.STR`) are drawn at run time, without footage in the
     patch (D10, D15). Say so if you want them left alone.
   - The karaoke captions say what each part of the song is about, in our own words, instead of translating the lyrics of a
     commercial song (D14). The other choice is to leave the Japanese karaoke as it is.
-  - README placeholders stay until phase 9.

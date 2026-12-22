@@ -4,7 +4,7 @@ What playtesters and players reported, each fixed or ruled. Newest round last.
 
 ## Agent playtest of the release candidate, 2026-12-23 (disc sha1 b23a11fe..)
 
-Eleven playtesters (`docs/playtester-brief.md`) played the first start, every story, every battle and the menus (what
+Eleven playtesters (`docs/playtester-brief.md`; two more in the second round below) played the first start, every story, every battle and the menus (what
 they left out is under "Menus of a finished save"); sessions with shots and savestates in `work/play/`. No freeze, no leftover Japanese and no overflow was found.
 
 ### First start and hiragana chart

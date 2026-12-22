@@ -29,7 +29,7 @@ STEPS = {
     "build": PY + ["build.py"],  # keeps the file's date when nothing changed: tools/qa.py compares shots with it
     "tests": PY + ["tools/check.py"],
     "smoke": PY + ["{scripts}/emu.py", BUILT[:-3] + "cue", "--out", "work/qa/release-smoke", "--route", "tools/routes/boot.txt",
-                   "--smoke"],
+                   "--smoke", "--timeout", "1500"],  # wall clock: a busy machine needed over 5 minutes
     "jp_left": PY + ["tools/leftover.py", BUILT],  # reads the disc's packed scripts, which the skill's scanner can't
     "textcover": PY + ["tools/qa.py"],  # the whole gate of phase 8 on this disc, textcover.py among it
     "boxes": PY + ["tools/boxcheck.py"],
@@ -128,10 +128,10 @@ def make_patch(scripts, orig, built, out):
     if kind == "bps":
         cmd = PY + [f"{scripts}/bps.py", "make", str(orig), str(built), str(out)]
     else:  # -B: by default xdelta only matches within 64 MB, and a disc patch came out 994 MB instead of 8 MB
-        # -C: a deeper match search (large_look,large_step,small_look,small_chain,small_lchain,max_lazy,long_enough).
-        # At the -9 default a patch can store blocks of redrawn tilemaps and tiles inline although the original holds
-        # the same 512 bytes elsewhere, and patchaudit.py refuses it; this finds them (minutes, not seconds).
-        cmd = [xdelta(), "-f", "-e", "-9", "-B", str(max(orig.stat().st_size, 1 << 20)), "-C", "8,1,4,65536,8192,1024,1024",
+        # Without the template's "-C 8,1,4,65536,8192,1024,1024" (a search at every byte): on a 694 MB disc it needs more
+        # memory than a 16 GB PC has free and swaps for ever. patchaudit.py passes this patch; if it ever refuses one
+        # for blocks the original holds elsewhere, put -C back.
+        cmd = [xdelta(), "-f", "-e", "-9", "-B", str(max(orig.stat().st_size, 1 << 20)),
                "-s", str(orig), str(built), str(out)]
     return subprocess.run(cmd, cwd=ROOT).returncode and "patch tool failed"
 
