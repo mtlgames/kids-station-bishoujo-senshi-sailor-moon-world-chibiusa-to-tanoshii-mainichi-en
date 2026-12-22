@@ -12,7 +12,7 @@
       "phase": 1,
       "name": "Research and recon",
       "check": "python -X utf8 tools/recon/check.py",
-      "passes": false
+      "passes": true
     },
     {
       "phase": 2,
