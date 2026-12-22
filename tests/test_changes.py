@@ -98,20 +98,23 @@ def leaves(pack, blob):
 
 
 def test_only_the_redrawn_pictures_change(new):
-    english, tinted, seen = gfx.english(), tints.pictures(), set()
-    assert tinted and not english.keys() & tinted.keys()
+    english, seen = gfx.english(), set()
+    tinted = tints.pictures(english)
+    assert tinted
     for pack, path in images.FILES.items():
         before, after = leaves(pack, old(path)), leaves(pack, new[path])
         assert before.keys() == after.keys()
         for name, blob in after.items():
-            if name in english:
+            if name in tinted:  # another palette, the same pixels as the redrawn picture or the original
+                assert blob.startswith(tinted[name]) and not any(blob[len(tinted[name]):]), name
+                (head, palette, rows), was = dve.decode(blob)[:3], dve.decode(english.get(name, before[name]))[:3]
+                assert (head, rows) == (was[0], was[2]) and palette != was[1], name
+                assert dve.decode(blob)[0] == dve.decode(before[name])[0], f"{name}: size"
+                seen |= {name} & english.keys()
+            elif name in english:
                 assert blob.startswith(english[name]) and not any(blob[len(english[name]):]), name
                 assert dve.decode(blob)[:2] == dve.decode(before[name])[:2], f"{name}: size or palette"
                 seen.add(name)
-            elif name in tinted:  # another palette, the same pixels
-                assert blob.startswith(tinted[name]) and not any(blob[len(tinted[name]):]), name
-                (head, palette, rows), was = dve.decode(blob)[:3], dve.decode(before[name])[:3]
-                assert (head, rows) == (was[0], was[2]) and palette != was[1], name
             else:
                 assert blob == before[name], name
     assert seen == set(english)

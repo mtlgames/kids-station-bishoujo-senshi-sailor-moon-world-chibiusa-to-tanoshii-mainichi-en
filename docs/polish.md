@@ -5,7 +5,7 @@ a line is unticked). Fixed ones are not listed: they are in the text. None is op
 
 ## Phase 6 (2026-12-22)
 
-- [x] 004:16d2 - "You took the droopy sunflower" assumes someone speaks to Chibiusa - waived: だよね asks the other person, and the sticker lines around it are such talks; the script names no speaker.
+- [x] 004:16d2 - "You took the droopy sunflower" assumes someone speaks to Chibiusa - first waived, then fixed in phase 9: on screen Chibiusa says it herself, so it is "I moved the sunflower ...".
 - [x] 004:1cf6 - Usagi or Mamoru may be speaking - waived: the English now fits either ("That was the shopping trip with Chibiusa!"); listen to voice 7b:b in phase 8.
 - [x] 227:0b04 - "Haha", "Tee hee" or "Hee hee" for Ami's うふふ (three reviewers, three answers) - waived: "Tee hee" stays, apart from Chibiusa's "Hee hee hee!" just before it.
 - [x] exe:save_title - only "Sailor Moon World", not the full title - waived: the memory card slot has 47 bytes (`docs/re/text.md`).

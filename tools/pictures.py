@@ -46,7 +46,10 @@ def packed(pack, slots):
 def changes(pictures=None):
     """The changed files of the disc: path -> bytes. pictures: name -> DVE bytes, all English and tinted ones by default."""
     todo, out = {}, {}
-    for name, data in (gfx.english() | tints.pictures() if pictures is None else pictures).items():
+    if pictures is None:
+        english = gfx.english()
+        pictures = english | tints.pictures(english)
+    for name, data in pictures.items():
         pack, slot, part = spot(name)
         todo.setdefault(pack, {}).setdefault(slot, {})[part] = data
     for pack, slots in todo.items():

@@ -109,8 +109,9 @@ for n, text, style in ((6, "Red", "red"), (7, "Blue", "blue"), (8, "Yellow", "ye
 for n, text in ((19, "Fox"), (20, "Rabbit"), (21, "Elephant"), (22, "Giraffe")):
     add(f"230.{n}", plate(f"230.{n}", 17, 63), "14,6,68,20", 15, "plate", text)
 
-add("236.20", light("MINI/236.20", "733129", "MINI/236.18", (13, 16)), "5,22,86,42", 34, "story_light_red", "Red")
-add("236.21", light("MINI/236.21", "29626A", "MINI/236.19", (13, 71)), "5,22,86,42", 34, "story_light_green",
+# the big light's two windows are at 16,16 and 16,80
+add("236.20", light("MINI/236.20", "733129", "MINI/236.18", (16, 16)), "5,22,86,42", 34, "story_light_red", "Red")
+add("236.21", light("MINI/236.21", "29626A", "MINI/236.19", (16, 80)), "5,22,86,42", 34, "story_light_green",
     "Green")
 
 

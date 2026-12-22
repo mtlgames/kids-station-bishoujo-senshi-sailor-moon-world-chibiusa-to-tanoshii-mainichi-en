@@ -18,6 +18,7 @@ from PIL import Image
 
 import dve
 import gfx
+import tints
 
 FIT = 0.80
 PROBES = 24     # solid pixels looked at first, over all places at once
@@ -25,7 +26,8 @@ PROBES = 24     # solid pixels looked at first, over all places at once
 
 @functools.lru_cache(None)
 def pictures():
-    return gfx.english()
+    english = gfx.english()
+    return english | {n: data for n, data in tints.pictures(english).items() if n in english}
 
 
 # Pictures the game draws in pieces: x, y, w, h of each. A piece's name is the picture's, "#" and its number.

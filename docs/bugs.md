@@ -78,5 +78,25 @@ they left out is under "Menus of a finished save"); sessions with shots and save
 - [x] (fixed) 002:21e6 - "When you play them all, you can chat with Luna!" as the answer to "yes, I have" - "If you've played them
   all, ...".
 - Seen by the tester: the chats with Chibiusa, Mercury, Jupiter and Luna, all 36 pictures of the mini-game album and two of its games,
-  all 32 stickers and four of their talks. Not opened by a tester: the chats with Sailor Moon, Mars, Venus and Tuxedo Mask, and
-  the other 28 sticker talks. The tour of phase 8 plays every chat and sticker talk, and the reviewers read their text.
+  all 32 stickers and four of their talks. The chats with Sailor Moon, Mars, Venus and Tuxedo Mask and
+  the other 28 sticker talks went to two more testers (next section).
+
+## Second round, 2026-12-23 (disc sha1 842a7e2d.., with the fixes above)
+
+Two more testers opened what the first had left out: the chats with Sailor Moon, Mars, Venus and Tuxedo Mask (and Chibiusa's again),
+every question answered yes and no, and the talks of the other 28 stickers. No freeze and no overflow.
+
+- [x] (fixed) sticker `MINI/102.0` - the three crayons were still labelled in Japanese; the survey had missed the picture - "Blue",
+  "Red", "Yellow". All other stills of the archive were then looked at once more: nothing else.
+- [x] (fixed) 004:16d2, 16f6 - Chibiusa says of her own flower "You planted" - "I moved the sunflower ..., remember?"
+- [x] (fixed) 004:3722, 3c12 - the label was cut between the two names, as if Luna spoke to Usagi - "Usagi-chan, who bought some
+  fruit, / and Chibiusa-chan are on this sticker."
+- [x] (fixed) 002:2dae - praise for another skill than the one asked about - "you know what day it is?"
+- [x] (fixed) 002:2696 - "learn it" pointed at the dance - "learn the song".
+- [x] (fixed) 002:2357 - "And I thought they weren't!" - "But".
+- [x] (ruled) 002:3535, 3555 - Sailor Moon named twice in one sentence - the Japanese does so too, and it suits Tuxedo Mask.
+- [x] (fixed) card `MINI/236.21` of battle 229, found by the review of the tour's sheets - the lamp behind "Green" was restored in
+  the wrong place, ragged and half dark; it is also green now, like the lamp of the battle.
+- [x] (fixed) 004:1ac6 - Makoto says of the day in her own room "You played with blocks" - "We played ..., remember?" (all other
+  "you" of the sticker talks were checked against who speaks).
+- [x] (fixed) 003:a025, a7c3 - "I wonder ..." ended in a question mark.

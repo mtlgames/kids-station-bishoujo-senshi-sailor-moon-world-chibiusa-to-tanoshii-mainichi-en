@@ -59,8 +59,9 @@ EXTRA = [
          *(("talk", f"with{who}_{n}", ["KEYS={'circle'}", "LIMIT=14000", EVERY, f"FORCE={{{{0x14, 0x6A, {who}}}}}"])
            for who in (2, 3) for n in (1, 4, 7, 10)),
          *(("stickers", f"page{n}", ["KEYS={'circle','right','right','down'}"]) for n in (4, 7, 10)),
-         # f[0B] page and f[0A] place in the album: the fortune stick
-         ("stickers", "fortune1", ["KEYS={'circle'}", "LIMIT=5000", "FORCE={{0x14, 0x0B, 3}, {0x14, 0x0A, 0}}"])]
+         # f[0B] page and f[0A] place in the album: the fortune stick, the crayons
+         ("stickers", "fortune1", ["KEYS={'circle'}", "LIMIT=5000", "FORCE={{0x14, 0x0B, 3}, {0x14, 0x0A, 0}}"]),
+         ("stickers", "crayons1", ["KEYS={'circle'}", "LIMIT=5000", "FORCE={{0x14, 0x0B, 2}, {0x14, 0x0A, 5}}"])]
 FOUND = ROOT / "work/qa/pictures.tsv"
 
 

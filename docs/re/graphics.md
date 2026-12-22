@@ -7,7 +7,8 @@ never in the TSV.
 **How complete it is.** Every still on the disc is a DVE image (all 1,607 parts of `MINI.CHM` and every entry of the
 other archives start with the magic), and all 1,668 were decoded and looked at on contact sheets. The font is the only
 other thing that draws characters. So a Japanese element on screen is a dialogue line, a row in the TSV, or a movie.
-The sheets were also read by a second reviewer (`tools/recon/survey_review.sh`). Most of
+The sheets were also read by a second reviewer (`tools/recon/survey_review.sh`). Both missed the
+crayons on sticker `MINI/102.0`, which a playtester found in phase 9; a third look at every other still of `MINI.CHM` then found nothing more. Most of
 the screens can now be reached with the warp (`debug.md`); phase 8 checks each row on screen.
 
 ## Movies (STR, 320x240)

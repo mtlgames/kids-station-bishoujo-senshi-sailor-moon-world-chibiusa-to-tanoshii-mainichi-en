@@ -16,6 +16,7 @@ gfx/<group>.tsv, one row a step, steps of a picture in file order, columns:
            empty:x,y,w,h     transparent
            mask:x,y,w,h:RRGGBB,RRGGBB:N   only pixels within 60 of these colours, grown by N pixels, filled from the
                              rest of the rectangle; "title" and "plate" stand for the colours of those letterings
+           tilt:x,y,w,h,T:RRGGBB,RRGGBB:N the same in a rectangle turned by T degrees (as in "turn"); x,y is its middle
            paste:NAME:sx,sy,w,h:x,y       a piece of another original (a button icon, an empty plate)
   box    x,y,w,h the text may take, outline included; "-" = no text
   size   letter height class: the font size in pixels, never changed; a long text is condensed, down to 62%
@@ -171,11 +172,31 @@ SIDES = {"fill":((0, 1), (0, -1), (1, 0), (-1, 0)), "rows": ((0, 1), (0, -1)), "
 SIDES["mask"] = SIDES["fill"] + ((1, 1), (1, -1), (-1, 1), (-1, -1))
 
 
+def inked(part, colours, by):
+    """Where the part has one of the colours (or nearly), grown by `by` pixels."""
+    near = np.zeros(part.shape[:2], bool)
+    for c in INKS.get(colours, colours).split(","):
+        near |= (np.abs(part[:, :, :3] - colour(c)).sum(axis=2) <= 60) & (part[:, :, 3] > 0)
+    return np.array(Image.fromarray(near).convert("L").filter(ImageFilter.MaxFilter(2 * by + 1))) > 0
+
+
 def clear(im, step):
     how, *args = step.split(":")
     if how == "paste":
         (sx, sy, w, h), (x, y) = numbers(args[1], 4), numbers(args[2], 2)
         im[y:y + h, x:x + w] = np.array(images.original(args[0]))[sy:sy + h, sx:sx + w]
+        return im
+    if how == "tilt":
+        x, y, w, h, turn = numbers(args[0], 5)
+        across, down = np.meshgrid(np.arange(im.shape[1]) - x, np.arange(im.shape[0]) - y)
+        c, s = math.cos(math.radians(-turn)), math.sin(math.radians(-turn))
+        inside = (np.abs(across * c + down * s) <= w / 2) & (np.abs(down * c - across * s) <= h / 2)
+        if inside[0].any() or inside[-1].any() or inside[:, 0].any() or inside[:, -1].any():
+            raise Bad(f"{step}: outside the picture")
+        hole = inked(im, args[1], int(args[2])) & inside
+        area = im.copy()
+        area[~inside] = 0  # only the paper inside the rectangle runs in
+        im[hole] = spread(area, hole, SIDES["mask"])[hole]
         return im
     x, y, w, h = numbers(args[0], 4)
     if x < 0 or y < 0 or x + w > im.shape[1] or y + h > im.shape[0]:
@@ -200,11 +221,7 @@ def clear(im, step):
     hole = np.zeros(im.shape[:2], bool)
     if how == "mask":
         part = im[y:y + h, x:x + w]
-        near = np.zeros((h, w), bool)
-        for c in INKS.get(args[1], args[1]).split(","):
-            near |= (np.abs(part[:, :, :3] - colour(c)).sum(axis=2) <= 60) & (part[:, :, 3] > 0)
-        grown = Image.fromarray(near).convert("L").filter(ImageFilter.MaxFilter(2 * int(args[2]) + 1))
-        hole[y:y + h, x:x + w] = np.array(grown) > 0
+        hole[y:y + h, x:x + w] = inked(part, args[1], int(args[2]))
         # only the paper inside the rectangle runs in: its frame is just outside
         im[y:y + h, x:x + w] = spread(part, hole[y:y + h, x:x + w], SIDES["mask"])
         return im

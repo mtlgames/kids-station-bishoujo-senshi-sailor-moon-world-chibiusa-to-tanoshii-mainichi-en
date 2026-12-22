@@ -1,7 +1,7 @@
-"""Pictures that only change colour: gfx/tints/tints.tsv (picture, the hues to turn "low-high" or "-" for all,
-degrees to turn by, reason).
+"""Pictures whose colours change, redrawn or not: gfx/tints/tints.tsv (picture, the hues to turn "low-high" or "-" for
+all, degrees to turn by, reason).
 
-    python -X utf8 tools/tints.py OUT.png       originals beside the tinted ones
+    python -X utf8 tools/tints.py OUT.png       originals beside the tinted ones (without the English lettering)
 
 The game calls the "go" light blue and draws it sky blue; the English text calls it green, so the lamp has to be green
 (D16). Only the palette's hues turn; pixels, brightness and the transparent colour stay.
@@ -33,11 +33,12 @@ def turned(word, hues, degrees):
     return word & 0x8000 | r | g << 5 | b << 10
 
 
-def pictures():
-    """name -> DVE bytes."""
+def pictures(english=None):
+    """name -> DVE bytes. A picture in `english` (gfx.english()) is tinted as redrawn there."""
     out = {}
     for name, hues, degrees, _ in rows():
-        head, palette, pixels = images.load(name)
+        redrawn = (english or {}).get(name)
+        head, palette, pixels = dve.decode(redrawn)[:3] if redrawn else images.load(name)
         out[name] = dve.encode(head, [turned(w, hues, int(degrees)) for w in palette], pixels)
     return out
 

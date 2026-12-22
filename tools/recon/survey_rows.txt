@@ -148,6 +148,8 @@ af70 = えらぶ
 21ee8 = もどる
 MINI/80 [menu] sticker album (event 004)
 22b94 = きめる
+MINI/102 [picture] sticker: crayons on the coloring page
+0 = あお あか きいろ
 MINI/105 [picture] sticker: fortune stick
 0 = みくじ だいきち
 MINI/116 [names] name plate
