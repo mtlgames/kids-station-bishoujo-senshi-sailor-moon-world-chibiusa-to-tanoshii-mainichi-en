@@ -123,6 +123,8 @@ MINI/10 [menu] talk menu (event 002)
 b64c = えらぶ
 MINI/12 [picture] talk topic picture: kana tiles
 78c0 = た さ か あ ち し き い
+MINI/13 [picture] talk topic picture: books, barely legible cover (same art as MINI/23.0)
+7f70 = (えほん)
 MINI/14 [picture] talk topic pictures
 45e8 = おみくじ
 9268 = ０月 ７ (にち)

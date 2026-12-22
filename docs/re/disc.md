@@ -1,0 +1,44 @@
+# Disc, archives, memory
+
+SLPS-03317, Bandai 2001, one MODE2/2352 track. No earlier patch in any language turned up in a web search
+(2026-12-22). `python -X utf8 tools/unpack.py` unpacks the disc to `work/disc/tree`.
+
+## Files
+
+| File | What | Text |
+|---|---|---|
+| `SLPS_033.17` | EXE, loads 0x80010000, 0x2E800 bytes, entry 0x80017AD0: script interpreter, font drawing, libraries | character table; save title at file 0xC4C (`キッズステーション　ちびうさとたのしいまいにち`, Shift-JIS) |
+| `EVENT.BIN` | overlay at 0x80063E68: the event commands | none on screen |
+| `OPENING.BIN` | overlay: logos, notices, title, parents' screen | none on screen (all images) |
+| `DATA/EVE_M.EVP` | 45 event scripts | **all dialogue** (`scripts.md`, `text.md`) |
+| `DATA/EVE_000.EVE`, `EVE_201.EVE` | single copies of scripts 0 and 201, cut to size | same as in the EVP |
+| `DATA/MINI.CHM` | 231 entries of images: menus (0-19), kana cards (20-70), albums (75-119), faces (120-164), eyecatches (170-200), one pack per event (201-254) | lettering |
+| `DATA/OP.CHM`, `DATA/K_PAK.CHM`, `M_CRD.CHM`, `KEIKOKU.DVE` | title and parents' screen; common buttons; memory-card messages; health notice | lettering |
+| `DATA/HMKKNJ.DAT` | the font, a DVE image | glyphs |
+| `DATA/XA_PAK.XA` + `XA_H.XAH`, `DATA/S_VOICE.XA`, `BGM/*` | voice, sound | speech |
+| `MOVIE/*.STR` | 10 movies (`graphics.md`) | lettering in 4 |
+| `ZZZ3M.DMY` | 27 MB of filler at the end of the disc | - |
+
+## Archives (CHM, EVP) - verified: every entry decodes
+
+u32 pairs (offset, size), offsets from the archive start; the first offset is also the table's size. An empty slot has
+size 0. `MINI.CHM` and `EVE_M.EVP` have 256 slots and pad entries to 0x800 with **stale bytes from earlier builds**, not
+zeros, so an entry's stored size is not its real size. Most MINI entries hold a second table of the same form: one DVE
+image per part. A part is named `MINI/209.12` (entry.part).
+
+Command 96's first argument is the event's MINI entry: event N uses entry N for 201-225, but 226→237, 227→232, 228→235,
+229→236, 230→233, 231→234, 232→227, 233→229, 234→230, 235→231, 236→228, 237→226; 0→0, 1→1, 2→10, 3→75, 4→80, 5→79, 6→19.
+
+Files are looked up by name (`CdSearchFile`, file names in the EXE and overlays), so they may move or grow: **guess**
+until a rebuilt disc with a grown file boots. The voice file's index `XA_H.XAH` holds (offset, size) pairs.
+
+## Memory
+
+- 0x800177F0, 0x100 bytes: the unpacked text of the current line. The script's return stack follows at 0x800178F0, so
+  **an unpacked line must stay under 256 bytes** (verified in code: 0x8001771C, 0x80016F90).
+- 0x801E7FF8: the current script. The largest is 0xC000 bytes (event 3). The zeros from 0x801F7FFC suggest a 64 KB
+  buffer (**guess**); jump targets are 16-bit, so 64 KB is the hard limit anyway.
+- 0x80076528-0x800A0000 and 0x800A0007-0x80100000 read as zero during event 201: **guess**, not proven free.
+- EXE zero runs: file 0x27448 (1056 bytes), 0x27DED (4203 bytes), 0x2E945 (1723 bytes, up to the end). **Guess**: they may be live
+  tables; fill with a trap and tour before use.
+- Disc space: `ZZZ3M.DMY` can shrink by whatever the archives grow.

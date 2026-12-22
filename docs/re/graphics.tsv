@@ -64,6 +64,7 @@ MINI/8.0	192x144	8	18629	menu	ひかわじんじゃ	-	-
 MINI/9.0	192x144	8	18252	menu	デパート	-	-
 MINI/10.12	76x28	4	808	menu	えらぶ	MINI/79.2	talk menu (event 002)
 MINI/12.2	152x88	8	8256	picture	た さ か あ ち し き い	-	talk topic picture: kana tiles
+MINI/13.2	152x88	8	8820	picture	(えほん)	-	talk topic picture: books, barely legible cover (same art as MINI/23.0)
 MINI/14.1	152x88	8	8645	picture	おみくじ	-	talk topic pictures
 MINI/14.3	152x88	8	10339	picture	０月 ７ (にち)	-	talk topic pictures
 MINI/19.1	144x96	8	8705	menu	５０おんひょう	-	other games menu (event 006)
