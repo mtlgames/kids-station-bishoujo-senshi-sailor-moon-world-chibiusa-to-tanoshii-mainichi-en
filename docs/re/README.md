@@ -12,7 +12,7 @@ address - 0x80063E68. `python -X utf8 tools/recon/check.py` proves the verified 
 | File | Covers | State |
 |---|---|---|
 | [disc.md](disc.md) | files, archives, load addresses, free space, movies, voice | verified, free RAM partly guessed |
-| [text.md](text.md) | character codes, control codes, text box, font, half-width Latin | verified |
+| [text.md](text.md) | character codes, control codes, text box, font, half-width Latin; the extracted files, room per script, Japanese that is not text (rows in nontext.tsv) | verified |
 | [scripts.md](scripts.md) | event-script opcodes, expressions, commands, jump targets | verified |
 | [debug.md](debug.md) | debug tool, screens and their states, variables, save layout | verified |
 | [images.md](images.md) | DVE image format | verified |

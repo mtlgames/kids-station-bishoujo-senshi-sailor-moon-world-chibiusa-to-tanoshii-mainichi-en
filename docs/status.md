@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extract (phase 3 identity build done 2026-12-22). Last build: none with changes yet; `build.py` without
-  edits gives the dump's SHA-1.
+- **Phase:** 5. Engine spike and marker build (phase 4 extract done 2026-12-22). Last build: none with changes yet;
+  `build.py` inserts the English of `script/`, and without any it gives the dump's SHA-1.
 - **Done:**
   - Phase 0: repo, hooks, emulator, disc tools.
   - Phase 1: formats in `docs/re/` (index: `docs/re/README.md`), proven by `python -X utf8 tools/recon/check.py`. All 45
@@ -22,12 +22,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
     grow: they move to the filler at the end of the disc and nothing else shifts (`docs/re/disc.md`). The full debug
     check passes on a disc with every archive grown and moved (`tools/recon/moved.py`). That run also showed 6 mini-game
     scenes that passed only by luck of the draw; they are fixed in `tools/debug/scenes.lua`.
-- **Next:** Phase 4, extract: all dialogue of `DATA/EVE_M.EVP` (3,204 lines) and the EXE's save title to `script/` as TSV, with
-  a roundtrip test (`encode(decode())` gives the original bytes, whole scripts reassemble identically with their jump
-  offsets) and a coverage test. `EVE_000.EVE` and `EVE_201.EVE` repeat scripts 0 and 201: build them from the same text.
-  Changed files go into `changes()` in `build.py`.
-- **Good news for phase 5:** the game draws single-byte ASCII at 6 px already (`docs/re/text.md`), about 31 characters
-  on each of 2 lines. Open: letters cost two bytes in the packed text, and `"`, `:`, `~`, `(`, `)` have no half-width glyph.
+  - Phase 4: `tools/gametext.py` + `script/*.tsv` (3,203 lines and the save title), proven by
+    `python -X utf8 -m pytest -q tests/test_text.py` (10 s): every line and whole script goes back byte for byte, longer
+    text moves the jumps, copies (`EVE_000.EVE`, `EVE_201.EVE`) follow, and all other Japanese in the programs is listed
+    as not text in `docs/re/nontext.tsv`. Only on paper so far: no grown script has run in the game.
+- **Next:** Phase 5: marker build (every line `[id] marker text`, checked with `tools/debug/viewer.py` and
+  `tools/debug/check.py` on that disc), the font decision, then the measured box limits (`docs/boxes.tsv`, `boxes.py`).
+- **For phase 5:** the game draws single-byte ASCII at 6 px already (`docs/re/text.md`), about 31 characters on each of 2
+  lines. Letters cost two bytes in the packed text: patch the unpacker so they cost one, because script 003 has room for
+  only about 18 letters a line otherwise. `"`, `:`, `~`, `(`, `)` have no half-width glyph. `script/` has no speaker or
+  box column yet; `[` and `]` are code brackets in a cell, so a marker needs another form of `[id]`.
 - **For phase 6:** three word games and the counters need an English redesign (`docs/re/graphics.md`, last section).
 - **Open bugs:** none.
 - **Waiting on the user:** (not blocking)

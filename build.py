@@ -17,6 +17,7 @@ sys.path.append(str(ROOT / "tools"))
 import archive  # noqa: E402
 import check_rom  # noqa: E402
 import disc  # noqa: E402
+import gametext  # noqa: E402
 import unpack  # noqa: E402
 
 OUT = ROOT / "build/sailor_moon_world_en.cue"
@@ -56,7 +57,7 @@ def identity():
 
 def changes():
     """The translated files: path on the disc -> bytes."""
-    return {}
+    return gametext.changes()
 
 
 def main():

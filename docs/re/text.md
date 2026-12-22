@@ -4,6 +4,27 @@ All dialogue is inside the event scripts, inline after command 85 (`scripts.md`)
 jump targets move when a line changes length. 3,520 text commands, 316 of them empty (they clear the box), 2,729 distinct, kana only (no kanji), horizontal.
 List them: `python -X utf8 tools/evscript.py text`.
 
+## Extracted files - verified: `tests/test_text.py`
+
+`tools/gametext.py` writes `script/NNN.tsv` (3,203 lines, 2,701 distinct with the save title) and `script/system.tsv`. Cell codes are
+in its docstring. The code 15 that ends a spoken line is not shown; encoding puts it back. Not listed: 316 empty texts
+and `225:1237`, a voiced pause with an empty box. The voice column is command B0's first two arguments, filled when B0
+comes right before the line: the same voice id is the same recording (39 are used more than once), so give those lines
+the same English. It does not tell who speaks: ids are grouped by length, not by character.
+
+Every line re-encodes to its own bytes, all scripts rebuild identically with their jumps rewritten, and grown scripts
+keep their commands and jump targets. Not proven yet: a grown script running in the game (phase 5's marker build).
+
+**Room:** jump targets are 16-bit, so a script holds 64 KB. Only script 003 (kana chart, 815 lines) comes near: it has
+38 bytes a line on average, about 18 letters while each letter costs two bytes. The next tightest has 261.
+
+**Other Japanese in the programs** (`tools/recon/cstrings.py`): the save title is the only text shown. The rest is listed
+in `nontext.tsv`: debug strings passed to printf (0x8002D88C, verified by their references), the library's 8x8 debug font,
+and machine code that decodes by chance. The scripts' debug prints (command 93) are never shown either.
+
+**Save title:** EXE 0x80015434 formats it with `%s` into a card header field of 64 bytes. Its slot takes 47 bytes and
+00; a longer one must be moved and the `lui`/`addiu` pair at 0x80015434 changed.
+
 ## Packed codes - verified: lines read off the screen decode exactly (`tools/recon/check.py`, SEEN)
 
 `0x8001771C` unpacks a line into Shift-JIS at 0x800177F0:

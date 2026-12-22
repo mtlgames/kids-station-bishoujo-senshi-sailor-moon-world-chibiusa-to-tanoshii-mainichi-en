@@ -17,7 +17,8 @@ PY = [sys.executable, "-X", "utf8"]
 
 def steps():
     yield "rom", PY + ["tools/check_rom.py"]
-    yield "tests", PY + ["-m", "pytest", "-q", "tests"]
+    for path in sorted((ROOT / "tests").glob("test_*.py")):  # a process each; they share no output folder
+        yield path.stem, PY + ["-m", "pytest", "-q", "-p", "no:cacheprovider", f"tests/{path.name}"]
     if (ROOT / "tools/batches.py").is_file() and (ROOT / "work/tl").is_dir():
         yield "batches", PY + ["tools/batches.py", "check"]
     else:

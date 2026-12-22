@@ -1,0 +1,62 @@
+file	offset	kind	text
+SLPS_033.17	00970	debug	%s ﾌｧｲﾙが 定義されていません\n
+SLPS_033.17	009ac	debug	%sの ﾌｧｲﾙがありません\n
+SLPS_033.17	00ac0	debug	なんででしょう？
+SLPS_033.17	00ad4	debug	ｴﾗｰ CdlPause\n
+SLPS_033.17	00ae4	debug	ｴﾗｰ CdlReadS\n
+SLPS_033.17	00af4	debug	ｴﾗｰ CdlNop\n
+SLPS_033.17	00b00	debug	ｴﾗｰ CdlGetlocL\n
+SLPS_033.17	00b10	debug	何のｴﾗｰでせう？
+SLPS_033.17	00c7c	debug	読み込み 命令 発行\n
+SLPS_033.17	040a4	code	|瓧光
+SLPS_033.17	04120	code	|瓧光
+SLPS_033.17	06980	code	ﾑ當燭
+SLPS_033.17	09a04	code	h蕋虎d
+SLPS_033.17	0c0a8	code	､蕋窟n
+SLPS_033.17	17364	code	ﾔ劃劇
+SLPS_033.17	18850	code	ﾜ議劇
+SLPS_033.17	20408	code	衣"ｬｻﾆ
+SLPS_033.17	24da8	code	h瀋決
+SLPS_033.17	24dd4	code	h瀋掘
+SLPS_033.17	24ff4	code	h瀋沓
+SLPS_033.17	25210	code	h滷掘
+SLPS_033.17	25ec4	code	P>#ｬｷﾕ
+SLPS_033.17	26c28	font	|ﾆﾆﾆﾆﾆ|
+SLPS_033.17	26cc0	font	|ﾆﾀﾀﾀﾆ|
+SLPS_033.17	26cdc	font	ﾀﾀﾀ
+SLPS_033.17	26ce0	font	|ﾆﾀﾀﾎﾆ~
+SLPS_033.17	26cec	font	ﾆﾆﾆ
+SLPS_033.17	26d14	font	ﾆﾆﾆ
+SLPS_033.17	26d1c	font	ﾞﾎﾆ
+SLPS_033.17	26d20	font	|ﾆﾆﾆﾆﾆ|
+SLPS_033.17	26d2c	font	ﾀﾀﾀ
+SLPS_033.17	26d30	font	|ﾆﾆﾆﾖﾌ~
+SLPS_033.17	26d3c	font	ﾘﾌﾆ
+SLPS_033.17	26d50	font	ﾆﾆﾆﾆﾆﾆ|
+SLPS_033.17	26d70	font	ﾌﾌﾌx000
+SLPS_033.17	26dec	font	ﾆﾆﾆ
+SLPS_033.17	26e14	font	ﾆﾆﾆ
+SLPS_033.17	26e1c	font	ﾆﾆﾆ
+EVENT.BIN	00014	debug	未使用命令が実行されました\n
+EVENT.BIN	002c0	debug	ﾐﾆｹﾞｰﾑ SE SsVabOpenHead: Open failed!\n
+EVENT.BIN	002e8	debug	ﾐﾆｹﾞｰﾑ SE SsVabTransBody: failed!\n
+EVENT.BIN	003c0	debug	ザコボス エラー\n
+EVENT.BIN	004a4	debug	失敗\n
+EVENT.BIN	004ac	debug	成功\n
+EVENT.BIN	095f0	code	|瓧形
+EVENT.BIN	0cc8c	code	群迪$
+EVENT.BIN	0e380	code	ﾐ當慶
+OPENING.BIN	000a4	debug	ﾛｰﾄﾞ 失敗\n
+OPENING.BIN	000b0	debug	ﾛｰﾄﾞ 成功\n
+OPENING.BIN	0015c	debug	失敗\n
+OPENING.BIN	00164	debug	成功\n
+OPENING.BIN	01a70	code	(ィ笥
+OPENING.BIN	01ec4	code	ﾐ瓧掘
+OPENING.BIN	01ff0	code	\ィ劇
+OPENING.BIN	02060	code	\ツ劇
+OPENING.BIN	023b0	code	ﾐ當訓
+OPENING.BIN	02544	code	\ツ劇
+OPENING.BIN	025f0	code	\ィ劇
+OPENING.BIN	0265c	code	\ィ劇
+OPENING.BIN	0276c	code	\ィ隙
+OPENING.BIN	03a30	code	ﾄヤ候ｺ
