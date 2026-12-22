@@ -1,10 +1,13 @@
-"""One-command check: every test plus the translation lint. The pre-commit hook runs this.
+"""One-command check: the ROM hash, every test, the text, box, picture and caption lints. The pre-commit hook runs this.
 
     python -X utf8 tools/check.py
 
+tests/test_changes.py is the proof of the insertion: it builds the disc and compares it with the dump (only the intended
+files, and in them only the intended entries, lines and code), so a green check means the sources make a sound disc.
+What it can't see is the screen: pictures and text are looked at in the emulator (phase 8).
+
 The steps don't depend on each other, so they run at the same time; every step always runs to its end, its output
-is printed whole, and any failure makes the exit code 1. Steps whose inputs don't exist yet (no translation
-batches) are skipped with a note, so the check stays green through the early phases.
+is printed whole, and any failure makes the exit code 1.
 """
 import subprocess
 import sys
@@ -13,16 +16,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = [sys.executable, "-X", "utf8"]
+LINTS = {"rom": ["check_rom.py"], "lines": ["batches.py", "lint"], "boxes": ["boxcheck.py"], "pictures": ["gfx.py", "check"],
+         "movies": ["movies.py", "check"]}
 
 
 def steps():
-    yield "rom", PY + ["tools/check_rom.py"]
+    for label, (tool, *args) in LINTS.items():
+        if label == "boxes" and not (ROOT / "work/qa/shots").is_dir():
+            print("== boxes: skipped, a fresh clone has no shots of the boxes (tools/marker.py, then boxcheck.py shots)")
+            continue
+        yield label, PY + [f"tools/{tool}", *args]
     for path in sorted((ROOT / "tests").glob("test_*.py")):  # a process each; they share no output folder
         yield path.stem, PY + ["-m", "pytest", "-q", "-p", "no:cacheprovider", f"tests/{path.name}"]
-    if (ROOT / "tools/batches.py").is_file() and (ROOT / "work/tl").is_dir():
-        yield "batches", PY + ["tools/batches.py", "check"]
-    else:
-        print("== batches: skipped, no translation batches yet")
 
 
 def run(step):
@@ -33,6 +38,7 @@ def run(step):
 
 
 def main():
+    subprocess.run(PY + ["tools/unpack.py"], cwd=ROOT, check=True)  # once, before the steps that read the disc's files
     todo = list(steps())
     failed = []
     with ThreadPoolExecutor(len(todo)) as pool:

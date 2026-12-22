@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check (phase 6 translation done 2026-12-22). `build.py` inserts the English of `script/` with
-  the English engine; the pictures are drawn but not in the build yet.
+- **Phase:** 8. QA in the emulator (phase 7 insertion done 2026-12-22). `build.py` makes the whole English disc: text,
+  engine, pictures, riddle tiles, movie captions.
 - **Done:**
   - Phase 0: repo, hooks, emulator, disc tools.
   - Phase 1: formats in `docs/re/` (index: `docs/re/README.md`), proven by `python -X utf8 tools/recon/check.py`. All 45
@@ -30,9 +30,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     ASCII, two letters typed a tick. The marker disc (`tools/marker.py`, every line its id and filler to the last pixel,
     script 003 grown to 64 KB) passes `python -X utf8 tools/debug/check.py build/marker.cue`: all scenes, saves and 3,204
     lines. Every kind of box is measured with a shot in `docs/boxes.tsv`; `python -X utf8 tools/boxcheck.py` checks them and
-    every English line's pixels. Captions over the movies at run time are proven (`docs/re/disc.md`, decision D10), not
-    built yet.
-  - Phase 6: all 3,204 lines in English (`script/`, `glossary.md`, `docs/style-reference.md`) and every row of the graphics
+    every English line's pixels.  - Phase 6: all 3,204 lines in English (`script/`, `glossary.md`, `docs/style-reference.md`) and every row of the graphics
     survey redrawn from the tables in `gfx/` or kept on purpose (`gfx/keep.tsv`, D13), and the captions and voices of all
     10 movies in English or kept (`gfx/movies/captions.tsv`, D14), proven by `python -X utf8 tools/translated.py`. Every
     batch, every story chapter and the captions were read by the review agent on the text as it ships
@@ -42,23 +40,25 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `tools/review.py batch` and `story` (only what changed is read again), then each with `verdicts`. Change a line with
     `python -X utf8 tools/batches.py fix FILE` (id, tab, English; it also changes the line's repeats), a picture in its
     table, then `python -X utf8 tools/gfx.py sheet OUT.png NAME`.
-- **Next:** Phase 7:
-  1. Pictures into the build: `gfx.english()` (picture name -> DVE bytes, copies included) through `changes()` in `build.py`.
-     A picture may be larger than the original's bytes: archives can grow, but check the game's load buffers.
-  2. `tools/wordtiles.py`: the tile order of the riddles in event 221 (offsets and values in `docs/wordgames.md`). Until then
-     the tiles there spell nonsense.
-  3. Captions of the movies, written and reviewed in `gfx/movies/captions.tsv` (D10, D14), to be drawn: 1-bit text put into
-     the strips by frame number; room for code and text still to be found. The cast captions need the Japanese below them
-     covered or the frame's own background (OP_00 has the same footage without captions).
-  4. The one-command check: `romdiff`-style proof that only the intended files changed, and `tools/check.py` green.
+  - Phase 7: everything goes in through `changes()` in `build.py`: `tools/pictures.py` (248 pictures; it refuses an entry
+    too big for the game's load buffer), `tools/wordtiles.py` (the riddles of event 221 spell English), `tools/captions.py` +
+    `asm/movie.asm` (captions with fades over the movies, D15; `docs/re/disc.md`). Proven by `python -X utf8 tools/check.py`
+    (18 s): lints and tests; `tests/test_changes.py` takes every changed file apart and compares the built disc with the
+    dump. In the emulator: smoke; all 184 scenes, 4 saves and 3,204 lines of `tools/debug/check.py build/sailor_moon_world_en.cue`
+    (which also proves that nothing writes over the captions in memory); every caption of every
+    movie seen in shots (`sh tools/routes/movie_shots.sh`).
+- **Next:** Phase 8 (skill, `references/emulator-qa.md`): scenes for what the tour doesn't reach yet (see phase 2), contact
+  sheets with dialogue crops, verdicts of the review agent (`qa_gate.py`), every graphics row and movie caption in a zoomed
+  shot, stress saves, `textcover.py`. A trial patch (`xdelta3 -9 -B` with the size of the disc) is 1.2 MB: the clean
+  frames of `OP_01` are taken from the player's own disc; with a smaller `-B` they would end up in the patch.
 - **To look at in the emulator (phase 8):** the shiritori plates (MINI/229: the gold last sound is laid over the word at the
   game's own offset); CON-GRA-TUL-ATI-ONS (K_PAK/11-15) as they fly in; the split sticker lines of script
   004; the call in `MK_01` (Moon Cosmic Power: loud music, heard only by a speech model); who speaks `004:1cf6` (voice `7b:b`; the English fits either speaker).
 - **Open bugs:** none.
 - **Waiting on the user:** (not blocking)
   - Check that the PCSX-Redux window in `tools/pcsx/` takes your keyboard; unattended runs only prove headless input.
-  - Captions in the movies (karaoke in `DC_00.STR`, cast in `OP_01.STR`) will be drawn at run time, without re-encoded
-    footage in the patch (D10). Say so if you want them left alone.
+  - Captions in the movies (karaoke in `DC_00.STR`, cast in `OP_01.STR`) are drawn at run time, without footage in the
+    patch (D10, D15). Say so if you want them left alone.
   - The karaoke captions say what each part of the song is about, in our own words, instead of translating the lyrics of a
     commercial song (D14). The other choice is to leave the Japanese karaoke as it is.
   - README placeholders stay until phase 9.

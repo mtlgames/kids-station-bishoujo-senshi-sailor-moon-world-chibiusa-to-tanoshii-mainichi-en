@@ -14,7 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
+import captions  # noqa: E402
 import disc  # noqa: E402
+import unpack  # noqa: E402
 from skill import SKILL  # noqa: E402
 
 PY = [sys.executable, "-X", "utf8"]
@@ -34,8 +36,31 @@ def twins():
     return failed
 
 
+def overwritten(image):
+    """Scenes whose memory no longer holds the caption code and data added behind the overlays (tools/captions.py): the
+    proof that the game leaves that memory alone. A disc without them has nothing to look at."""
+    ends = {}
+    for name in captions.CALLS:
+        blob, old = disc.read(image, name), (unpack.DISC / "tree" / name).stat().st_size
+        code = -(-(captions.BASE + old) // 16) * 16 + 12  # its first three words are variables
+        if len(blob) > old:
+            ends[blob[:4]] = code & 0x1FFFFF, blob[code - captions.BASE:]
+    failed, seen = 0, dict.fromkeys(ends, 0)
+    for state in sorted((ROOT / "work/states").glob("*.sstate")) if ends else []:
+        data = state.read_bytes()
+        ram = data.index(b"\x0a\x80\x80\x80\x04") + 5  # field 1, 8 MB: the first 2 are the console's
+        at, tail = ends.get(data[ram + 0x63E68:ram + 0x63E6C], (0, b""))
+        if tail and data[ram + at:ram + at + len(tail)] != tail:
+            print(f"MISS {state.stem}: the captions behind the overlay were overwritten")
+            failed = 1
+        elif tail:
+            seen[data[ram + 0x63E68:ram + 0x63E6C]] += 1
+    print(f"captions in memory: intact in {sum(seen.values())} scenes")
+    return failed or int(bool(ends) and not all(seen.values()))
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rom", nargs="?")
     ap.add_argument("--jobs", type=int, default=max(2, min(16, (os.cpu_count() or 4) - 4)), help="emulators at a time")
     ap.add_argument("--resume", action="store_true", help="skip scenes whose state is newer than the image")
@@ -65,6 +90,8 @@ def main():
     failed = 0
     runs["scenes"].wait()
     failed |= twins()
+    if a.rom:
+        failed |= overwritten(Path(a.rom).with_suffix(".bin"))
     for name, run in runs.items():
         code = run.wait()
         failed |= code != 0

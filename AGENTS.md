@@ -4,14 +4,15 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Commands (run from repo root)
 - Build:    `python -X utf8 build.py`        -> build/sailor_moon_world_en.cue (checks the dump against `rom.sha1` first; `--identity` proves the unedited rebuild equals the dump)
-- Check:    `python -X utf8 tools/check.py`  (ROM hash, tests, lint, run in parallel; the pre-commit hook runs this)
+- Check:    `python -X utf8 tools/check.py`  (ROM hash, lints, tests, in parallel; `tests/test_changes.py` builds the disc and proves that only the intended entries, lines and code change; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailor_moon_world_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (before the first build: the same on the `.cue` in `rom/`)
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailor_moon_world_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 16000 --sheet` (names: `tools/debug/scenes.tsv`; the run ends by itself at the scene, `--var STAY=1` goes on; never ask the user to play to a scene)
 - Scenes:   `python -X utf8 tools/debug/check.py [build/sailor_moon_world_en.cue]` (runs `scene_states.py regen` over all scenes and edited saves, and types every line; states and proof shots in `work/states`; default image: `rom/`)
 - Line:     `python -X utf8 tools/debug/viewer.py 202:048d [--script 1] [--rom CUE --evp EVE_M.EVP]` (any dialogue line in the game's own box; ids: `tools/evscript.py text`)
 - Marker:   `python -X utf8 tools/marker.py` -> build/marker.cue (every line shows its id); `python -X utf8 tools/boxcheck.py` = width gate (`shots` renews its proof from that disc)
 - Text:     `python -X utf8 tools/batches.py fix FILE` (id, tab, English), `check`, `chapters`; review: `tools/review.py batch|story [NAME ..]`; all of phase 6: `python -X utf8 tools/translated.py` (`stale` names the reviews a text change made old)
-- Pictures: tables in `gfx/` -> `python -X utf8 tools/gfx.py sheet OUT.png GROUP|NAME.. --zoom 2` (Japanese beside English), `check`; originals: `tools/images.py sheet`; movie captions: `gfx/movies/captions.tsv`, `tools/movies.py check`
+- Pictures: tables in `gfx/` -> `python -X utf8 tools/gfx.py sheet OUT.png GROUP|NAME.. --zoom 2` (Japanese beside English), `check`; originals: `tools/images.py sheet`; into the archives: `tools/pictures.py`
+- Movies:   `gfx/movies/captions.tsv` -> `python -X utf8 tools/movies.py sheet OUT.png` (captions on their frames), `check`; drawn by `asm/movie.asm` + `tools/captions.py`; in the emulator: `sh tools/routes/movie_shots.sh` -> `work/qa/movies`
 - Save:     `python -X utf8 tools/debug/save.py make OUT.mcd --stories --stickers` (memory card with any progress; load it with `--sav OUT.mcd --route tools/routes/load.txt`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)

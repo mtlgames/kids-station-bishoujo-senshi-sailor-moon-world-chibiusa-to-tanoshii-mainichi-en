@@ -6,11 +6,12 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/debug")]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/debug"), str(ROOT / "tests")]
 import dve  # noqa: E402
 import engine  # noqa: E402
 import evscript  # noqa: E402
 import gametext  # noqa: E402
+import r3000  # noqa: E402
 import unpack  # noqa: E402
 import viewer  # noqa: E402
 
@@ -26,50 +27,17 @@ def exes():
 
 
 def run(exe, packed):
-    """The unpacker at 0x8001771C on a small MIPS interpreter with the R3000's load delay: a value loaded is not there
-    yet for the next instruction. Returns the unpacked bytes and the script position it leaves."""
+    """The unpacker at 0x8001771C (tests/r3000.py). Returns the unpacked bytes and the script position it leaves."""
     ram = bytearray(0x200000)
     ram[0xF800:0xF800 + len(exe)] = exe
     source, regs = 0x100000, [0x55555555] * 32
-    regs[0] = 0
+    regs[0], regs[31] = 0, 0x80000004
     ram[source:source + len(packed)] = packed
     struct.pack_into("<I", ram, 0x177D8, 0x80000000 | source)
     ram[0x177F0:0x178F0] = b"\xAA" * 0x100
-    regs[31], pc, nxt, late = 0x80000004, 0x8001771C, 0x80017720, None
-    for _ in range(20000):
-        if pc == 0x80000004:
-            out = ram[0x177F0:0x178F0]
-            return bytes(out[:out.index(0)]), struct.unpack_from("<I", ram, 0x177D8)[0] - (0x80000000 | source)
-        w = struct.unpack_from("<I", ram, pc & 0x1FFFFF)[0]
-        op, rs, rt, rd, sa, fn = w >> 26, w >> 21 & 31, w >> 16 & 31, w >> 11 & 31, w >> 6 & 31, w & 63
-        imm = (w & 0xFFFF) - (w & 0x8000) * 2
-        after, load, to, value = nxt + 4, None, 0, 0
-        a, b, signed = regs[rs], regs[rt], regs[rs] - (regs[rs] >> 31 << 32)
-        at = (a + imm) & 0x1FFFFF
-        if op == 0 and fn in (0x00, 0x21):
-            to, value = rd, b << sa if fn == 0 else a + b
-        elif op == 0 and fn == 0x08:
-            after = a
-        elif op in (4, 5):
-            after = nxt + imm * 4 if (a == b) == (op == 4) else after
-        elif op == 2:
-            after = pc & 0xF0000000 | (w & 0x3FFFFFF) << 2
-        elif op in (8, 9, 10, 13, 15):
-            to, value = rt, {8: a + imm, 9: a + imm, 10: int(signed < imm), 13: a | w & 0xFFFF, 15: imm << 16}[op]
-        elif op in (0x23, 0x24):
-            load = rt, struct.unpack_from("<I", ram, at)[0] if op == 0x23 else ram[at]
-        elif op == 0x28:
-            ram[at] = b & 0xFF
-        elif op == 0x2B:
-            struct.pack_into("<I", ram, at, b)
-        else:
-            raise AssertionError(f"{pc:08x}: {w:08x} not known to this test")
-        if late:
-            regs[late[0]] = late[1]
-        if to:
-            regs[to] = value & 0xFFFFFFFF
-        late, pc, nxt = load, nxt, after
-    raise AssertionError("the unpacker does not end")
+    r3000.run(ram, 0x8001771C, regs, {0x80000004})
+    out = ram[0x177F0:0x178F0]
+    return bytes(out[:out.index(0)]), struct.unpack_from("<I", ram, 0x177D8)[0] - (0x80000000 | source)
 
 
 def test_only_its_own_code_changes(exes):

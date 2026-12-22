@@ -7,9 +7,9 @@ import pytest
 sys.path.append(str(Path(__file__).resolve().parents[1] / "tools"))
 import movies  # noqa: E402
 
-GOOD = dict(movie="MK_02", first="34", last="96", kind="voice", who="Sailor Mercury", box="10,200,300,34", jp="メイク・アップ！",
-            en="Make Up!", note="call")
-KEPT = dict(GOOD, movie="OP_00", kind="kept", who="-", box="0,0,320,240", en="-", note="logo")
+VALUES = ["MK_02", "34", "96", "voice", "Sailor Mercury", "10,184,300,42", "voice", "-", "3,4", "メイク・アップ！", "Make Up!", "call"]
+GOOD = dict(zip(movies.FIELDS, VALUES, strict=True))
+KEPT = dict(GOOD, movie="OP_00", kind="kept", who="-", box="0,0,320,240", look="-", fade="-", en="-", note="logo")
 FRAMES = {"MK_02": 210, "OP_00": 1530}
 
 
@@ -20,7 +20,9 @@ def test_a_full_table_passes():
 @pytest.mark.parametrize("change, problem", [
     ({"en": ""}, "empty"), ({"en": "-"}, "no English"), ({"en": "Make Up\U0001f319"}, "font lacks"), ({"last": "300"}, "frames"),
     ({"last": "40"}, "only 7 frames"), ({"en": "Make Up! " * 9}, "does not fit"), ({"who": "-"}, "speaker"),
-    ({"box": "30,220,300,34"}, "leaves the picture"), ({"kind": "song"}, "unknown")])
+    ({"box": "30,220,300,34"}, "leaves the picture"), ({"kind": "song"}, "unknown"), ({"look": "big"}, "unknown look"),
+    ({"kind": "lettering"}, "needs a cover"), ({"cover": "10,32,20,30,40"}, "whole strips"), ({"cover": "OP_00"}, "cover"),
+    ({"fade": "40,40"}, "fade")])
 def test_problems(change, problem):
     bad = movies.problems([dict(GOOD, **change), KEPT], FRAMES)
     assert any(problem in b for b in bad), bad

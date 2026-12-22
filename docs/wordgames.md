@@ -42,7 +42,7 @@ so the build changes those (`tools/wordtiles.py`); no picture is added.
 The answer lines are the button letters: な SH, ら R, え P, さ I, り A. もじ -> "letters".
 せいかいは さかな だったんだ -> The answer was "fish"!
 
-### Script patches for the tiles (phase 7, `tools/wordtiles.py` to write)
+### Script patches for the tiles (`tools/wordtiles.py`)
 Which tile stands where is the part number in `BC 10 <part> 00 00`, inside the instruction at each offset of the original
 script 221 (`python -X utf8 tools/evscript.py list` on that script). Patch the original bytes, before the text goes in.
 Tile pictures by part (hex; the picture is MINI/221.<decimal>): 08 C, 09 A, 0a R, 0b F, 0c I, 0d SH, 0e CH, 0f E, 10 Y,

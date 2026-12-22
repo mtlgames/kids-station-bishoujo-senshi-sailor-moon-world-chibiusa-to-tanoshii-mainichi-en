@@ -18,6 +18,8 @@ import archive  # noqa: E402
 import check_rom  # noqa: E402
 import disc  # noqa: E402
 import gametext  # noqa: E402
+import movies  # noqa: E402
+import pictures  # noqa: E402
 import unpack  # noqa: E402
 
 OUT = ROOT / "build/sailor_moon_world_en.cue"
@@ -57,7 +59,10 @@ def identity():
 
 def changes():
     """The translated files: path on the disc -> bytes."""
-    return gametext.changes()
+    out = gametext.changes()
+    out |= pictures.changes()
+    out |= movies.changes(out)
+    return out
 
 
 def main():

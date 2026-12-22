@@ -19,6 +19,7 @@ from pathlib import Path
 import archive
 import engine
 import evscript
+import wordtiles
 
 ROOT = Path(__file__).resolve().parents[1]
 TREE = evscript.TREE
@@ -267,7 +268,7 @@ def changes(folder=SCRIPT, field="en"):
                 texts[at] = raw + (bytes([WAIT]) if waits[at] else b"") + b"\0"
             except Bad as e:
                 raise Bad(f"{slot:03d}:{at:04x}: {e}") from e
-        body = rebuild(data, texts, chars)
+        body = rebuild(wordtiles.patch(slot, data) if field == "en" else data, texts, chars)
         if body != data[:len(body)]:
             pack_[slot] = body
             if slot in SINGLES:

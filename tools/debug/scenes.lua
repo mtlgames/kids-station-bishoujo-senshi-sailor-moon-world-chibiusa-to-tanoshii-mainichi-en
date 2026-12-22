@@ -122,12 +122,13 @@ end
 -- hold takes effect, so its load (025c) reads the unused f[63] = 0 instead.
 scenes.blue_202 = { script = 202, vars = event(202, 1), mark = { op = 0x85, nth = 28 }, settle = 200, keys = ROUND,
                     hold = { { 0x14, 1, 0 }, { 0x14, 0x63, 0 } }, poke = { { 0x267, 0x63 } } }
--- Yes/no questions inside events. 232 and 234-237 ask "try again?" after a lost game: square is the wrong button in
--- 236, 235 has no right door here, and in 232 and 234 the choice (bank 12 [CE]) is one that is never right. 207 asks at once when it is only a mini-game.
+-- Yes/no questions inside events. 232 and 234-237 ask "try again?" after a lost game: 235 has no
+-- right door here, and in 232, 234 and 236 the choice (bank 12 [CE]) is one that is never right (which button is wrong is
+-- drawn at random). 207 asks at once when it is only a mini-game.
 for _, n in ipairs({ 204, 207, 232, 233, 234, 235, 236, 237 }) do
   scenes["ask_" .. n] = { script = n, vars = event(n, n == 207 and 1 or 0), mark = { op = 0xA6 }, settle = 45,
-                          keys = n == 236 and { "square" } or ROUND,
-                          hold = n == 235 and doors(0) or (n == 232 or n == 234) and { { 0x12, 0xCE, 8 } } or nil }
+                          keys = ROUND,
+                          hold = n == 235 and doors(0) or (n == 232 or n == 234 or n == 236) and { { 0x12, 0xCE, 8 } } or nil }
 end
 -- Movies inside events: MK_00-MK_05, and the dance (DC_00)
 for movie, n in pairs({ [0] = 234, [1] = 229, [2] = 227, [3] = 226, [4] = 230, [5] = 228 }) do

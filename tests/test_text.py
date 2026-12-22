@@ -25,6 +25,18 @@ def end(data, chars):
     return evscript.Script(data, chars).reach()[0]
 
 
+def walk(data, chars):
+    """(commands with their arguments, texts left out; the command each jump lands on) of a script."""
+    s, order, ops, jumps = evscript.Script(data, chars), {}, [], []
+    for at, op, args in s.sweep():
+        order[at] = len(order)
+        jumps += s.jumps
+        s.jumps.clear()
+        ops.append((op, [a for a in args if not str(a).startswith("->")] if op != 0x85 else args[0]))
+    order[s.pos] = len(order)
+    return ops, [order[to] for _, to in jumps]
+
+
 def test_every_line_goes_back_byte_for_byte(game):
     chars, scripts = game
     count = empty = 0
@@ -79,23 +91,12 @@ def test_putting_the_japanese_back_changes_nothing(game, tmp_path):
 def test_longer_text_moves_every_jump(game):
     """The grown script runs the same commands, and each jump still lands on the command it meant."""
     chars, scripts = game
-
-    def walk(data):
-        s, order, ops, jumps = evscript.Script(data, chars), {}, [], []
-        for at, op, args in s.sweep():
-            order[at] = len(order)
-            jumps += s.jumps
-            s.jumps.clear()
-            ops.append((op, [a for a in args if not str(a).startswith("->")] if op != 0x85 else args[0]))
-        order[s.pos] = len(order)
-        return ops, [order[to] for _, to in jumps]
-
     for slot, data in scripts.items():
         texts = {at: gametext.from_cell(gametext.to_cell(raw, chars)[0] + f"\\nLine {n}", True, chars)
                  for n, (at, _, raw) in enumerate(gametext.lines(data, chars))}
         grown = gametext.rebuild(data, texts, chars)
         assert [raw for _, _, raw in gametext.lines(grown, chars)] == list(texts.values()), slot
-        assert walk(grown) == walk(data), slot
+        assert walk(grown, chars) == walk(data, chars), slot
         assert end(grown, chars) == len(grown), slot
 
 
