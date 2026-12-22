@@ -44,6 +44,8 @@ Standing non-bugs, `ok`:
   when chosen, through a window the game keeps in one place, so short words ("i ka") stand right of the middle;
 - in the `scenes` sheets an empty text box: the moment between two lines (every line is checked letter by letter elsewhere);
 - rough edges on the two small front cards of the story menu: the game shrinks the large cards itself, in Japanese too;
+- the two rows on the greeting cards of event 212 ("Morning Greeting") stand low: while the player chooses, a star with the
+  button lies over the card's top left corner, and higher rows had their first letter under it;
 - the short pale lines above and below the times on the parents' Play Time panel: part of the original panel;
 - in the movie `DC_00` the ground behind a caption looks stretched: that hides the Japanese lettering of the footage;
 - "CON GRA TUL ATI ONS" flying in, turned and in five pieces: one word, as the original's five flying letters;

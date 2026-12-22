@@ -45,7 +45,7 @@ EXTRA = [
          ("game_209", "doll3", [EVERY, "FORCE={{0x12, 0x00, 0}}"]),
          ("game_220", "luck1", [EVERY, "FORCE={{0x12, 0x02, 0}}"]), ("game_233", "letgo1", [EVERY]),
          # FORCE only suits a draw nothing else hangs on: in these the answers were loaded for the script's own draw
-         *((f"game_{n}", f"draw{seed}", [EVERY, "LIMIT=11000"]) for n in (203, 221, 227) for seed in range(20, 28)),
+         *((f"game_{n}", f"draw{seed}", [EVERY, "LIMIT=11000"]) for n in (203, 209, 212, 221, 227) for seed in range(20, 28)),
          *((f"game_{n}", f"more{seed}", [EVERY]) for n in (211, 214, 220, 221, 231, 233, 235) for seed in (10, 11, 12, 13)),
          *((f"story_select_{n}", "left1", ["KEYS={'square'}"]) for n in range(1, 5)),
          ("other_games", "page1", ["KEYS={'triangle'}", "GAP=300", "LIMIT=5000"]),

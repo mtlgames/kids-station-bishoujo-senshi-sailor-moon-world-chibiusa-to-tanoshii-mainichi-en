@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator (phase 7 insertion done 2026-12-22). `build.py` makes the whole English disc: text,
+- **Phase:** 9. Release (phase 8, QA in the emulator, done 2026-12-23). `build.py` makes the whole English disc: text,
   engine, pictures, riddle tiles, movie captions.
 - **Done:**
   - Phase 0: repo, hooks, emulator, disc tools.
@@ -48,12 +48,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
     dump. In the emulator: smoke; all 184 scenes, 4 saves and 3,204 lines of `tools/debug/check.py build/sailor_moon_world_en.cue`
     (which also proves that nothing writes over the captions in memory); every caption of every
     movie seen in shots (`sh tools/routes/movie_shots.sh`).
-- **Next:** finish phase 8. The gate is `python -X utf8 tools/qa.py` (what it reads and which run makes it: its header).
-  Three rounds of visual review are done; every finding is fixed in the disc of 2026-12-23 (sha1 `b23a11fe..`).
-  `sh tools/routes/everything.sh 3` renews the shots on it (it skips finished runs: look for a running one first, and start
-  it again if none runs). When it has ended: `tools/tour.py pictures --missing` (those five are in
-  `docs/re/pictures_seen.tsv`, with a shot and a reason each), `tools/qa.py sheets`, the review command it prints, the gate.
-  Any new disc needs all of that again, so collect picture fixes before building. A trial patch (`xdelta3 -9 -B` with the
+  - Phase 8: proven by `python -X utf8 tools/qa.py` (25 s) on the disc with sha1 `b23a11fe..`: every menu, event and game
+    played by itself, 192 scenes and stress-save menus, every line drawn letter for letter as the font has it, all 273
+    lettered pictures (5 that the pixel search can't find: `docs/re/pictures_seen.tsv`), all 21 captions, 195 sheets passed
+    by the review agent. What it can't show: how the story reads in play, and wrong choices in rare orders; that is the
+    playtest of phase 9.
+- **Next:** Phase 9 (skill, `references/pipeline.md` §Release): `tools/release.py` from the skill's `assets/release.py`,
+  agent playtesters through every chapter (`docs/bugs.md`), README. Any new disc needs phase 8 again (about an hour):
+  `sh tools/routes/everything.sh 5` (300 MB an emulator, fewer if memory is short; it skips finished runs),
+  `tools/tour.py pictures --missing`, `tools/qa.py sheets`, the review command it prints, the gate. So collect fixes before
+  building. A trial patch (`xdelta3 -9 -B` with the
   size of the disc) is 1.2 MB: the clean frames of `OP_01` are taken from the player's own disc; with a smaller `-B` they
   would end up in the patch.
 - **Open bugs:** none.
