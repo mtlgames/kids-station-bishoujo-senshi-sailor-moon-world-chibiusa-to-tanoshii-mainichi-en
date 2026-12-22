@@ -10,6 +10,8 @@ gfx/<group>.tsv, one row a step, steps of a picture in file order, columns:
            fill:x,y,w,h      paint the rectangle with colours running in from its four edges, with the paper's grain
            rows:x,y,w,h      the same from the left and right edge only (a rectangle that spans a gradient's height)
            cols:x,y,w,h      the same from the top and bottom edge only
+           paper:x,y,w,h     like rows, for coarse drawing paper: colours are means of the clean 24 columns on either side
+                             and the grain is cut from them, so no streaks
            flat:x,y,w,h      one colour: the commonest one on the rectangle's border
            empty:x,y,w,h     transparent
            mask:x,y,w,h:RRGGBB,RRGGBB:N   only pixels within 60 of these colours, grown by N pixels, filled from the
@@ -45,7 +47,8 @@ GFX, OUT, CACHE = ROOT / "gfx", ROOT / "work/gfx/en", ROOT / "work/gfx/cache"
 FIELDS = ["id", "clear", "box", "size", "style", "turn", "text"]
 FONTS = {"round": "Fredoka-VF.ttf", "brush": "CaveatBrush-Regular.ttf"}
 SCALE = 6  # drawn this much larger, then averaged down
-INKS = {"title": "622931,835A52,5A4A4A,9C7B62,C5A473,E6DE94,EEE6BD,E6B48B",
+INKS = {"title": "622931,835A52,5A4A4A,9C7B62,C5A473,E6DE94,EEE6BD,E6B48B,A47362,B4836A,CD9C7B,C58B73,946252,625273,62394A,"
+                 "D5C583,736A83,5A6A6A",
         "plate": "7B3939,8B4141,AC8383,BD9C94,D5C5BD,E6E6E6"}  # the Japanese letterings, outline to fill
 CONDENSE = 62  # percent: narrower letters than this are not readable at these sizes
 
@@ -142,7 +145,29 @@ def spread(area, hole, ways):
     return out
 
 
-SIDES = {"fill": ((0, 1), (0, -1), (1, 0), (-1, 0)), "rows": ((0, 1), (0, -1)), "cols": ((1, 0), (-1, 0))}
+def paper(im, x, y, w, h, side=24, block=8):
+    """Colours for x,y,w,h from the clean columns left and right of it: their row means, smoothed, run into each other;
+    over them blocks of the columns' own grain."""
+    if x < side or x + w + side > im.shape[1]:
+        raise Bad(f"paper:{x},{y},{w},{h}: needs {side} clean columns on both sides")
+    means, grain = [], []
+    for part in (im[y:y + h, x - side:x, :3].astype(float), im[y:y + h, x + w:x + w + side, :3].astype(float)):
+        row = np.pad(part.mean(axis=1), ((4, 4), (0, 0)), mode="edge")
+        row = np.stack([row[k:k + 9].mean(axis=0) for k in range(h)])
+        means.append(row)
+        grain.append(part - row[:, None])
+    t = ((np.arange(w) + 0.5) / w)[None, :, None]
+    out = means[0][:, None] * (1 - t) + means[1][:, None] * t
+    draw = np.random.default_rng(x * 7919 + y)
+    for top in range(0, h, block):
+        for left in range(0, w, block):
+            high, wide = min(block, h - top), min(block, w - left)
+            j, i = draw.integers(0, h - high + 1), draw.integers(0, side - wide + 1)
+            out[top:top + high, left:left + wide] += grain[draw.integers(2)][j:j + high, i:i + wide]
+    return np.clip(out, 0, 255)
+
+
+SIDES = {"fill":((0, 1), (0, -1), (1, 0), (-1, 0)), "rows": ((0, 1), (0, -1)), "cols": ((1, 0), (-1, 0))}
 SIDES["mask"] = SIDES["fill"] + ((1, 1), (1, -1), (-1, 1), (-1, -1))
 
 
@@ -166,6 +191,9 @@ def clear(im, step):
         edge = ring[~inside]
         found, count = np.unique(edge[edge[:, 3] > 0], axis=0, return_counts=True)
         im[y:y + h, x:x + w] = found[count.argmax()]
+        return im
+    if how == "paper":
+        im[y:y + h, x:x + w, :3] = paper(im, x, y, w, h)
         return im
     if how not in SIDES:
         raise Bad(f"unknown clear step {step!r}")

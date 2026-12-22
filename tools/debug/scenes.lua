@@ -81,7 +81,7 @@ scenes.talk = { script = 2, mark = { pads = true } }
 scenes.talk_page = { script = 2, mark = { pads = true }, after = { "square" }, settle = 120 }
 scenes.talk_quit = { script = 2, keys = { "cross" }, mark = { op = 0xA6 } }
 scenes.kana_team = { script = 3, mark = { pads = true } }
-scenes.kana_ask = { script = 3, keys = { "square" }, mark = { op = 0xA6, nth = 2 }, settle = 90 }
+scenes.kana_ask = { script = 3, keys = { "square" }, mark = { op = 0xA6, nth = 2 }, settle = 300 }
 scenes.kana_chart = { script = 3, keys = { "square", "circle" }, mark = { pads = true, nth = 2 }, settle = 200 }
 scenes.stickers = { script = 4, vars = with(ALL, STICKERS), mark = { pads = true }, settle = 300 }
 for group = 1, 6 do
@@ -98,7 +98,7 @@ scenes.saved = { script = 7, mark = { op = 0x9C }, wait = 300, after = { "circle
 
 -- Events: the first spoken line; the mini-game alone (MODE 1), waiting for the player; its "well done" animation
 for n = 201, 237 do
-  scenes["event_" .. n] = { script = n, vars = event(n, 0), mark = { op = 0x85, nth = 1 }, settle = 60 }
+  scenes["event_" .. n] = { script = n, vars = event(n, 0), mark = { op = 0x85, nth = 1 } }
 end
 for n = 202, 237 do
   if n ~= 219 and n ~= 223 then
@@ -126,7 +126,7 @@ scenes.blue_202 = { script = 202, vars = event(202, 1), mark = { op = 0x85, nth 
 -- right door here, and in 232, 234 and 236 the choice (bank 12 [CE]) is one that is never right (which button is wrong is
 -- drawn at random). 207 asks at once when it is only a mini-game.
 for _, n in ipairs({ 204, 207, 232, 233, 234, 235, 236, 237 }) do
-  scenes["ask_" .. n] = { script = n, vars = event(n, n == 207 and 1 or 0), mark = { op = 0xA6 }, settle = 45,
+  scenes["ask_" .. n] = { script = n, vars = event(n, n == 207 and 1 or 0), mark = { op = 0xA6 }, settle = 300,
                           keys = ROUND,
                           hold = n == 235 and doors(0) or (n == 232 or n == 234 or n == 236) and { { 0x12, 0xCE, 8 } } or nil }
 end
@@ -148,4 +148,8 @@ for e, n in pairs({ [189] = 232, [190] = 237, [191] = 233, [192] = 235, [193] = 
                     [196] = 227, [197] = 228, [198] = 229, [199] = 230 }) do
   scenes["eyecatch_" .. e] = { script = n, vars = event(n, 0), eyecatch = e, setup = 0x21, settle = 230 }
 end
+for _, s in pairs(scenes) do  -- in a script, long enough for a full text box and the two plates of a question
+  if s.script and not s.settle then s.settle = 300 end
+end
+scenes.main_menu.settle = 300
 return T

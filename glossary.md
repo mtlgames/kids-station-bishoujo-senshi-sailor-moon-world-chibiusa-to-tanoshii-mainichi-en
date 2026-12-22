@@ -140,7 +140,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 
 ## Buttons drawn as pictures (dialogue that names them must match)
 - はい Yes; いいえ No; すすむ Next; もどる Back; えらぶ Choose; きめる OK; おてほん Example; すた～と Start!; みる Look;
-  わたる Cross; かたづける Put Away; すてる Throw Away; にがさない Don't Let Go; にがす Let Go; ひく Minus;
+  わたる Cross; かたづける Put Away; すてる Trash; にがさない Stop Her; にがす Let Her Go; ひく Minus;
   ぐー Rock; ちょき Scissors; ぱー Paper; おめでとう CONGRATULATIONS; セーブちゅう Saving; NEW.
 - Flowers: チューリップ Tulip, ひまわり Sunflower, カーネーション Carnation, たんぽぽ Dandelion.
 - Animals: きつね Fox, うさぎ Rabbit, ぞう Elephant, きりん Giraffe. Fruit: みかん Orange, りんご Apple, いちご Strawberry, メロン Melon.

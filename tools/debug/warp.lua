@@ -5,7 +5,7 @@
 --   Options, each --var NAME=1: STAY (don't end the run: go on with your own --mash or --route-str), TRACE (log the
 --   script position at every change). PRESS={'cross'} and GAP=50 replace the scene's own keys and
 --   the frames between them (to lose a mini-game, say). SETTLE=300 stays at least that long at the scene (a full
---   text box needs about 200). Under scene_states.py each run adds "scene, most sprite-packet bytes" to work/qa/pool.txt.
+--   text box needs about 200). RAND=n seeds what the event draws at random. Under scene_states.py each run adds "scene, most sprite-packet bytes" to work/qa/pool.txt.
 --   scene_states.py regen also passes SCENE_FLAG/SCENE_VAL (the RAM byte proving the scene is reached): this logs
 --   "SCENE_OK <scene>" / "SCENE_FAIL <scene>" each time the check flips, and the last line must be SCENE_OK.
 --   The check is the flag AND the scene's mark, so a run that stops short of its mark fails.
@@ -29,6 +29,8 @@ local OVERLAY, OPENING, EVENT = 0x80063E68, 0x564F4D5C, 0x5441445C  -- "\MOV", "
 local OPEN_STATE = 0x8003E180  -- 00 logo movie, 10 health notice, 11 card check, 20 opening, 40 title, 50 leave, 80 parents
 local MOVIE_CALLS, JAL_MOVIE = { 0x8006449C, 0x8006451C, 0x80064540 }, 0x0C019DCF  -- jal 0x8006773C
 local MOVIE_TURN = 0x80068320  -- 0: OP_00 plays next, 1: OP_01
+local BIOS_RAND = 0x80009010             -- state of the BIOS's rand(), the only one the game uses (command D1, EXE)
+local LAST_DRAW = 0x80076418             -- D1 adds 1 to n-1 to it: never the last question again, never number 0 after a boot
 local SAVE_PTR, PLAYED = 0x8003E1D0, 0x1E  -- save block; its byte 0x1E is set once the button lesson was seen
 local MESSAGE, MESSAGE_DRAWN = 0x8003E1C8, 0x8003E1C4  -- memory-card message wanted, and the one last drawn
 local NOT_LOADED, checked, stays = 0x1F, false, 0  -- stays: frames our message has been up
@@ -171,7 +173,14 @@ L.on_frame(function(n)
       for _, v in ipairs(scene and scene.vars or {}) do M.w16(M.var(v[1], v[2]), v[3]) end
       from_base = M.u32(VM_BASE)
       enter("there", n)
-    elseif n > since + 30 then jump(n); enter("jump", n) end
+    elseif n > since + 30 then
+      if RAND then  -- the game never seeds it: runs of the same length draw the same
+        M.w32(BIOS_RAND, RAND)
+        M.w32(LAST_DRAW, RAND % 60)
+      end
+      jump(n)
+      enter("jump", n)
+    end
   elseif phase == "jump" then
     if M.u32(VM_BASE) ~= from_base then
       if not scene.eyecatch and M.u8(SETUP) == 0 and M.pc() > 0x31

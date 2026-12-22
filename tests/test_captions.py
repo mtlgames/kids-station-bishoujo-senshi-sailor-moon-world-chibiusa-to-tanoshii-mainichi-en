@@ -118,6 +118,12 @@ def test_a_movie_without_captions_is_left_alone(player, noise):
     assert (player.picture(noise) == noise).all()
 
 
+def test_the_second_row_leaves_the_tails_of_the_first():
+    white = lambda im: int(((im[..., :3].min(axis=2) > 200) & (im[..., 3] > 200)).sum())  # noqa: E731
+    one, two = (white(captions.lettering("song", t)) for t in ("shy girl,", "shy girl,\\nshy girl,"))
+    assert two == 2 * one
+
+
 def test_the_colours_of_a_caption():
     for row in samples("EVENT.BIN")[1]:
         _, _, im = captions.placed(row)

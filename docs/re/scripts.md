@@ -50,10 +50,15 @@ Argument layouts are the `ARGS` table and `extra()` in `tools/evscript.py`, read
 | CC, B8, CD | expression; -; - | load a script into the spare buffer; still loading?; enter it |
 | B7 | expression | load a MINI entry in advance |
 | D5 | expression | movie: 0-5 = `MK_00`-`MK_05`, 6 = `DC_00` |
+| D1 | n, byte | draw a question (0x8006AB04): `f[1]` = one of 0 to n-1, `f[2]`-`f[4]` = three answers, `f[1]` among them (second byte 1: not in `f[2]`). The number is the last draw (0x80076418) + 1 to n-1, mod n: never the same question twice running, and never number 0 as the first draw after a boot |
 | CB | - | "well done" animation of a mini-game |
 | 9C | expression | save to the memory card |
 | 98 | - | is the play time over? |
 | 9E | byte | back to the title |
+
+In expressions, `A1 n` is the difficulty of subject n (0 numbers, 1 words, 2 shapes, 3 colours, 4 manners, 5 games): 0 easy,
+1 normal, 2 hard, from the six skills of the save (`debug.md`). Events 202-225 read it into bank 12 [C9] at their start;
+it decides which questions they ask and how many answers they show. The battles 226-237 set [C9] themselves.
 
 Debug strings show the bank names: `f[...]` is bank 14 (`f[100]` = the stage step), `p[...]` a parameter bank. Bank 11
 is saved: its variables are in `debug.md`.

@@ -1,0 +1,19 @@
+# Plates whose word must stand in the middle, checked by tools/qa.py with inkbox.py: shot below work/, rect inside the
+# frame (x,y,w,h), colour of the letters' fill or - (anything unlike the plate), what it is
+states/ask_204.png	136,40,86,22	255,120,120	Yes, every question
+states/ask_204.png	136,120,86,22	140,140,255	No, every question
+qa/play/reward_finished_1/l_004593.png	144,155,60,14	230,230,230	Back, story select
+qa/play/talk_1/l_003259.png	76,25,60,14	230,230,230	Back, chat
+qa/play/talk_1/l_003259.png	208,25,60,14	230,230,230	Choose, chat
+qa/play/stickers_1/l_003272.png	92,151,60,14	230,230,230	Back, sticker album
+states/stickers.png	192,151,60,14	230,230,230	OK, sticker album
+qa/play/event_208_1/p_005924.png	121,152,70,16	-	OK, building blocks
+qa/play/event_217_1/l_006285.png	209,152,70,16	-	OK, colouring
+qa/play/event_224_1/l_006046.png	181,152,70,16	-	OK, dressing up
+qa/play/event_214_1/l_010291.png	240,28,56,16	-	Look, crossing the road
+states/parents_full.png	63,28,72,16	230,230,230	Right / Tries, parents' screen
+states/parents_full.png	139,28,72,16	230,230,230	Current Level, parents' screen
+states/parents_full.png	229,28,78,16	255,255,255	Play Time, parents' screen
+states/parents_full.png	139,48,72,16	246,246,246	Hard, parents' screen
+states/parents_full.png	139,108,72,16	246,246,246	Easy, parents' screen
+states/parents_full.png	139,148,72,16	246,246,246	Normal, parents' screen

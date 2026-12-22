@@ -11,6 +11,13 @@ save and types every line with these addresses. Lines marked guess are not.
 | `save.py` | show or build a memory card with any progress; `cases` writes the stress saves |
 | `check.py [CUE]` | all of it on one image; states and proof shots land in `work/states` |
 | `boxes.lua` | with `warp.lua` on the marker disc: a shot of every line once it is typed; run by `tools/boxcheck.py shots` |
+| `tour.lua` | with `warp.lua`: plays a scene by itself; run by `tools/tour.py` |
+| `play_time.lua` | sets the play time on the parents' screen, for the stress shots |
+
+`tools/tour.py` plays the scenes by itself (`tour.lua` after `warp.lua`): random keys, a shot of every new line and sprite.
+Its seed sets three things, because a run of one kind sees only part of an event: the keys, the difficulty (`SKILL`, held in
+the save's six skills) and the state of the random generator (`RAND`: the game only uses the BIOS's `rand()`, state at 0x80009010, and never
+seeds it, so runs that take as long draw the same).
 
 **On a changed build:** marks name an instruction ("2nd A6", "1st pad read"), not an offset, so they survive edits to
 the text. They don't survive added or removed instructions of that kind. The code addresses in `warp.lua`

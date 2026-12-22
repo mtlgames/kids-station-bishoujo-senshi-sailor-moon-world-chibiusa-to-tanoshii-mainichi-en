@@ -57,14 +57,15 @@ def build():
     images = parts()
     same = defaultdict(list)
     for ident, blob in images.values():
-        same[blob.rstrip(b"\0")].append(ident)
+        same[blob[:64]].append((ident, blob))
     lines, listed = [], set()
     for key, group, jp, note in rows():
         if key not in images:
             sys.exit(f"{key[0]}/{key[1]} offset {key[2]:x}: no image starts there")
         ident, blob = images[key]
         head, _, _, end = dve.decode(blob)
-        copies = [i for i in same[blob.rstrip(b"\0")] if i != ident]
+        # up to the image's own end: what follows is padding, and not always zeros
+        copies = [i for i, other in same[blob[:64]] if i != ident and other[:end] == blob[:end]]
         listed.update([ident, *copies])
         lines.append("\t".join([ident, f"{head['w']}x{head['h']}", str(head["bpp"]), str(end), group, jp,
                                 " ".join(copies) or "-", note or "-"]))

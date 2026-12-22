@@ -97,11 +97,11 @@ MINI/203.15	72x68	8	2702	story	カーネーション	-	event 203: flower names
 MINI/203.16	72x68	8	2654	story	たんぽぽ	-	event 203: flower names
 MINI/206.9	96x92	8	4458	story	トイレに いきたい という	-	event 206: manners choice
 MINI/206.10	96x92	8	4445	story	トイレの ことは いわない	-	event 206: manners choice
-MINI/207.32	208x56	4	2619	story	すた～と	-	event 207: ball game
+MINI/207.32	208x56	4	2619	story	すた～と	MINI/208.34 MINI/213.47 MINI/226.25 MINI/234.18	event 207: ball game
 MINI/208.15	88x32	4	1034	story	おてほん	-	event 208: building blocks
-MINI/208.33	88x32	4	962	story	きめる	-	event 208: building blocks
+MINI/208.33	88x32	4	962	story	きめる	MINI/224.27	event 208: building blocks
 MINI/209.7	32x52	4	598	wordgame	ぼ	-	event 209: word made of kana tiles, pick the hidden word inside it
-MINI/209.8	32x52	4	605	wordgame	う	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.8	32x52	4	605	wordgame	う	MINI/209.16	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.9	32x52	4	482	wordgame	し	-	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.12	32x52	4	612	wordgame	に	-	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.13	32x52	4	568	wordgame	ん	-	event 209: word made of kana tiles, pick the hidden word inside it
@@ -110,7 +110,7 @@ MINI/209.15	32x52	4	486	wordgame	ょ	-	event 209: word made of kana tiles, pick 
 MINI/209.19	96x40	4	1136	wordgame	にんぎょ	-	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.20	96x40	4	1133	wordgame	んぎょう	-	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.21	96x40	4	1149	wordgame	にぎょう	-	event 209: word made of kana tiles, pick the hidden word inside it
-MINI/209.22	32x52	4	535	wordgame	す	-	event 209: word made of kana tiles, pick the hidden word inside it
+MINI/209.22	32x52	4	535	wordgame	す	MINI/209.30	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.23	32x52	4	577	wordgame	い	-	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.24	32x52	4	614	wordgame	か	-	event 209: word made of kana tiles, pick the hidden word inside it
 MINI/209.27	96x40	4	850	wordgame	いか	-	event 209: word made of kana tiles, pick the hidden word inside it
@@ -161,10 +161,10 @@ MINI/212.14	80x72	8	3425	story	よるの あいさつ	-	event 212: greetings
 MINI/212.15	128x48	8	2899	story	おはよう	-	event 212: greetings
 MINI/212.16	128x48	8	3196	story	こんにちは	-	event 212: greetings
 MINI/212.17	128x48	8	2941	story	こんばんは	-	event 212: greetings
-MINI/213.47	208x56	4	2619	story	すた～と	-	event 213: lunch box
+MINI/213.47	208x56	4	2619	story	すた～と	MINI/207.32 MINI/208.34 MINI/226.25 MINI/234.18	event 213: lunch box
 MINI/214.19	72x32	4	723	story	みる	-	event 214: crossing the road
 MINI/214.20	72x32	4	893	story	わたる	-	event 214: crossing the road
-MINI/217.19	88x32	4	857	story	きめる	-	event 217: colouring
+MINI/217.19	88x32	4	857	story	きめる	MINI/231.14	event 217: colouring
 MINI/218.15	104x32	4	1169	story	かたづける	-	event 218: tidying up
 MINI/218.16	72x32	4	846	story	すてる	-	event 218: tidying up
 MINI/220.7	128x160	4	3271	story	おみくじ	-	event 220: fortune sticks
@@ -194,7 +194,7 @@ MINI/221.27	72x36	4	618	wordgame	ら	-	event 221: riddle answers with one kana m
 MINI/221.28	72x36	4	640	wordgame	え	-	event 221: riddle answers with one kana missing
 MINI/221.29	72x36	4	643	wordgame	さ	-	event 221: riddle answers with one kana missing
 MINI/221.30	72x36	4	595	wordgame	り	-	event 221: riddle answers with one kana missing
-MINI/224.27	88x32	4	962	story	きめる	-	event 224: dress-up doll
+MINI/224.27	88x32	4	962	story	きめる	MINI/208.33	event 224: dress-up doll
 MINI/225.6	72x68	4	1020	story	あか	-	event 225: mixing colours
 MINI/225.7	72x68	4	1087	story	あお	-	event 225: mixing colours
 MINI/225.8	72x68	4	1130	story	きいろ	-	event 225: mixing colours

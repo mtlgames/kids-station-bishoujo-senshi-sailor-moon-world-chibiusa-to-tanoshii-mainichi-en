@@ -31,6 +31,18 @@ def test_clear_takes_the_ink_and_nothing_else(step):
     assert (after[outside] == before[outside]).all()
 
 
+def test_paper_has_the_grain_of_its_sides_and_no_streaks():
+    draw = np.random.default_rng(1)
+    im = np.zeros((30, 120, 4), "int32")
+    im[..., 3] = 255
+    im[..., :3] = 120 + draw.normal(0, 6, (30, 120, 1))
+    im[5:25, 30:90, :3] = 0
+    after = np.array(gfx.clear(im.copy(), "paper:30,5,60,20"))[5:25, 30:90, 0].astype(float)
+    assert 4 < after.std() < 8 and after.mean(axis=1).std() < 2.5 and abs(after.mean() - 120) < 2
+    with pytest.raises(gfx.Bad):
+        gfx.clear(im.copy(), "paper:10,5,60,20")
+
+
 def test_empty_is_transparent():
     assert not np.array(gfx.clear(plate(), "empty:28,8,24,14"))[8:22, 28:52].any()
 

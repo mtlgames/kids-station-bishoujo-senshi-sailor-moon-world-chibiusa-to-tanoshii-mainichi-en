@@ -32,4 +32,4 @@ MINI/211.21	empty:0,0,56,20	0,0,56,20	14	counters_strawberry	0	Strawberry
 MINI/211.18	empty:0,0,64,24	0,0,64,24	16	counters_melon	0	Melon
 MINI/211.22	empty:0,0,56,20	0,0,56,20	14	counters_melon	0	Melon
 MINI/227.46	empty:0,0,40,24	0,0,40,24	16	counters_minus	0	Minus
-MINI/211.1	rows:126,13,160,50	112,17,188,46	34	counters_sign	0	Fruit Shop
+MINI/211.1	paper:126,13,160,46	112,17,188,46	34	counters_sign	0	Fruit Shop

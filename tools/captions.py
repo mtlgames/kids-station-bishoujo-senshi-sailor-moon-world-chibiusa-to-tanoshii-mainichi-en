@@ -88,7 +88,7 @@ def lettering(look, text):
                            (lead * (len(masks) - 1) + math.ceil(masks[-1].height / scale) + 2 * pad) * scale))
     for n, m in enumerate(masks):
         x = {"l": 0, "c": (wide - m.width) // 2, "r": wide - m.width}[align]
-        page.paste(m, (pad * scale + x, (pad + n * lead) * scale))
+        page.paste(255, (pad * scale + x, (pad + n * lead) * scale), m)  # through itself: the line above keeps its tails
     shape = (page.height // scale, scale, page.width // scale, scale)
     ink = np.asarray(page).reshape(shape).mean(axis=(1, 3)) / 255
     cover = np.asarray(gfx.grown(page, width * scale)).reshape(shape).mean(axis=(1, 3)) / 255

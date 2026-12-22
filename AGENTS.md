@@ -14,6 +14,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Pictures: tables in `gfx/` -> `python -X utf8 tools/gfx.py sheet OUT.png GROUP|NAME.. --zoom 2` (Japanese beside English), `check`; originals: `tools/images.py sheet`; into the archives: `tools/pictures.py`
 - Movies:   `gfx/movies/captions.tsv` -> `python -X utf8 tools/movies.py sheet OUT.png` (captions on their frames), `check`; drawn by `asm/movie.asm` + `tools/captions.py`; in the emulator: `sh tools/routes/movie_shots.sh` -> `work/qa/movies`
 - Save:     `python -X utf8 tools/debug/save.py make OUT.mcd --stories --stickers` (memory card with any progress; load it with `--sav OUT.mcd --route tools/routes/load.txt`)
+- QA:       `python -X utf8 tools/qa.py` (phase 8 gate, ~1 minute). After a new disc: `sh tools/routes/everything.sh 3` in the background (all emulator runs, resumable), `tools/qa.py sheets` (prints the review command), then the gate. Never wrap `tools/tour.py` or `tools/sheets.py` in `timeout`: it breaks their process pools
 - Release:  `python -X utf8 tools/release.py --version X.Y` (phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
