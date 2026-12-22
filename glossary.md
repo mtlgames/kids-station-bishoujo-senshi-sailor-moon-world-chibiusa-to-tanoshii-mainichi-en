@@ -1,17 +1,16 @@
-# Glossary - <Game title>
+# Glossary - Kids Station: Bishoujo Senshi Sailor Moon World - Chibiusa to Tanoshii Mainichi
 
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
 
-## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: <kept, hyphenated (Johannes-san) | dropped>. Name order: <JP | Western>.
-- Romanisation source: <official art / anime / Hepburn>.
-- Credits: <stay kanji | English>.
-- Register / flavour: <e.g. keep light JP flavour>. Sound effects: <*Slam!*>.
-- Abbreviations: <default: full names and terms everywhere, prefer engine changes over shortening>.
+## Rulings (options and reasons in docs/decisions.md)
+- Honorifics: kept, hyphenated (Usagi-chan). Name order: Western (given name first).
+- Romanisation source: official English names where they exist, else an earlier fan patch, else Hepburn without macrons.
+- Credits: English.
+- Register / flavour: to settle in phase 6, before the first batch. The game is for small children: plain words, short sentences.
+- Abbreviations: full names and terms everywhere; prefer engine changes over shortening.
 
 ## Style rules
-- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
-- <voice notes per character, or point to docs/style-reference.md>
+- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?
 
 ## Characters
 | JP | EN | max | notes | Avoid |
@@ -26,4 +25,3 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 |---|---|---|---|---|
 
 ## Decisions from earlier batches
-- <batch> <JP> -> <EN> (reason)

@@ -1,0 +1,11 @@
+# Cold boot, no memory card: logos and notices run to ~frame 3200, then the memory-card notice waits for circle.
+3400 -
+6 circle
+# The card check fails without a card and asks "go on without loading?" (circle = yes, cross = no).
+600 -
+6 circle
+# "Don't switch off while the saving mark shows": circle again starts the opening movie.
+600 -
+6 circle
+# The movie's title logo is up at ~frame 6300.
+1680 -
