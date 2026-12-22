@@ -6,6 +6,7 @@
 --            frames apart) until the script gets there. No mark: reached once the scene's images are loaded.
 --            any = true instead of nth: any of the places will do
 --   hold     like vars, but written every frame until the mark is reached: what the script draws at random
+--   poke     { {offset, value}, .. } bytes changed in the loaded script, for a draw that is used in the same frame
 --   via      { mark = .., press = { keys } }: an earlier place, and the keys to press there (a menu on the way)
 --   after    keys pressed once at the mark, `after_gap` frames apart, to go further (menu pages, submenus)
 --   settle   frames from there to the end of the run: the shot and the state are taken then
@@ -116,6 +117,11 @@ for _, n in ipairs({ 202, 203, 212, 213, 215, 216, 217, 219, 220, 221, 222, 223,
                           mark = { op = 0xCB, any = true }, settle = 45, keys = ROUND,
                           hold = n == 235 and doors(2) or nil }
 end
+-- 202 after a right answer, the line about the two pictures beside it (202:0ce9, traffic light and Earth), nth = its place
+-- among the commands 85. The colour f[1] is held at 0 = blue; the flower is loaded in the frame of the draw, before the
+-- hold takes effect, so its load (025c) reads the unused f[63] = 0 instead.
+scenes.blue_202 = { script = 202, vars = event(202, 1), mark = { op = 0x85, nth = 28 }, settle = 200, keys = ROUND,
+                    hold = { { 0x14, 1, 0 }, { 0x14, 0x63, 0 } }, poke = { { 0x267, 0x63 } } }
 -- Yes/no questions inside events. 232 and 234-237 ask "try again?" after a lost game: square is the wrong button in
 -- 236, 235 has no right door here, and in 232 and 234 the choice (bank 12 [CE]) is one that is never right. 207 asks at once when it is only a mini-game.
 for _, n in ipairs({ 204, 207, 232, 233, 234, 235, 236, 237 }) do

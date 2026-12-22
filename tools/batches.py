@@ -275,9 +275,7 @@ def glossary():
 def problems(entry, en, terms):
     """Every rule, on one line of English."""
     jp = entry["jp"]
-    # save title: 23 letters, no room for every name in it. 202:0ce9: the "blue" of a traffic light, left out of the
-    # lesson on blue because the English calls that light green (glossary.md)
-    if entry["id"] in ("exe:save_title", "202:0ce9"):
+    if entry["id"] == "exe:save_title":  # 23 letters: no room for every name in it
         terms = []
     if not en.strip():
         return ["empty English"] if TOKEN.sub("", jp).strip(BLANK) else []  # blank padding stays blank

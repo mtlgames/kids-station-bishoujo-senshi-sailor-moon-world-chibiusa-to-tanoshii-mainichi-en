@@ -11,7 +11,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     survey is `docs/re/graphics.tsv` (273 rows; every image on the disc was looked at, by two readers). No earlier
     patch was found.
   - Phase 2: debug tool in `tools/debug/` (notes: `docs/re/debug.md`), proven by `python -X utf8 tools/debug/check.py`
-    (3.5 minutes): 183 scenes from a cold boot, each with a state and a proof shot in `work/states`; 4 stress saves loaded
+    (3.5 minutes): 184 scenes from a cold boot, each with a state and a proof shot in `work/states`; 4 stress saves loaded
     through the game's menus; all 3,204 dialogue lines typed by the game exactly as `tools/evscript.py` decodes them.
     Scenes: every opening screen, movie and card message, every menu, each event's first line, mini-game, title card and
     most questions. Not scenes yet: the later parts of the stories, the second and later questions of a mini-game, the
@@ -37,7 +37,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     10 movies in English or kept (`gfx/movies/captions.tsv`, D14), proven by `python -X utf8 tools/translated.py`. Every
     batch, every story chapter and the captions were read by the review agent on the text as it ships
     (`tools/review.py`; reports in `work/qa/review`, `work/qa/story`); findings are fixed, waived Minors are in
-    `docs/polish.md`. After any text change the check fails until `tools/translated.py stale` is empty again: run
+    `docs/polish.md`, none open. The reviewers read text only: before changing what a line names, look at the pictures
+    the script loads beside it (`202:0ce9` had lost its traffic light that way; scene `blue_202` shows it). After any text change the check fails until `tools/translated.py stale` is empty again: run
     `tools/review.py batch` and `story` (only what changed is read again), then each with `verdicts`. Change a line with
     `python -X utf8 tools/batches.py fix FILE` (id, tab, English; it also changes the line's repeats), a picture in its
     table, then `python -X utf8 tools/gfx.py sheet OUT.png NAME`.

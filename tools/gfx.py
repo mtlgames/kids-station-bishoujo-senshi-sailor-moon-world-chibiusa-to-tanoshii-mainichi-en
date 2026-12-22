@@ -418,7 +418,7 @@ def check():
     bad += misnamed(rows, every, binding((ROOT / "glossary.md").read_text(encoding="utf-8")))
     for name, steps in every.items():
         try:
-            new, old =dve.decode(encoded(name, steps)), images.load(name)
+            new, old = dve.decode(encoded(name, steps)), images.load(name)
             if new[2] == old[2]:
                 bad.append(f"{name}: the English picture is the original")
             if new[:2] != old[:2]:

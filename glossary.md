@@ -16,7 +16,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
   word (わーい～ -> Yaaay!), （...） thoughts -> (...).
 - `[square]` alone or "the `[square]` button": both fine. Choices by button: "Choose with [triangle] or [square]!".
 - "Everyone" (みんな) is the child playing: "everyone" or "you", whatever sounds natural; never "all of you people".
-- Traffic lights: the light the Japanese calls blue (あお) is **green**; the lesson on blue (202:0ce9) names the sea instead. Colours of paint, flowers and candy: あお is blue.
+- Traffic lights: the light the Japanese calls blue (あお) is **green**. One exception: the lesson on blue (202:0ce9) calls it blue, because the game shows a picture of a traffic light with its blue lamp lit (MINI/202.25) and one of the Earth (MINI/202.26) beside that line; the line has to name both. Colours of paint, flowers and candy: あお is blue.
 - Counting: digits as in the Japanese (１こ -> 1). Counting words (わ, ば, こ, つ, にん) have no English form.
 
 ## Characters

@@ -17,7 +17,8 @@ the text. They don't survive added or removed instructions of that kind. The cod
 (`MOVIE_CALLS`) belong to `OPENING.BIN`: check them if that file is ever patched.
 What an event draws at random (order of questions, colours, fortunes) follows loading times, so it differs between
 builds: a scene behind a mini-game goes round the buttons, takes `any` of the marks or holds the deciding variable
-(`hold`). Bank 12 [CE] is the player's choice in 232 and 234; bank 14 [1] the colour asked for and [2]-[4] the doors in 235.
+(`hold`). A draw used in the same frame is over before `hold` can act: `poke` changes the loaded script instead (`blue_202`).
+Bank 12 [CE] is the player's choice in 232 and 234; bank 14 [1] the colour asked for and [2]-[4] the doors in 235.
 
 ## Overlays
 

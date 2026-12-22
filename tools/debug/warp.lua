@@ -175,7 +175,10 @@ L.on_frame(function(n)
   elseif phase == "jump" then
     if M.u32(VM_BASE) ~= from_base then
       if not scene.eyecatch and M.u8(SETUP) == 0 and M.pc() > 0x31
-         and (S.packs[scene.script] == nil or M.u8(PACK) == S.packs[scene.script]) then enter("there", n) end
+         and (S.packs[scene.script] == nil or M.u8(PACK) == S.packs[scene.script]) then
+        for _, v in ipairs(scene.poke or {}) do M.w8(M.u32(VM_BASE) + v[1], v[2]) end
+        enter("there", n)
+      end
     elseif M.pc() < STUB and n > since + 60 then
       jump(n); since = n  -- the interpreter was running and wrote its own position back: again
       L.log("RETRY frame " .. n)
