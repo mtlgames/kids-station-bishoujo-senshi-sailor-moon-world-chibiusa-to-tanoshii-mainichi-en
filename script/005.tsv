@@ -1,50 +1,50 @@
 id	voice	en	jp
-005:04a2	48:6		ここでは　あそびを\nえらべるのよ。
-005:0596	21:b		どれで　あそぶか\n[square]ボタンで　えらんで
-005:05cf	91:8		[circle]ボタンで　きめてね。
-005:05ff	1d:3		[triangle]ボタンで　ページを\nかえることが　できるわ。
-005:063d	1a:5		[cross]ボタンで　まえのがめんに\nもどれるわよ。
-005:07cd	82:d		それじゃ　えらんでみてね。
-005:0926	2c:b		この　あそびは　まだ\nえらべないわよ。
-005:0d7d	41:6		おはなの　いろを　あてる\nおはなしよ。
-005:0daa	59:d		おはなの　なまえを\nあてるわよ。
-005:0dd4	73:3		おおきさを　くらべるわよ。
-005:0dfc	59:e		リボンの　ながさを\nくらべるわよ。
-005:0e28	6c:6		おトイレにいく\nおはなしよ。
-005:0e50	8a:7		ルナピーで　あそぼうね。
-005:0e88	9c:8		つみきあそびよ。
-005:0eab	a1:9		ことばあそびよ。
-005:0ece	13:f		はと　と　すずめ　どっちが\nおおいか　あてるのよ。
-005:0f01	48:7		ぜんぶで　なんこか\nかぞえるのよ。
-005:0f2f	9c:9		あいさつしようね。
-005:0f52	82:e		おべんとうを\nつくりましょう。
-005:0f8c	1d:4		おうだんほどうの　わたりかたを\nおぼえましょう。
-005:0fbf	50:c		サンドイッチの　かたちを\nあてましょう。
-005:0fee	62:b		なんにん　きしゃに\nのれるかしら。
-005:1019	8a:8		ぬりえで\nあそびましょう。
-005:1041	8a:9		あとかたづけしましょう。
-005:1068	7b:8		しんごうを\nかぞえましょう。
-005:10a1	7b:9		おみくじを　ひきましょう。
-005:10c9	48:8		ぬけているもじは\nなにかしら？
-005:10f3	59:f		おかしの　もようを\nあてるのよ。
-005:111d	8a:a		かおを　あらいましょう。
-005:1143	50:d		おにんぎょうの　きせかえを\nやりましょう。
-005:1172	91:9		いろを　まぜましょう。
-005:11a8	5a:1		かずが　おおいのは\nどっち？
-005:11d0	50:f		ただしい　あいさつは\nどれかしら。
-005:11fb	73:5		おおきさを\nくらべましょう。
-005:1224	48:9		しんごうは\nなにいろかしら？
-005:124c	3a:4		おトイレで　やることは\nなにかしら。
-005:1278	51:0		ふうせんを　いっぱい\nつくりましょう。
-005:12b5	73:4		ほのおの　ひきざんしょうぶよ。
-005:12e0	8a:b		しりとりを　しましょう。
-005:1306	33:b		なんの　どうぶつの　かげか\nあてましょう。
-005:1336	50:e		とびらに　ライトを\nあてましょう。
-005:1362	82:f		よいことは　どっち？
-005:1386	5a:0		めいろから　ぬけだせるかしら？
-005:13bf	9:e		[square]ボタンで　えらんで\n[circle]ボタンで　きめてね。
-005:13f9	3:4		[triangle]ボタンで　ページを　かえて\n[cross]ボタンで　もどれるわよ。
-005:146c	a5:5		これで　あそぶ？
-005:14e9	98:0		どれで　あそぶの？
-005:150e	62:c		まえの　がめんに　もどる？
-005:153c	82:d		それじゃ　えらんでみてね。
+005:04a2	48:6	Here you can choose a game.	ここでは　あそびを\nえらべるのよ。
+005:0596	21:b	Choose a game to play\nwith the [square] button.	どれで　あそぶか\n[square]ボタンで　えらんで
+005:05cf	91:8	Then press [circle] to pick it!	[circle]ボタンで　きめてね。
+005:05ff	1d:3	The [triangle] button\nturns the page.	[triangle]ボタンで　ページを\nかえることが　できるわ。
+005:063d	1a:5	The [cross] button takes you back\nto the screen before.	[cross]ボタンで　まえのがめんに\nもどれるわよ。
+005:07cd	82:d	All right, go ahead and choose!	それじゃ　えらんでみてね。
+005:0926	2c:b	You can't choose\nthis game yet.	この　あそびは　まだ\nえらべないわよ。
+005:0d7d	41:6	It's a story where you guess\nthe colors of the flowers.	おはなの　いろを　あてる\nおはなしよ。
+005:0daa	59:d	You guess the names\nof the flowers.	おはなの　なまえを\nあてるわよ。
+005:0dd4	73:3	You compare sizes.	おおきさを　くらべるわよ。
+005:0dfc	59:e	You compare\nhow long the ribbons are.	リボンの　ながさを\nくらべるわよ。
+005:0e28	6c:6	It's a story about\ngoing to the potty.	おトイレにいく\nおはなしよ。
+005:0e50	8a:7	Let's play with Luna-P!	ルナピーで　あそぼうね。
+005:0e88	9c:8	You play with blocks.	つみきあそびよ。
+005:0eab	a1:9	It's a word game.	ことばあそびよ。
+005:0ece	13:f	You guess which there are more of,\npigeons or sparrows.	はと　と　すずめ　どっちが\nおおいか　あてるのよ。
+005:0f01	48:7	You count how many\nthere are in all.	ぜんぶで　なんこか\nかぞえるのよ。
+005:0f2f	9c:9	Let's greet people!	あいさつしようね。
+005:0f52	82:e	Let's make a lunch box.	おべんとうを\nつくりましょう。
+005:0f8c	1d:4	Let's learn how to cross\nat a crosswalk.	おうだんほどうの　わたりかたを\nおぼえましょう。
+005:0fbf	50:c	Let's guess the shapes\nof the sandwiches.	サンドイッチの　かたちを\nあてましょう。
+005:0fee	62:b	How many people\ncan ride the train?	なんにん　きしゃに\nのれるかしら。
+005:1019	8a:8	Let's do some coloring.	ぬりえで\nあそびましょう。
+005:1041	8a:9	Let's tidy up.	あとかたづけしましょう。
+005:1068	7b:8	Let's count the traffic lights.	しんごうを\nかぞえましょう。
+005:10a1	7b:9	Let's draw a fortune.	おみくじを　ひきましょう。
+005:10c9	48:8	Which letters are missing?	ぬけているもじは\nなにかしら？
+005:10f3	59:f	You guess the patterns\non the candy.	おかしの　もようを\nあてるのよ。
+005:111d	8a:a	Let's wash our faces.	かおを　あらいましょう。
+005:1143	50:d	Let's play dress-up with a doll.	おにんぎょうの　きせかえを\nやりましょう。
+005:1172	91:9	Let's mix colors.	いろを　まぜましょう。
+005:11a8	5a:1	Which one is there more of?	かずが　おおいのは\nどっち？
+005:11d0	50:f	Which greeting\nis the right one?	ただしい　あいさつは\nどれかしら。
+005:11fb	73:5	Let's compare sizes.	おおきさを\nくらべましょう。
+005:1224	48:9	What color\nis the traffic light?	しんごうは\nなにいろかしら？
+005:124c	3a:4	What do you do\nwhen you go potty?	おトイレで　やることは\nなにかしら。
+005:1278	51:0	Let's blow up lots of balloons.	ふうせんを　いっぱい\nつくりましょう。
+005:12b5	73:4	It's a subtraction battle\nwith flames!	ほのおの　ひきざんしょうぶよ。
+005:12e0	8a:b	Let's play shiritori.	しりとりを　しましょう。
+005:1306	33:b	Let's guess which animal\nmakes each shadow.	なんの　どうぶつの　かげか\nあてましょう。
+005:1336	50:e	Let's shine a light on the doors.	とびらに　ライトを\nあてましょう。
+005:1362	82:f	Which one is the good thing to do?	よいことは　どっち？
+005:1386	5a:0	Can you get out of the maze?	めいろから　ぬけだせるかしら？
+005:13bf	9:e	Choose with [square],\nthen press [circle] to pick it!	[square]ボタンで　えらんで\n[circle]ボタンで　きめてね。
+005:13f9	3:4	Turn the page with [triangle].\nGo back with [cross].	[triangle]ボタンで　ページを　かえて\n[cross]ボタンで　もどれるわよ。
+005:146c	a5:5	Do you want to play this one?	これで　あそぶ？
+005:14e9	98:0	Which one do you want to play?	どれで　あそぶの？
+005:150e	62:c	Go back to the screen before?	まえの　がめんに　もどる？
+005:153c	82:d	All right, go ahead and choose!	それじゃ　えらんでみてね。

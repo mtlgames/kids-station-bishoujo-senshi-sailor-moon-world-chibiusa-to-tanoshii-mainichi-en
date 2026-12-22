@@ -1,0 +1,9 @@
+id	clear	box	size	style	turn	text
+K_PAK/1.0	empty:41,0,80,25;flat:41,25,80,6	42,0,79,32	25	common_yes	0	Yes
+K_PAK/2.0	empty:41,0,80,25;flat:41,25,80,6	42,0,79,32	25	common_no	0	No
+K_PAK/11.0	empty:0,0,64,64	0,0,64,64	40	common_big	0	CON
+K_PAK/12.0	empty:0,0,64,64	0,0,64,64	40	common_big	0	GRA
+K_PAK/13.0	empty:0,0,64,64	0,0,64,64	40	common_big	0	TUL
+K_PAK/14.0	empty:0,0,64,64	0,0,64,64	40	common_big	0	ATI
+K_PAK/15.0	empty:0,0,64,64	0,0,64,64	40	common_big	0	ONS
+K_PAK/16.0	mask:10,9,80,20:F6ACCD,623139,D56283,DE83A4,94415A:1	11,9,78,20	17	common_save	0	Saving

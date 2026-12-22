@@ -1,0 +1,24 @@
+id	clear	box	size	style	turn	text
+KEIKOKU/0.0	empty:20,45,286,35;empty:28,95,266,94	20,55,280,24	18	notice_title	0	···· To all good children ····
+KEIKOKU/0.0	-	38,101,270,24	18	notice_body	0	When you play video games,
+KEIKOKU/0.0	-	38,131,270,24	18	notice_body	0	keep the room bright and
+KEIKOKU/0.0	-	38,161,270,24	18	notice_body	0	sit far away from the TV!
+OP/2.0	paste:M_CRD/0.0:0,0,320,240:0,0;paste:OP/2.0:14,146,80,4:14,146;paste:OP/2.0:213,146,94,4:213,146;paste:OP/2.0:62,100,32,30:63,100	52,27,264,20	15	notice_kid	0	With a memory card, this game
+OP/2.0	-	52,44,264,20	15	notice_kid	0	can save what you do.
+OP/2.0	-	52,69,264,20	15	notice_kid	0	You can play without one, too!
+OP/2.0	-	96,105,220,20	16	notice_btn	0	Press this button.
+OP/2.0	-	98,139,113,18	13	notice_head	0	For Parents
+OP/2.0	-	35,166,281,20	13	notice_par	0	This game can save your progress
+OP/2.0	-	35,181,281,20	13	notice_par	0	if you use a memory card.
+OP/2.0	-	35,203,281,20	13	notice_par	0	You can also play without a memory card.
+OP/12.0	paste:M_CRD/0.0:0,0,320,240:0,0;paste:OP/12.0:223,22,89,48:223,22;paste:OP/12.0:216,71,96,49:216,71;mask:229,30,83,20:F6ACCD,623139,D56283,DE83A4,94415A:1;paste:OP/12.0:14,164,80,4:14,164;paste:OP/12.0:213,164,94,4:213,164;paste:OP/12.0:123,127,32,30:123,127	14,18,206,20	15	notice_kid	0	While you are playing,
+OP/12.0	-	14,38,206,20	15	notice_kid	0	when you see this mark,
+OP/12.0	-	14,58,206,20	15	notice_kid	0	never turn off the power,
+OP/12.0	-	14,78,206,20	15	notice_kid	0	press reset, or take out
+OP/12.0	-	14,98,206,20	15	notice_kid	0	the memory card!
+OP/12.0	-	156,132,160,20	16	notice_btn	0	Yes
+OP/12.0	-	98,157,113,18	13	notice_head	0	For Parents
+OP/12.0	-	42,180,274,20	13	notice_par	0	While playing, when this mark is shown,
+OP/12.0	-	42,196,274,20	13	notice_par	0	do not turn off the power, press RESET,
+OP/12.0	-	42,212,274,20	13	notice_par	0	or remove the memory card.
+OP/12.0	-	228,31,78,20	17	notice_save	0	Saving

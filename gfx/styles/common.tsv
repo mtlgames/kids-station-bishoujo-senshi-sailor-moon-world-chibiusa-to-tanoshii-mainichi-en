@@ -1,0 +1,5 @@
+style	font	weight	fill	outline	width	outline2	width2	shear	align	leading
+common_yes	round	700	F6837B	832020	2.2	-	-	0	c	0
+common_no	round	700	BDB4F6	413983	2.2	-	-	0	c	0
+common_big	round	700	E6D57B>EE9483	622931	3	-	-	0	c	0
+common_save	round	700	F6ACCD	623139	1.4	-	-	0	c	0

@@ -1,0 +1,7 @@
+style	font	weight	fill	outline	width	outline2	width2	shear	align	leading
+parents_table	round	600	E6E6E6	834141	1.4	-	-	0	c	0
+parents_head	round	600	FFFFFF	294A52	1.4	-	-	0	c	0
+parents_level	round	600	F6F6F6	8B4A4A	1.4	-	-	0	c	0
+parents_on	round	700	EEEEEE	294A4A	2	-	-	0	c	0
+parents_off	round	600	BDBDBD	294A4A	1.6	-	-	0	c	0
+parents_help	round	600	E6E6E6	4A527B	1.6	-	-	0	l	0

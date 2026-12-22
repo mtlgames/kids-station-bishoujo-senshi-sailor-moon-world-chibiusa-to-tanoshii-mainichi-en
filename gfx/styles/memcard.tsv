@@ -1,0 +1,5 @@
+style	font	weight	fill	outline	width	outline2	width2	shear	align	leading
+memcard_kid	round	600	D5D5D5	181818	2.0	-	-	0	l	0
+memcard_btn	round	650	D5D5D5	181818	2.2	-	-	0	l	0
+memcard_par	round	500	D5D5D5	181818	1.6	-	-	0	l	0
+memcard_head	round	600	D5D5D5	181818	1.8	-	-	0	c	0

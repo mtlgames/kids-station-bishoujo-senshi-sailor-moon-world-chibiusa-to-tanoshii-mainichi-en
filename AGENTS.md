@@ -10,6 +10,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Scenes:   `python -X utf8 tools/debug/check.py [build/sailor_moon_world_en.cue]` (runs `scene_states.py regen` over all scenes and edited saves, and types every line; states and proof shots in `work/states`; default image: `rom/`)
 - Line:     `python -X utf8 tools/debug/viewer.py 202:048d [--script 1] [--rom CUE --evp EVE_M.EVP]` (any dialogue line in the game's own box; ids: `tools/evscript.py text`)
 - Marker:   `python -X utf8 tools/marker.py` -> build/marker.cue (every line shows its id); `python -X utf8 tools/boxcheck.py` = width gate (`shots` renews its proof from that disc)
+- Text:     `python -X utf8 tools/batches.py fix FILE` (id, tab, English), `check`, `chapters`; review: `tools/review.py batch|story [NAME ..]`; all of phase 6: `python -X utf8 tools/translated.py`
+- Pictures: tables in `gfx/` -> `python -X utf8 tools/gfx.py sheet OUT.png GROUP|NAME.. --zoom 2` (Japanese beside English), `check`; originals: `tools/images.py sheet`
 - Save:     `python -X utf8 tools/debug/save.py make OUT.mcd --stories --stickers` (memory card with any progress; load it with `--sav OUT.mcd --route tools/routes/load.txt`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)

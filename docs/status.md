@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate (phase 5 engine and marker build done 2026-12-22). Last build: `build/marker.cue` only;
-  `build.py` inserts the English of `script/` with the English engine, and without any it gives the dump's SHA-1.
+- **Phase:** 7. Insert, fit, check (phase 6 translation done 2026-12-22). `build.py` inserts the English of `script/` with
+  the English engine; the pictures are drawn but not in the build yet.
 - **Done:**
   - Phase 0: repo, hooks, emulator, disc tools.
   - Phase 1: formats in `docs/re/` (index: `docs/re/README.md`), proven by `python -X utf8 tools/recon/check.py`. All 45
@@ -32,12 +32,22 @@ Updated at the end of every session. Keep it to what the next session needs; his
     lines. Every kind of box is measured with a shot in `docs/boxes.tsv`; `python -X utf8 tools/boxcheck.py` checks them and
     every English line's pixels. Captions over the movies at run time are proven (`docs/re/disc.md`, decision D10), not
     built yet.
-- **Next:** Phase 6: fit the skill's `assets/batches.py` into `tools/batches.py` (limit: 2 lines of `engine.LINE_PX` pixels by
-  `engine.width`, 39 bytes; `gametext.english` refuses what the game can't draw), glossary with the official names, briefs,
-  then batches. `script/` has no speaker column: the portraits and voice ids don't tell; give translators whole scenes.
-- **For phase 6:** three word games and the counters need an English redesign (`docs/re/graphics.md`, last section). Script
-  003 has room for about 34 letters a line on average. The save title takes 23 letters (written full-width). The movie
-  captions need their routine: 1-bit text drawn into the strips by frame number, room for code and text still to be found.
+  - Phase 6: all 3,204 lines in English (`script/`, `glossary.md`, `docs/style-reference.md`) and every row of the graphics
+    survey redrawn from the tables in `gfx/` or kept on purpose (`gfx/keep.tsv`, D13), proven by
+    `python -X utf8 tools/translated.py`. Every batch and every story chapter was read by the review agent
+    (`tools/review.py`; reports in `work/qa/review`, `work/qa/story`) and all findings are fixed. Change a line with
+    `python -X utf8 tools/batches.py fix FILE` (id, tab, English; it also changes the line's repeats), a picture in its
+    table, then `python -X utf8 tools/gfx.py sheet OUT.png NAME`.
+- **Next:** Phase 7:
+  1. Pictures into the build: `gfx.english()` (picture name -> DVE bytes, copies included) through `changes()` in `build.py`.
+     A picture may be larger than the original's bytes: archives can grow, but check the game's load buffers.
+  2. `tools/wordtiles.py`: the tile order of the riddles in event 221 (offsets and values in `docs/wordgames.md`). Until then
+     the tiles there spell nonsense.
+  3. Captions of the movies, not translated yet: the karaoke in `DC_00.STR` and the cast in `OP_01.STR` (D10): 1-bit text
+     drawn into the strips by frame number; room for code and text still to be found.
+  4. The one-command check: `romdiff`-style proof that only the intended files changed, and `tools/check.py` green.
+- **To look at in the emulator (phase 8):** the shiritori plates (MINI/229: the gold last sound is laid over the word at the
+  game's own offset); CON-GRA-TUL-ATI-ONS (K_PAK/11-15) as they fly in; the split sticker lines of script 004.
 - **Open bugs:** none.
 - **Waiting on the user:** (not blocking)
   - Check that the PCSX-Redux window in `tools/pcsx/` takes your keyboard; unattended runs only prove headless input.

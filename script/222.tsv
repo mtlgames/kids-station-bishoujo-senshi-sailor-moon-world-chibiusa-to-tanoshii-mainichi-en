@@ -1,59 +1,59 @@
 id	voice	en	jp
-222:0494	33:0		さあ　そろそろ\nおやつの　じかんね。
-222:04b2	6b:d		ちびうさちゃん\nおやつを　たべましょう。
-222:04e5	a9:8		やったぁ！
-222:0531	33:1		わあー　おやつが\nいっぱいあるよ。
-222:0572	11:1		ほら　あかい　みずたまもようの\nキャンディーが　あるわよ。
-222:05a9	11:2		ほら　あかい　しまもようの\nキャンディーが　あるわよ。
-222:05de	9:c		ほら　あかい　うずまきもようの\nキャンディーが　あるわよ。
-222:0615	c:1		ほら　あおい　みずたまもようの\nキャンディーが　あるわよ。
-222:064c	e:5		ほら　あおい　しまもようの\nキャンディーが　あるわよ。
-222:0681	e:6		ほら　あおい　うずまきもようの\nキャンディーが　あるわよ。
-222:06b8	11:3		ほら　きいろいみずたまもようの\nキャンディーが　あるわよ。
-222:06ef	e:7		ほら　きいろい　しまもようの\nキャンディーが　あるわよ。
-222:0725	e:8		ほら　きいろいうずまきもようの\nキャンディーが　あるわよ。
-222:0767	97:8		えっ　どこどこ？
-222:0792	91:0		ほら　あれよ。
-222:07c9	1c:b		えっ　あかい\nみずたまもようって
-222:07f1	2c:4		えっ　あかい\nしまもようって
-222:0817	13:d		えっ　あかい\nうずまきもようって
-222:083f	1c:c		えっ　あおい\nみずたまもようって
-222:0867	33:2		えっ　あおい\nしまもようって
-222:088d	16:a		えっ　あおい\nうずまきもようって
-222:08b5	13:e		えっ　きいろい\nみずたまもようって
-222:08de	2c:5		えっ　きいろい\nしまもようって
-222:0905	1c:d		えっ　きいろい\nうずまきもようって
-222:0921	a1:4		どれかな？
-222:0931	8a:0		みんなは　わかる？
-222:0a21	39:6		[triangle]　[square]ボタンの　なかから\nえらんでね。
-222:0a4c	16:b		[triangle]　[square]　[circle]ボタンの　なかから\nえらんでね。
-222:0a7c	4:c		そうね。　このキャンディーは\nあかくて　みずたまのもようね。
-222:0ab4	5:8		そうね。このキャンディーは\nあかくて　しまのもようね。
-222:0ae9	4:1		そうね。　このキャンディーは\nあかくて　うずまきのもようね。
-222:0b21	3:b		そうね。　このキャンディーは\nあおくて　みずたまのもようね。
-222:0b59	3:c		そうね。　このキャンディーは\nあおくて　しまのもようね。
-222:0b8f	4:2		そうね。　このキャンディーは\nあおくて　うずまきのもようね。
-222:0bc7	4:3		そうね。　このキャンディーは\nきいろで　みずたまのもようね。
-222:0bff	4:4		そうね。　このキャンディーは\nきいろで　しまのもようね。
-222:0c35	4:d		そうね。　このキャンディーは\nきいろで　うずまきのもようね。
-222:0cb7	72:d		はい　ちびうさちゃんに\nあげるね。
-222:0cf0	7b:0		わーい　ありがとう！
-222:0d05	4f:f		みんな　おしえてくれて\nありがとう！
-222:0d47	59:3		さあ　ちびうさちゃん\nかえりましょう。
-222:0d7e	39:7		うん　レイちゃん\nばいばーい！
-222:0dd7	50:0		うらないが　あたりますように！
-222:0f3e	62:3		このいろは　あおじゃないわよ。
-222:0fdd	26:d		あおは　うみや\nそらの　いろよ。
-222:1005	62:4		このいろは\nきいろじゃないわよ。
-222:10a5	19:9		きいろは　たんぽぽや\nレモンの　いろよ。
-222:10d3	72:e		このいろは　あかじゃないわよ。
-222:1172	19:a		あかは　りんごや\nしょうぼうしゃの　いろよ。
-222:1201	91:1		もようも　ちがうわよ。
-222:1233	40:a		これは　みずたまもよう\nじゃないわよ。
-222:125f	50:1		これは　しまもよう\nじゃないわよ。
-222:1289	39:8		これは　うずまきもよう\nじゃないわよ。
-222:12ab	9c:3		もういちど　えらんでね。
-222:12d4	39:9		[triangle]　[square]ボタンの　なかから\nえらんでね。
-222:12fe	9:3		[triangle]　[square]　[circle]ボタンの　なかから\nえらんでね。
-222:131e	79:5		ちょっと　むずかしいから\nがんばってね。
-222:1340	95:8		それは　さっき　えらんだよ。
+222:0494	33:0	Well now, it's just about\nsnack time.	さあ　そろそろ\nおやつの　じかんね。
+222:04b2	6b:d	Chibiusa-chan,\nlet's have a snack.	ちびうさちゃん\nおやつを　たべましょう。
+222:04e5	a9:8	Yippee!	やったぁ！
+222:0531	33:1	Wooow! Look at\nall the snacks!	わあー　おやつが\nいっぱいあるよ。
+222:0572	11:1	Look, there's a red\npolka dot candy.	ほら　あかい　みずたまもようの\nキャンディーが　あるわよ。
+222:05a9	11:2	Look, there's a red\nstriped candy.	ほら　あかい　しまもようの\nキャンディーが　あるわよ。
+222:05de	9:c	Look, there's a red\nswirl candy.	ほら　あかい　うずまきもようの\nキャンディーが　あるわよ。
+222:0615	c:1	Look, there's a blue\npolka dot candy.	ほら　あおい　みずたまもようの\nキャンディーが　あるわよ。
+222:064c	e:5	Look, there's a blue\nstriped candy.	ほら　あおい　しまもようの\nキャンディーが　あるわよ。
+222:0681	e:6	Look, there's a blue\nswirl candy.	ほら　あおい　うずまきもようの\nキャンディーが　あるわよ。
+222:06b8	11:3	Look, there's a yellow\npolka dot candy.	ほら　きいろいみずたまもようの\nキャンディーが　あるわよ。
+222:06ef	e:7	Look, there's a yellow\nstriped candy.	ほら　きいろい　しまもようの\nキャンディーが　あるわよ。
+222:0725	e:8	Look, there's a yellow\nswirl candy.	ほら　きいろいうずまきもようの\nキャンディーが　あるわよ。
+222:0767	97:8	Huh? Where, where?	えっ　どこどこ？
+222:0792	91:0	Look, that one!	ほら　あれよ。
+222:07c9	1c:b	Huh? A red\npolka dot one...	えっ　あかい\nみずたまもようって
+222:07f1	2c:4	Huh? A red\nstriped one...	えっ　あかい\nしまもようって
+222:0817	13:d	Huh? A red\nswirl one...	えっ　あかい\nうずまきもようって
+222:083f	1c:c	Huh? A blue\npolka dot one...	えっ　あおい\nみずたまもようって
+222:0867	33:2	Huh? A blue\nstriped one...	えっ　あおい\nしまもようって
+222:088d	16:a	Huh? A blue\nswirl one...	えっ　あおい\nうずまきもようって
+222:08b5	13:e	Huh? A yellow\npolka dot one...	えっ　きいろい\nみずたまもようって
+222:08de	2c:5	Huh? A yellow\nstriped one...	えっ　きいろい\nしまもようって
+222:0905	1c:d	Huh? A yellow\nswirl one...	えっ　きいろい\nうずまきもようって
+222:0921	a1:4	Which one is it?	どれかな？
+222:0931	8a:0	Do you know, everyone?	みんなは　わかる？
+222:0a21	39:6	Choose with\n[triangle] or [square]!	[triangle]　[square]ボタンの　なかから\nえらんでね。
+222:0a4c	16:b	Choose with\n[triangle], [square] or [circle]!	[triangle]　[square]　[circle]ボタンの　なかから\nえらんでね。
+222:0a7c	4:c	That's right. This candy is red,\nwith a polka dot pattern.	そうね。　このキャンディーは\nあかくて　みずたまのもようね。
+222:0ab4	5:8	That's right. This candy is red,\nwith a striped pattern.	そうね。このキャンディーは\nあかくて　しまのもようね。
+222:0ae9	4:1	That's right. This candy is red,\nwith a swirl pattern.	そうね。　このキャンディーは\nあかくて　うずまきのもようね。
+222:0b21	3:b	That's right. This candy is blue,\nwith a polka dot pattern.	そうね。　このキャンディーは\nあおくて　みずたまのもようね。
+222:0b59	3:c	That's right. This candy is blue,\nwith a striped pattern.	そうね。　このキャンディーは\nあおくて　しまのもようね。
+222:0b8f	4:2	That's right. This candy is blue,\nwith a swirl pattern.	そうね。　このキャンディーは\nあおくて　うずまきのもようね。
+222:0bc7	4:3	That's right. This candy is yellow,\nwith a polka dot pattern.	そうね。　このキャンディーは\nきいろで　みずたまのもようね。
+222:0bff	4:4	That's right. This candy is yellow,\nwith a striped pattern.	そうね。　このキャンディーは\nきいろで　しまのもようね。
+222:0c35	4:d	That's right. This candy is yellow,\nwith a swirl pattern.	そうね。　このキャンディーは\nきいろで　うずまきのもようね。
+222:0cb7	72:d	Here, Chibiusa-chan.\nThis is for you.	はい　ちびうさちゃんに\nあげるね。
+222:0cf0	7b:0	Yaaay! Thank you!	わーい　ありがとう！
+222:0d05	4f:f	Thanks for telling me,\neveryone!	みんな　おしえてくれて\nありがとう！
+222:0d47	59:3	Well, Chibiusa-chan,\nlet's go home.	さあ　ちびうさちゃん\nかえりましょう。
+222:0d7e	39:7	Okay! Bye-byeee,\nRei-chan!	うん　レイちゃん\nばいばーい！
+222:0dd7	50:0	I hope the fortune comes true!	うらないが　あたりますように！
+222:0f3e	62:3	This color isn't blue.	このいろは　あおじゃないわよ。
+222:0fdd	26:d	Blue is the color of\nthe sea and the sky.	あおは　うみや\nそらの　いろよ。
+222:1005	62:4	This color isn't yellow.	このいろは\nきいろじゃないわよ。
+222:10a5	19:9	Yellow is the color of\ndandelions and lemons.	きいろは　たんぽぽや\nレモンの　いろよ。
+222:10d3	72:e	This color isn't red.	このいろは　あかじゃないわよ。
+222:1172	19:a	Red is the color of\napples and fire trucks.	あかは　りんごや\nしょうぼうしゃの　いろよ。
+222:1201	91:1	The pattern is wrong, too.	もようも　ちがうわよ。
+222:1233	40:a	This isn't\na polka dot pattern.	これは　みずたまもよう\nじゃないわよ。
+222:125f	50:1	This isn't\na striped pattern.	これは　しまもよう\nじゃないわよ。
+222:1289	39:8	This isn't\na swirl pattern.	これは　うずまきもよう\nじゃないわよ。
+222:12ab	9c:3	Choose one more time.	もういちど　えらんでね。
+222:12d4	39:9	Choose with\n[triangle] or [square]!	[triangle]　[square]ボタンの　なかから\nえらんでね。
+222:12fe	9:3	Choose with\n[triangle], [square] or [circle]!	[triangle]　[square]　[circle]ボタンの　なかから\nえらんでね。
+222:131e	79:5	This one's a little tricky,\nso do your best!	ちょっと　むずかしいから\nがんばってね。
+222:1340	95:8	You already chose that one.	それは　さっき　えらんだよ。

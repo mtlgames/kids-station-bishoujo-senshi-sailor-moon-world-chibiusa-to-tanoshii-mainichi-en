@@ -1,0 +1,8 @@
+style	font	weight	fill	outline	width	outline2	width2	shear	align	leading
+notice_kid	round	600	D5D5D5	181818	2.0	-	-	0	l	0
+notice_btn	round	650	D5D5D5	181818	2.2	-	-	0	l	0
+notice_par	round	500	D5D5D5	181818	1.6	-	-	0	l	0
+notice_head	round	600	D5D5D5	181818	1.8	-	-	0	c	0
+notice_title	round	600	E6E6E6	101010	1.2	-	-	0	c	0
+notice_body	round	500	E6E6E6	101010	1.2	-	-	0	l	0
+notice_save	round	700	F6ACCD	623139	1.4	-	-	0	c	0

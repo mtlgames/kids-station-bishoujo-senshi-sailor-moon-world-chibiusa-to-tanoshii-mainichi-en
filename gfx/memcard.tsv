@@ -1,0 +1,178 @@
+id	clear	box	size	style	turn	text
+M_CRD/1.0	empty:0,0,320,240;paste:M_CRD/1.0:14,134,80,4:14,134;paste:M_CRD/1.0:213,134,94,4:213,134;paste:M_CRD/4.0:62,81,32,30:72,96;paste:M_CRD/23.0:152,88,31,30:152,96	46,32,270,20	15	memcard_kid	0	The memory card isn't ready yet.
+M_CRD/1.0	-	46,57,270,20	15	memcard_kid	0	May I get it ready?
+M_CRD/1.0	-	105,101,211,20	16	memcard_btn	0	Yes
+M_CRD/1.0	-	185,101,131,20	16	memcard_btn	0	No
+M_CRD/1.0	-	98,127,113,18	13	memcard_head	0	For Parents
+M_CRD/1.0	-	35,141,281,20	13	memcard_par	0	The memory card in MEMORY CARD slot 1
+M_CRD/1.0	-	35,156,281,20	13	memcard_par	0	is not formatted.
+M_CRD/1.0	-	35,171,281,20	13	memcard_par	0	It needs to be formatted.
+M_CRD/1.0	-	35,193,281,20	13	memcard_par	0	Format it?
+M_CRD/2.0	empty:0,0,320,240;paste:M_CRD/2.0:14,118,80,4:14,118;paste:M_CRD/2.0:213,118,94,4:213,118	48,40,268,20	15	memcard_kid	0	I'll get the memory card ready
+M_CRD/2.0	-	48,57,268,20	15	memcard_kid	0	so we can save.
+M_CRD/2.0	-	48,74,268,20	15	memcard_kid	0	Don't take out the memory card.
+M_CRD/2.0	-	98,111,113,18	13	memcard_head	0	For Parents
+M_CRD/2.0	-	35,125,281,20	13	memcard_par	0	The memory card in MEMORY CARD slot 1
+M_CRD/2.0	-	35,140,281,20	13	memcard_par	0	will now be formatted.
+M_CRD/2.0	-	35,155,281,20	13	memcard_par	0	Do not remove the memory card.
+M_CRD/4.0	empty:0,0,320,240;paste:M_CRD/4.0:14,130,80,4:14,130;paste:M_CRD/4.0:213,130,94,4:213,130;paste:M_CRD/4.0:62,81,32,30:77,81	39,40,277,20	15	memcard_kid	0	I won't get the memory card ready.
+M_CRD/4.0	-	110,86,206,20	16	memcard_btn	0	Press this button.
+M_CRD/4.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/4.0	-	52,137,264,20	13	memcard_par	0	Formatting of the memory card in
+M_CRD/4.0	-	52,152,264,20	13	memcard_par	0	MEMORY CARD slot 1 was canceled.
+M_CRD/5.0	empty:0,0,320,240;paste:M_CRD/5.0:14,130,80,4:14,130;paste:M_CRD/5.0:213,130,94,4:213,130	48,36,268,20	15	memcard_kid	0	I'm saving to the memory card.
+M_CRD/5.0	-	48,53,268,20	15	memcard_kid	0	Don't take out the memory card.
+M_CRD/5.0	-	48,70,268,20	15	memcard_kid	0	Wait just a moment.
+M_CRD/5.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/5.0	-	60,137,256,20	13	memcard_par	0	Writing data to the memory card.
+M_CRD/5.0	-	60,152,256,20	13	memcard_par	0	Do not remove the memory card.
+M_CRD/7.0	empty:0,0,320,240;paste:M_CRD/7.0:14,130,80,4:14,130;paste:M_CRD/7.0:213,130,94,4:213,130;paste:M_CRD/4.0:62,81,32,30:77,81	107,36,209,20	15	memcard_kid	0	I couldn't save.
+M_CRD/7.0	-	110,86,206,20	16	memcard_btn	0	Press this button.
+M_CRD/7.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/7.0	-	124,137,192,20	13	memcard_par	0	Save failed.
+M_CRD/11.0	empty:0,0,320,240;paste:M_CRD/11.0:14,130,80,4:14,130;paste:M_CRD/11.0:213,130,94,4:213,130	32,24,284,20	15	memcard_kid	0	I'm checking the memory card.
+M_CRD/11.0	-	32,41,284,20	15	memcard_kid	0	Don't turn off the power, press reset,
+M_CRD/11.0	-	32,58,284,20	15	memcard_kid	0	or take out the memory card.
+M_CRD/11.0	-	32,75,284,20	15	memcard_kid	0	Wait just a moment.
+M_CRD/11.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/11.0	-	41,137,275,20	13	memcard_par	0	Checking the memory card.
+M_CRD/11.0	-	41,152,275,20	13	memcard_par	0	Do not turn off the power, press RESET,
+M_CRD/11.0	-	41,167,275,20	13	memcard_par	0	or remove the memory card.
+M_CRD/12.0	empty:0,0,320,240;paste:M_CRD/12.0:14,130,80,4:14,130;paste:M_CRD/12.0:213,130,94,4:213,130;paste:M_CRD/4.0:62,81,32,30:77,89	55,30,261,20	15	memcard_kid	0	There's no memory card.
+M_CRD/12.0	-	55,47,261,20	15	memcard_kid	0	Put in a memory card that has
+M_CRD/12.0	-	55,64,261,20	15	memcard_kid	0	this game's save data on it.
+M_CRD/12.0	-	110,94,206,20	16	memcard_btn	0	Press this button.
+M_CRD/12.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/12.0	-	60,137,256,20	13	memcard_par	0	There is no memory card in
+M_CRD/12.0	-	60,152,256,20	13	memcard_par	0	MEMORY CARD slot 1.
+M_CRD/12.0	-	60,167,256,20	13	memcard_par	0	Please insert a memory card that
+M_CRD/12.0	-	60,182,256,20	13	memcard_par	0	has save data from this game.
+M_CRD/13.0	empty:0,0,320,240;paste:M_CRD/13.0:14,130,80,4:14,130;paste:M_CRD/13.0:213,130,94,4:213,130;paste:M_CRD/4.0:62,81,32,30:77,80	64,39,252,20	15	memcard_kid	0	The memory card is broken.
+M_CRD/13.0	-	110,85,206,20	16	memcard_btn	0	Press this button.
+M_CRD/13.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/13.0	-	35,137,281,20	13	memcard_par	0	The memory card in MEMORY CARD slot 1
+M_CRD/13.0	-	35,152,281,20	13	memcard_par	0	is damaged.
+M_CRD/13.0	-	35,167,281,20	13	memcard_par	0	Data cannot be loaded from it.
+M_CRD/14.0	empty:0,0,320,240;paste:M_CRD/14.0:14,130,80,4:14,130;paste:M_CRD/14.0:213,130,94,4:213,130;paste:M_CRD/4.0:62,81,32,30:77,80	72,28,244,20	15	memcard_kid	0	The save data is strange!
+M_CRD/14.0	-	72,45,244,20	15	memcard_kid	0	I couldn't load it.
+M_CRD/14.0	-	110,85,206,20	16	memcard_btn	0	Press this button.
+M_CRD/14.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/14.0	-	88,137,228,20	13	memcard_par	0	The save data is invalid.
+M_CRD/14.0	-	88,152,228,20	13	memcard_par	0	It cannot be loaded.
+M_CRD/15.0	empty:0,0,320,240;paste:M_CRD/15.0:14,144,80,4:14,144;paste:M_CRD/15.0:213,144,94,4:213,144;paste:M_CRD/4.0:62,81,32,30:77,105	43,32,273,20	15	memcard_kid	0	The memory card is all full.
+M_CRD/15.0	-	43,49,273,20	15	memcard_kid	0	To save, you need a memory card
+M_CRD/15.0	-	43,66,273,20	15	memcard_kid	0	with 1 free block or more.
+M_CRD/15.0	-	110,110,206,20	16	memcard_btn	0	Press this button.
+M_CRD/15.0	-	98,137,113,18	13	memcard_head	0	For Parents
+M_CRD/15.0	-	35,151,281,20	13	memcard_par	0	The memory card in MEMORY CARD slot 1
+M_CRD/15.0	-	35,166,281,20	13	memcard_par	0	has no free space.
+M_CRD/15.0	-	35,181,281,20	13	memcard_par	0	To save, you need a memory card
+M_CRD/15.0	-	35,196,281,20	13	memcard_par	0	with at least 1 free block.
+M_CRD/16.0	empty:0,0,320,240;paste:M_CRD/16.0:14,135,80,4:14,135;paste:M_CRD/16.0:213,135,94,4:213,135	48,42,268,20	15	memcard_kid	0	I'm loading.
+M_CRD/16.0	-	48,59,268,20	15	memcard_kid	0	Don't take out the memory card.
+M_CRD/16.0	-	48,76,268,20	15	memcard_kid	0	Wait just a moment.
+M_CRD/16.0	-	98,128,113,18	13	memcard_head	0	For Parents
+M_CRD/16.0	-	62,142,254,20	13	memcard_par	0	Loading.
+M_CRD/16.0	-	62,157,254,20	13	memcard_par	0	Do not remove the memory card.
+M_CRD/18.0	empty:0,0,320,240;paste:M_CRD/18.0:14,136,80,4:14,136;paste:M_CRD/18.0:213,136,94,4:213,136;paste:M_CRD/4.0:62,81,32,30:77,96	55,25,261,20	15	memcard_kid	0	There's no memory card.
+M_CRD/18.0	-	55,42,261,20	15	memcard_kid	0	To save, put in a memory card
+M_CRD/18.0	-	55,59,261,20	15	memcard_kid	0	with 1 free block or more.
+M_CRD/18.0	-	110,101,206,20	16	memcard_btn	0	Press this button.
+M_CRD/18.0	-	98,129,113,18	13	memcard_head	0	For Parents
+M_CRD/18.0	-	60,143,256,20	13	memcard_par	0	There is no memory card in
+M_CRD/18.0	-	60,158,256,20	13	memcard_par	0	MEMORY CARD slot 1.
+M_CRD/18.0	-	60,173,256,20	13	memcard_par	0	To save, you need a memory card
+M_CRD/18.0	-	60,188,256,20	13	memcard_par	0	with at least 1 free block.
+M_CRD/19.0	empty:0,0,320,240;paste:M_CRD/19.0:14,128,80,4:14,128;paste:M_CRD/19.0:213,128,94,4:213,128;paste:M_CRD/4.0:62,81,32,30:77,79	64,37,252,20	15	memcard_kid	0	The memory card is broken.
+M_CRD/19.0	-	110,84,206,20	16	memcard_btn	0	Press this button.
+M_CRD/19.0	-	98,121,113,18	13	memcard_head	0	For Parents
+M_CRD/19.0	-	35,135,281,20	13	memcard_par	0	The memory card in MEMORY CARD slot 1
+M_CRD/19.0	-	35,150,281,20	13	memcard_par	0	is damaged.
+M_CRD/19.0	-	35,165,281,20	13	memcard_par	0	Data cannot be saved to it.
+M_CRD/21.0	empty:0,0,320,240;paste:M_CRD/21.0:14,146,80,4:14,146;paste:M_CRD/21.0:213,146,94,4:213,146;paste:M_CRD/4.0:62,81,32,30:72,110;paste:M_CRD/23.0:152,88,31,30:152,110	69,12,247,20	15	memcard_kid	0	You can still play like this,
+M_CRD/21.0	-	69,29,247,20	15	memcard_kid	0	but nothing will be saved.
+M_CRD/21.0	-	69,46,247,20	15	memcard_kid	0	If you want to save,
+M_CRD/21.0	-	69,63,247,20	15	memcard_kid	0	put in a memory card.
+M_CRD/21.0	-	69,88,247,20	15	memcard_kid	0	Go on without saving?
+M_CRD/21.0	-	105,115,211,20	16	memcard_btn	0	Yes
+M_CRD/21.0	-	185,115,131,20	16	memcard_btn	0	No
+M_CRD/21.0	-	98,139,113,18	13	memcard_head	0	For Parents
+M_CRD/21.0	-	31,153,285,20	13	memcard_par	0	You can play on, but data will not be saved.
+M_CRD/21.0	-	31,168,285,20	13	memcard_par	0	To save, insert a memory card in
+M_CRD/21.0	-	31,183,285,20	13	memcard_par	0	MEMORY CARD slot 1.
+M_CRD/21.0	-	31,205,285,20	13	memcard_par	0	Continue without saving?
+M_CRD/23.0	empty:0,0,320,240;paste:M_CRD/23.0:14,135,80,4:14,135;paste:M_CRD/23.0:213,135,94,4:213,135;paste:M_CRD/4.0:62,81,32,30:72,88;paste:M_CRD/23.0:152,88,31,30:152,88	45,36,271,20	15	memcard_kid	0	There's no save data on the card.
+M_CRD/23.0	-	45,53,271,20	15	memcard_kid	0	Make new save data?
+M_CRD/23.0	-	105,93,211,20	16	memcard_btn	0	Yes
+M_CRD/23.0	-	185,93,131,20	16	memcard_btn	0	No
+M_CRD/23.0	-	98,128,113,18	13	memcard_head	0	For Parents
+M_CRD/23.0	-	33,142,283,20	13	memcard_par	0	There is no save data on the memory card.
+M_CRD/23.0	-	33,157,283,20	13	memcard_par	0	Create new save data?
+M_CRD/24.0	empty:0,0,320,240;paste:M_CRD/24.0:14,129,80,4:14,129;paste:M_CRD/24.0:213,129,94,4:213,129;paste:M_CRD/4.0:62,81,32,30:72,88;paste:M_CRD/23.0:152,88,31,30:152,88	57,50,259,20	15	memcard_kid	0	May I save over the old data?
+M_CRD/24.0	-	105,93,211,20	16	memcard_btn	0	Yes
+M_CRD/24.0	-	185,93,131,20	16	memcard_btn	0	No
+M_CRD/24.0	-	98,122,113,18	13	memcard_head	0	For Parents
+M_CRD/24.0	-	52,136,264,20	13	memcard_par	0	Overwrite the previous save data?
+M_CRD/24.0	-	52,158,264,20	13	memcard_par	0	If you overwrite it, the previous save
+M_CRD/24.0	-	52,173,264,20	13	memcard_par	0	data will be erased. Is that all right?
+M_CRD/26.0	empty:0,0,320,240;paste:M_CRD/26.0:14,132,80,4:14,132;paste:M_CRD/26.0:213,132,94,4:213,132;paste:M_CRD/4.0:62,81,32,30:72,88;paste:M_CRD/23.0:152,88,31,30:152,88	61,37,255,20	15	memcard_kid	0	If I don't get the card ready,
+M_CRD/26.0	-	61,54,255,20	15	memcard_kid	0	the data can't be saved. OK?
+M_CRD/26.0	-	105,93,211,20	16	memcard_btn	0	Yes
+M_CRD/26.0	-	185,93,131,20	16	memcard_btn	0	No
+M_CRD/26.0	-	98,125,113,18	13	memcard_head	0	For Parents
+M_CRD/26.0	-	72,139,244,20	13	memcard_par	0	If you do not format the card,
+M_CRD/26.0	-	72,154,244,20	13	memcard_par	0	your data cannot be saved.
+M_CRD/26.0	-	72,169,244,20	13	memcard_par	0	Is that all right?
+M_CRD/27.0	empty:0,0,320,240;paste:M_CRD/27.0:14,130,80,4:14,130;paste:M_CRD/27.0:213,130,94,4:213,130;paste:M_CRD/4.0:62,81,32,30:77,85	116,41,200,20	15	memcard_kid	0	I didn't save.
+M_CRD/27.0	-	110,90,206,20	16	memcard_btn	0	Press this button.
+M_CRD/27.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/27.0	-	80,137,236,20	13	memcard_par	0	No save data was created.
+M_CRD/28.0	empty:0,0,320,240;paste:M_CRD/28.0:14,130,80,4:14,130;paste:M_CRD/28.0:213,130,94,4:213,130;paste:M_CRD/4.0:62,81,32,30:77,85	91,41,225,20	15	memcard_kid	0	I didn't save over it.
+M_CRD/28.0	-	110,90,206,20	16	memcard_btn	0	Press this button.
+M_CRD/28.0	-	98,123,113,18	13	memcard_head	0	For Parents
+M_CRD/28.0	-	69,137,247,20	13	memcard_par	0	The data was not overwritten.
+M_CRD/31.0	empty:0,0,320,240;paste:M_CRD/31.0:14,142,80,4:14,142;paste:M_CRD/31.0:213,142,94,4:213,142;paste:M_CRD/4.0:62,81,32,30:72,105;paste:M_CRD/23.0:152,88,31,30:152,105	38,16,278,20	15	memcard_kid	0	I couldn't load.
+M_CRD/31.0	-	38,33,278,20	15	memcard_kid	0	When you want to load, put in a
+M_CRD/31.0	-	38,50,278,20	15	memcard_kid	0	memory card with this game's data.
+M_CRD/31.0	-	38,75,278,20	15	memcard_kid	0	Go on without loading?
+M_CRD/31.0	-	105,110,211,20	16	memcard_btn	0	Yes
+M_CRD/31.0	-	185,110,131,20	16	memcard_btn	0	No
+M_CRD/31.0	-	98,135,113,18	13	memcard_head	0	For Parents
+M_CRD/31.0	-	34,149,282,20	13	memcard_par	0	Loading failed.
+M_CRD/31.0	-	34,164,282,20	13	memcard_par	0	To load data, please insert a memory card
+M_CRD/31.0	-	34,179,282,20	13	memcard_par	0	that has data from this game.
+M_CRD/31.0	-	34,201,282,20	13	memcard_par	0	Continue without loading?
+M_CRD/32.0	empty:0,0,320,240;paste:M_CRD/32.0:14,132,80,4:14,132;paste:M_CRD/32.0:213,132,94,4:213,132;paste:M_CRD/4.0:62,81,32,30:113,95	33,16,283,20	15	memcard_kid	0	I couldn't get it ready.
+M_CRD/32.0	-	33,33,283,20	15	memcard_kid	0	I'll try getting it ready again, so
+M_CRD/32.0	-	33,50,283,20	15	memcard_kid	0	don't turn off the power, press reset,
+M_CRD/32.0	-	33,67,283,20	15	memcard_kid	0	or take out the memory card.
+M_CRD/32.0	-	146,100,170,20	16	memcard_btn	0	Yes
+M_CRD/32.0	-	98,125,113,18	13	memcard_head	0	For Parents
+M_CRD/32.0	-	41,139,275,20	13	memcard_par	0	An error occurred.
+M_CRD/32.0	-	41,154,275,20	13	memcard_par	0	Formatting will be tried again.
+M_CRD/32.0	-	41,169,275,20	13	memcard_par	0	Do not turn off the power, press RESET,
+M_CRD/32.0	-	41,184,275,20	13	memcard_par	0	or remove the memory card.
+M_CRD/33.0	empty:0,0,320,240;paste:M_CRD/33.0:14,125,80,4:14,125;paste:M_CRD/33.0:213,125,94,4:213,125;paste:M_CRD/4.0:62,81,32,30:113,89	33,16,283,20	15	memcard_kid	0	I couldn't save.
+M_CRD/33.0	-	33,33,283,20	15	memcard_kid	0	I'll try saving again, so
+M_CRD/33.0	-	33,50,283,20	15	memcard_kid	0	don't turn off the power, press reset,
+M_CRD/33.0	-	33,67,283,20	15	memcard_kid	0	or take out the memory card.
+M_CRD/33.0	-	146,94,170,20	16	memcard_btn	0	Yes
+M_CRD/33.0	-	98,118,113,18	13	memcard_head	0	For Parents
+M_CRD/33.0	-	41,132,275,20	13	memcard_par	0	An error occurred.
+M_CRD/33.0	-	41,147,275,20	13	memcard_par	0	Saving will be tried again.
+M_CRD/33.0	-	41,162,275,20	13	memcard_par	0	Do not turn off the power, press RESET,
+M_CRD/33.0	-	41,177,275,20	13	memcard_par	0	or remove the memory card.
+M_CRD/34.0	empty:0,0,320,240;paste:M_CRD/34.0:14,132,80,4:14,132;paste:M_CRD/34.0:213,132,94,4:213,132;paste:M_CRD/4.0:62,81,32,30:113,95	33,16,283,20	15	memcard_kid	0	I couldn't load.
+M_CRD/34.0	-	33,33,283,20	15	memcard_kid	0	I'll try loading again, so
+M_CRD/34.0	-	33,50,283,20	15	memcard_kid	0	don't turn off the power, press reset,
+M_CRD/34.0	-	33,67,283,20	15	memcard_kid	0	or take out the memory card.
+M_CRD/34.0	-	146,100,170,20	16	memcard_btn	0	Yes
+M_CRD/34.0	-	98,125,113,18	13	memcard_head	0	For Parents
+M_CRD/34.0	-	41,139,275,20	13	memcard_par	0	An error occurred.
+M_CRD/34.0	-	41,154,275,20	13	memcard_par	0	Loading will be tried again.
+M_CRD/34.0	-	41,169,275,20	13	memcard_par	0	Do not turn off the power, press RESET,
+M_CRD/34.0	-	41,184,275,20	13	memcard_par	0	or remove the memory card.
+M_CRD/35.0	empty:0,0,320,240;paste:M_CRD/35.0:14,134,80,4:14,134;paste:M_CRD/35.0:213,134,94,4:213,134;paste:M_CRD/4.0:62,81,32,30:77,92	101,46,215,20	15	memcard_kid	0	All done loading.
+M_CRD/35.0	-	110,97,206,20	16	memcard_btn	0	Press this button.
+M_CRD/35.0	-	98,127,113,18	13	memcard_head	0	For Parents
+M_CRD/35.0	-	97,141,219,20	13	memcard_par	0	Loaded successfully.

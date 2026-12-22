@@ -1,0 +1,7 @@
+style	font	weight	fill	outline	width	outline2	width2	shear	align	leading
+counters_orange	round	650	DED56A>C58B41	5A4131	1.4	526A62	0.6	0	c	0
+counters_apple	round	650	E6CD6A>CD8362	5A3931	1.4	526A6A	0.6	0	c	0
+counters_strawberry	round	650	E6C59C>D58B83	5A3939	1.4	526A6A	0.6	0	c	0
+counters_melon	round	650	C5E6A4>94C58B	39524A	1.4	417373	0.6	0	c	0
+counters_minus	round	650	E6D57B>EE9483	622931	1.6	-	-	0	c	0
+counters_sign	round	700	EEEEEE	41414A	1.2	-	-	0.12	c	0

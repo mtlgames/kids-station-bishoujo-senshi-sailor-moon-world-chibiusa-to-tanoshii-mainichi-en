@@ -29,7 +29,16 @@ other-games menu, second page. Scenes for all of them: `opening_movie_1`, `openi
 - `MINI/80.*` "NEW", the "TOYS" mat in event 224, clock faces, digits: already Latin.
 - `MINI/255`: placeholder art no event loads (listed under `unused`).
 
-## Needs a redesign, not only new lettering (decide in phase 6)
+## The English pictures
+`gfx/<group>.tsv` says how each picture is cleared and lettered, `gfx/keep.tsv` which stay Japanese and why; `tools/gfx.py`
+draws them (`english()` gives the build name -> DVE bytes, identical copies included) and `gfx.py check` proves that no
+survey row is left over and that size, depth and palette are the original's.
+
+Five tables are written by scripts, so change those and not the table (each runs from the repo root): `gfx/gen/gb_story.py`
+(story), `gb_counters.py` (counters), `ga_gen.py` (memcard, notice), `gc_gen.py` (wordgame) and their styles. The other
+tables are edited by hand.
+
+## Needed a redesign, not only new lettering (decided: `docs/wordgames.md`, D11)
 
 - **Event 209** (`MINI/209`): take one kana tile away and the rest is a new word (example ぼうし - ぼ = うし; then
   にんぎょう - う, すいか - す, すずめ - め, つみき - み, くるま - る). Up to three buttons show the possible answers. Needs
