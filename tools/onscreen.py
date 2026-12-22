@@ -96,12 +96,9 @@ def find(shot, names):
                 best = name, x, y, fit
         if best and best[3] >= FIT:
             out.append(best)
-    # letters of one size look alike: in one place only the best fit counts (and its identical copies)
-    top = {}
-    for name, x, y, fit in out:
-        here = x, y, solid(name)[3]
-        top[here] = max(top.get(here, 0), fit)
-    return [f for f in out if f[3] >= top[f[1], f[2], solid(f[0])[3]]]
+    # letters of one size look alike: in one place, give or take 2 pixels, only the best fit counts (and its copies)
+    return [f for f in out if not any(g[3] > f[3] and abs(g[1] - f[1]) <= 2 and abs(g[2] - f[2]) <= 2
+                                      and solid(g[0])[3] == solid(f[0])[3] for g in out)]
 
 
 def blank():

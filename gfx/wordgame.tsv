@@ -289,4 +289,4 @@ MINI/229.46	paste:MINI/229.46:0,0,112,24:0,0;rows:10,5,92,14;rows:10,19,92,1	-	1
 MINI/229.46	-	-128,-3,200,28	14	wordgame_word	0	shingo
 MINI/229.46	-	-117,-3,200,28	14	wordgame_word	0	u
 MINI/229.73	empty:42,0,118,25;flat:42,25,112,4	43,1,112,30	22	wordgame_red	0	Stop Her
-MINI/229.74	empty:42,0,118,25;flat:42,25,112,4	43,1,112,30	22	wordgame_blue	0	Let Her Go
+MINI/229.74	empty:42,0,118,25;flat:42,25,112,5	43,1,112,30	22	wordgame_blue	0	Let Her Go

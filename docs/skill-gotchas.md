@@ -47,3 +47,6 @@ One line each: the reference file it belongs in, then the fact.
 - references/graphics.md §Edit: a text row pasted without a mask wipes the tails (g, y, comma) of the row above it. Paste lettering through its own alpha.
 - references/graphics.md §Edit: filling a hole in coarse drawing paper from single edge pixels leaves horizontal streaks. Use row means of a clean strip on both sides and cut the grain from those strips.
 - references/emulator-qa.md §Visual QA: a second full pass by an independent reviewer found two text defects the first pass had called ok (a missing gloss, a sentence without its end).
+- references/graphics.md §Edit: a leftover scan that looks for specks inside the repainted area misses stroke ends that stick out of a cleared rectangle. Look also for small unchanged groups that were part of a larger stroke in the original (`tools/recon/cut_strokes.py` here).
+- references/emulator-qa.md §Visual QA: when sheets show the original beside the English by pasting pictures where a search found them, drop weaker matches a pixel or two beside a better one: a lookalike plate was pasted over the right one and the reviewer reported a wrong word.
+- references/emulator-qa.md §Visual QA: name a picture, not a frame number, in tables of spots to check; frame numbers move with every build.

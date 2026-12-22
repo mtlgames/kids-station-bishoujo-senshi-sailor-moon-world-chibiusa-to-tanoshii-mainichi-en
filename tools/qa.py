@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QA, CUE = ROOT / "work/qa", ROOT / "build/sailor_moon_world_en.cue"
 MANIFEST, VERDICTS, CHUNKS = QA / "manifest.tsv", QA / "verdicts", QA / "chunks"
 SEEN = ROOT / "docs/re/pictures_seen.tsv"      # rows the pixel search can't find: name, shot below work/, reason
-CENTRED = ROOT / "docs/re/centred.tsv"         # shot below work/, rect inside the plate, ink colour or -, what it is
+CENTRED = ROOT / "docs/re/centred.tsv"         # shot below work/ or picture, rect inside the plate, ink colour or -, what it is
 PY = [sys.executable, "-X", "utf8"]
 
 
@@ -102,8 +102,18 @@ def captions():
 
 
 def centred():
-    bad, rows = [], table(CENTRED)
+    bad, rows, best = [], table(CENTRED), {}
+    for name, shot, x, y, fit in tour.found():
+        if name not in best or fit > best[name][3]:
+            best[name] = shot, x, y, fit
     for shot, rect, ink, what in rows:
+        if shot.startswith("MINI/"):  # a picture: its best shot, and the rect moved to where it stands there
+            if shot not in best:
+                bad.append(f"{what}: {shot} is on no shot")
+                continue
+            shot, left, top, _ = best[shot]
+            x, y, w, h = map(int, rect.split(","))
+            rect = f"{x + left},{y + top},{w},{h}"
         r = skill("inkbox.py", ROOT / "work" / shot, rect, "--tol", 3, *(["--ink", ink] if ink != "-" else []))
         if r.returncode or not newer(ROOT / "work" / shot):
             bad.append(f"{what}: {(r.stdout + r.stderr).strip()}")

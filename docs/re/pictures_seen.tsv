@@ -1,0 +1,6 @@
+# Pictures the pixel search of tools/onscreen.py can't find: name, shot below work/ that was looked at, reason
+MINI/234.4	qa/play/game_231_more10/f011700.png	the strip is cut up: the game draws one digit of it at a time (here 3 and 3 on U-Ikasaman); no Japanese counter
+MINI/220.8	qa/play/game_220_luck1/f006660.png	the fortune box is drawn turned and half off the screen (Fortune, with the stick Little Luck)
+MINI/211.41	qa/play/game_211_more10/f007155.png	never shown: event 211 draws plate 2A + n for the numbers 2 to 9, never 29, the 1
+MINI/231.14	qa/play/event_217_1/l_006296.png	never shown: event 235 doesn't create part 0E; the same picture as MINI/217.19 on this shot
+MINI/221.24	qa/play/game_221_more10/f004500.png	never shown: a blank tile, and tools/wordtiles.py replaces it in every riddle

@@ -73,6 +73,14 @@ def flashed(folder, frame):
     return np.asarray(shot(folder, frame).crop(BOX).convert("L")).mean() > 200
 
 
+def typed(name):
+    """The line's shot from the viewer (tools/linecheck.py --shoot): the same box without the scene around it."""
+    lines = ROOT / "work/qa/lines"
+    at = next(int(r.split("\t")[1], 16) for r in (lines / "strings.tsv").read_text(encoding="ascii").splitlines()
+              if r.startswith(name + "\t"))
+    return Image.open(next(lines.glob(f"run_*/t_{at >> 16:03d}_{at & 0xFFFF:04x}.png")))
+
+
 def clean(kind):
     """Sheets of a kind whose scripts change from tour to tour: none may stay behind."""
     for old in OUT.glob(f"{kind}_*.png"):
@@ -89,7 +97,9 @@ def lines():
             by_script.setdefault(name[:3], []).append((name, folder, frame))
     count = 0
     for script, rows in by_script.items():
-        count += write(f"lines_{script}", [tile(shot(f, n).crop(BOX), i, 2) for i, f, n in rows], 2, 14)
+        # a line the game always types during a flash is shown as the viewer drew it
+        count += write(f"lines_{script}", [tile((typed(i) if flashed(f, n) else shot(f, n)).crop(BOX), i, 2)
+                                           for i, f, n in rows], 2, 14)
     print(f"lines: {len(texts)} shots on {count} sheets")
 
 
