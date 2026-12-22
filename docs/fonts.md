@@ -5,5 +5,5 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `DATA/HMKKNJ.DAT` on the disc | the game's own font | the game's | read from the player's disc; the patch holds only differences | dialogue: digits, most letters | moved to the last three rows, pushed left (`tools/engine.py`) |
+| `tools/font/glyphs.txt` | drawn for this project in the style of the above | MIT, same as repo | yes | dialogue: punctuation, `d f h k t y` | - |

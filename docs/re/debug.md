@@ -10,6 +10,7 @@ save and types every line with these addresses. Lines marked guess are not.
 | `viewer.py` + `viewer.lua` | any line (`202:048d`, script:offset) typed by the game in its own box, compared with the decoder |
 | `save.py` | show or build a memory card with any progress; `cases` writes the stress saves |
 | `check.py [CUE]` | all of it on one image; states and proof shots land in `work/states` |
+| `boxes.lua` | with `warp.lua` on the marker disc: a shot of every line once it is typed; run by `tools/boxcheck.py shots` |
 
 **On a changed build:** marks name an instruction ("2nd A6", "1st pad read"), not an offset, so they survive edits to
 the text. They don't survive added or removed instructions of that kind. The code addresses in `warp.lua`

@@ -4,7 +4,8 @@
 --   The run ends by itself once the scene is reached and has settled; --frames is only the budget.
 --   Options, each --var NAME=1: STAY (don't end the run: go on with your own --mash or --route-str), TRACE (log the
 --   script position at every change). PRESS={'cross'} and GAP=50 replace the scene's own keys and
---   the frames between them (to lose a mini-game, say).
+--   the frames between them (to lose a mini-game, say). SETTLE=300 stays at least that long at the scene (a full
+--   text box needs about 200). Under scene_states.py each run adds "scene, most sprite-packet bytes" to work/qa/pool.txt.
 --   scene_states.py regen also passes SCENE_FLAG/SCENE_VAL (the RAM byte proving the scene is reached): this logs
 --   "SCENE_OK <scene>" / "SCENE_FAIL <scene>" each time the check flips, and the last line must be SCENE_OK.
 --   The check is the flag AND the scene's mark, so a run that stops short of its mark fails.
@@ -61,7 +62,7 @@ local function tap(key, gap) if L.route_done() then L.press(key, 6); L.press("-"
 -- (reads closer than 0x40 bytes belong to one place). With m.any, a list of all of them.
 local mark
 local function find_mark(m)
-  local ops, count, last, all = WALK(ffi.string(mem + M.u32(VM_BASE) % 0x200000, STUB)), 0, -0x40, {}
+  local ops, count, last, all = WALK(ffi.string(mem + M.u32(VM_BASE) % 0x200000, 0x10000)), 0, -0x40, {}
   for i, op in ipairs(ops) do
     local hit = false
     if m.pads then
@@ -153,8 +154,12 @@ local function jump(n)
   M.w32(VM_PC, base + STUB)
 end
 
+-- Sprite packets go into one of two buffers of POOL_SIZE bytes; peak = the most a frame has used.
+local POOL, POOL_SIZE, POOL_AT, peak = 0x8003EDC0, 24000, 0x80061EE8, 0
 local last_ok, last_pc, last_setup, reached, keyed
 L.on_frame(function(n)
+  local used = M.u32(POOL_AT) - POOL
+  if used >= 0 and used < 2 * POOL_SIZE then peak = math.max(peak, used % POOL_SIZE) end
   if phase == "boot" then
     if not (scene and scene.movie) then
       for _, a in ipairs(MOVIE_CALLS) do if M.u32(a) == JAL_MOVIE then M.w32(a, 0) end end
@@ -200,6 +205,10 @@ L.on_frame(function(n)
     last_ok = ok
   end
   if scene and reached and not STAY and (not scene.after or (keyed and L.route_done()))
-     and n >= (keyed or reached) + (scene.settle or 60) then L.stop() end
+     and n >= (keyed or reached) + math.max(scene.settle or 60, SETTLE or 0) then
+    local f = SCENE_FLAG and io.open(ROOT .. "work/qa/pool.txt", "a")
+    if f then f:write(string.format("%s\t%d\n", SCENE, peak)); f:close() end
+    L.stop()
+  end
 end)
 WARP = M

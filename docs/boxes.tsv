@@ -1,0 +1,25 @@
+# Every kind of text box: group, wrap, line_max, shot, note. Checked by tools/boxcheck.py, which also explains the groups.
+# px: the English is proportional, so boxcheck.py measures pixels (engine.LINE_PX = 180) and gametext.english counts bytes
+# and lines (2 lines of 39). line_max is only a guide in letters. Shots: fully typed marker lines, 2 x 180 px, that end
+# inside the frame; `tools/boxcheck.py shots` makes them again. The box is the same one everywhere.
+menu_help	px	35	work/qa/shots/box_menu_help.png	main menu, line that stays up
+menu_speech	px	35	work/qa/shots/box_menu_speech.png	main menu, Luna explains the choices
+storyselect_help	px	35	work/qa/shots/box_storyselect_help.png	story select, line that stays up
+storyselect_speech	px	35	work/qa/shots/box_storyselect_speech.png	story select, also behind its yes/no question
+talk_help	px	35	work/qa/shots/box_talk_help.png	talk menu, line that stays up
+talk_speech	px	35	work/qa/shots/box_talk_speech.png	talk with the Sailor team
+kana_help	px	35	work/qa/shots/box_kana_help.png	kana chart; script 003 has room for about 34 letters a text, both lines together
+kana_speech	px	35	work/qa/shots/box_kana_speech.png	kana chart, as above
+stickers_help	px	35	work/qa/shots/box_stickers_help.png	sticker album, what the sticker shows
+stickers_speech	px	35	work/qa/shots/box_stickers_speech.png	sticker album
+minigames_help	px	35	work/qa/shots/box_minigames_help.png	mini-game album, line that stays up
+minigames_speech	px	35	work/qa/shots/box_minigames_speech.png	mini-game album
+othergames_help	px	35	work/qa/shots/box_othergames_help.png	other games, line that stays up
+othergames_speech	px	35	work/qa/shots/box_othergames_speech.png	other games
+goodbye_speech	px	35	work/qa/shots/box_goodbye_speech.png	play time is over; box without a portrait
+lesson_help	px	35	work/qa/shots/box_lesson_help.png	button lesson, the task
+lesson_speech	px	35	work/qa/shots/box_lesson_speech.png	button lesson
+story_help	px	35	work/qa/shots/box_story_help.png	stories 202-225, a mini-game's task or question
+story_speech	px	35	work/qa/shots/box_story_speech.png	stories 202-225, dialogue, with and without a portrait
+battle_help	px	35	work/qa/shots/box_battle_help.png	battles 226-237, a mini-game's task or question
+battle_speech	px	35	work/qa/shots/box_battle_speech.png	battles 226-237, dialogue

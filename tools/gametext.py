@@ -17,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 import archive
+import engine
 import evscript
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,7 @@ NAMED = {0x0F: "[circle]", 0x10: "[cross]", 0x11: "[square]", 0x12: "[triangle]"
 CODES = {name: code for code, name in NAMED.items()}
 PIECE = re.compile(r"\\n|\[[^\]]*\]|.", re.S)
 UNPACKED = 255  # bytes the game's line buffer takes before it runs into the return stack
+ROWS, ROW_BYTES = 2, 39  # lines the box shows, bytes a typed line takes before it runs into the next
 
 
 class Bad(ValueError):
@@ -104,6 +106,33 @@ def encode(cell, chars):
     return out
 
 
+def english(cell):
+    """English cell -> packed text without its 00: engine.ASCII_CODE, then one byte a letter (asm/text.asm). Kana and
+    symbols of the font may stand between the letters. The game draws two lines of at most 39 bytes each."""
+    out, rows = bytes([engine.ASCII_CODE]), [0]
+    for piece in PIECE.findall(cell):
+        if piece == "\\n":
+            code = bytes([CODES[piece]])
+            rows.append(0)
+        elif piece in CODES:
+            code = bytes([CODES[piece]])
+        elif len(piece) > 1:
+            raise Bad(f"unknown code {piece} in {cell!r}")
+        elif piece in engine.glyphs() and piece not in "[]\\":
+            code = piece.encode("ascii")
+        elif engine.in_font(piece):
+            code = piece.encode("cp932")
+        else:
+            raise Bad(f"{piece!r} is not in the font, in {cell!r}")
+        out += code
+        rows[-1] += len(code) if piece != "\\n" else 0
+    if len(rows) > ROWS:
+        raise Bad(f"{len(rows)} lines, the box shows {ROWS}: {cell!r}")
+    if max(rows) > ROW_BYTES:
+        raise Bad(f"{max(rows)} bytes in a line, the buffer takes {ROW_BYTES}: {cell!r}")
+    return out
+
+
 def to_cell(raw, chars):
     """Stored text (with its 00) -> (cell, whether the line ended with the wait code)."""
     body = raw[:-1]
@@ -154,9 +183,10 @@ def title(exe):
 
 
 def title_bytes(text):
-    raw = text.encode("cp932")
+    """The console's card screen draws the title, not the game: letters go in full-width, as in the Japanese one."""
+    raw = "".join("\u3000" if c == " " else chr(ord(c) + 0xFEE0) if "!" <= c <= "~" else c for c in text).encode("cp932")
     if len(raw) >= TITLE_SIZE:
-        raise Bad(f"save title: {len(raw)} bytes, the slot takes {TITLE_SIZE - 1}: {text!r}")
+        raise Bad(f"save title: {len(raw)} bytes, the slot takes {TITLE_SIZE - 1} (23 letters): {text!r}")
     return raw.ljust(TITLE_SIZE, b"\0")
 
 
@@ -210,7 +240,8 @@ def dump(folder=SCRIPT):
 
 
 def changes(folder=SCRIPT, field="en"):
-    """The files on the disc that the English changes: path -> bytes. Nothing translated, nothing changed."""
+    """The files on the disc that the English changes: path -> bytes. Nothing translated, nothing changed.
+    field="jp" puts the Japanese back through the same path (a test), without the English engine."""
     chars, new, exe = evscript.char_table(), {}, None
     for path in sorted(folder.glob("*.tsv")):
         for row in read(path):
@@ -232,7 +263,8 @@ def changes(folder=SCRIPT, field="en"):
         texts = {}
         for at, cell in cells.items():
             try:
-                texts[at] = from_cell(cell, waits[at], chars)
+                raw = encode(cell, chars) if field == "jp" else english(cell)
+                texts[at] = raw + (bytes([WAIT]) if waits[at] else b"") + b"\0"
             except Bad as e:
                 raise Bad(f"{slot:03d}:{at:04x}: {e}") from e
         body = rebuild(data, texts, chars)
@@ -242,6 +274,9 @@ def changes(folder=SCRIPT, field="en"):
                 out[SINGLES[slot]] = body
     if new:
         out[EVP] = pack_.dump()
+        if field == "en":
+            programs = engine.patch(bytes(exe or (TREE / EXE).read_bytes()), (TREE / engine.EVENT).read_bytes())
+            exe, out[engine.EVENT], out[engine.FONT] = programs[EXE], programs[engine.EVENT], engine.font()
     if exe:
         out[EXE] = bytes(exe)
     return {path: blob for path, blob in out.items() if blob != (TREE / path).read_bytes()}

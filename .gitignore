@@ -9,6 +9,7 @@ tools/*/
 !tools/routes/
 !tools/debug/
 !tools/recon/
+!tools/font/
 !tools/lua/
 !tools/hooks/
 *.sfc

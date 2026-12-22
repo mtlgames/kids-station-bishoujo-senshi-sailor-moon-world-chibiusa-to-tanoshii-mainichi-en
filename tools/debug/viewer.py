@@ -4,8 +4,8 @@
     python -X utf8 tools/debug/viewer.py --script 202 [--script 1]      whole scripts
     python -X utf8 tools/debug/viewer.py --all [--no-shots] [--jobs 6]  every non-empty line
 
-A line's id is script:offset of its command 85, as `tools/evscript.py text` lists them. The lines come from the disc
-being run; --evp names the same disc's EVE_M.EVP (default: the unpacked original). Each line is typed by the game,
+A line's id is script:offset of its command 85 on the original disc, as in script/. The lines come from the disc being
+run; --evp names the same disc's EVE_M.EVP (default: the unpacked original), whose lines are matched by their order. Each line is typed by the game,
 then its line buffers are read back and compared with the decoder: exit 1 if any line is missing or differs.
 Output (--out, default work/qa/viewer): strings.tsv (id, address: input of textcover.py), run_NN/log.txt and, unless
 --no-shots, run_NN/t_<script>_<offset>.png.
@@ -20,20 +20,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
 import evscript  # noqa: E402
+from engine import ASCII_CODE  # noqa: E402
 from skill import SKILL  # noqa: E402
 
 BUFFER = 0x28   # bytes of a line buffer
-COST = 90       # frames a line takes at most on average (load of a script included)
+COST, SLOW = 50, 3  # frames a line and each of its bytes take at most on average (load of a script included)
 
 
 def unpacked(raw, chars):
     """The bytes the game's typer gets for a packed text (0x8001771C)."""
-    out, i = b"", 0
+    out, i, plain = b"", 0, False
     while raw[i]:
         c = raw[i]
-        if c == 0x13:
+        if c == ASCII_CODE:
+            plain, i = True, i + 1
+        elif c == 0x13:
             out, i = out + raw[i + 1:i + 2], i + 2
-        elif c < 0x40:
+        elif c < 0x40 or plain and c < 0x80:
             out, i = out + raw[i:i + 1], i + 1
         elif c < 0x80 or 0xA0 <= c < 0xE0:
             out, i = out + chars[c - 0x40], i + 1
@@ -60,11 +63,17 @@ def box(raw, chars):
 def strings(evp):
     """(id, script, offset, length of the whole command, window byte, expected lines) of every non-empty line."""
     chars = evscript.char_table()
-    for name, data in evscript.scripts([evp] if evp else []):
-        for at, op, values in evscript.Script(data, chars).sweep():
-            if op == 0x85 and values[1][0]:
-                raw = values[1][1]
-                yield f"{name}:{at:04x}", int(name), at, 2 + len(raw), values[0], box(raw, chars)
+
+    def shown(evp):
+        for name, data in evscript.scripts([evp] if evp else []):
+            for at, op, values in evscript.Script(data, chars).sweep():
+                if op == 0x85 and values[1][0]:
+                    yield name, at, values
+
+    for (name, first, _), (same, at, values) in zip(shown(None), shown(evp), strict=True):
+        assert name == same, "the disc's scripts have other lines than the original's"
+        raw = values[1][1]
+        yield f"{name}:{first:04x}", int(name), at, 2 + len(raw), values[0], box(raw, chars)
 
 
 def run(args, number, block):
@@ -77,7 +86,7 @@ def run(args, number, block):
     cmd = [sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts/emu.py"), str(args.rom), "--out", str(out),
            "--script", str(ROOT / "tools/debug/warp.lua"), "--script", str(ROOT / "tools/debug/viewer.lua"),
            "--var", "SCENE='main_menu'", "--var", f"VIEW_LIST=[[{listing.as_posix()}]]",
-           "--frames", str(3000 + COST * len(block))]
+           "--frames", str(3000 + sum(COST + SLOW * n for _, _, _, n, _, _ in block))]
     if not args.no_shots:
         cmd += ["--var", "VIEW_SHOTS=1"]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")

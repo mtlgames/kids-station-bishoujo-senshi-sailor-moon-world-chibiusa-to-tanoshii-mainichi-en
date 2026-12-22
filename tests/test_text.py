@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tools/recon")]
 import archive  # noqa: E402
 import cstrings  # noqa: E402
+import engine  # noqa: E402
 import evscript  # noqa: E402
 import gametext  # noqa: E402
 import unpack  # noqa: E402
@@ -106,15 +107,17 @@ def test_english_reaches_all_copies(game, tmp_path):
         rows[row]["en"] = "Sailor Moon World"
         gametext.write(tmp_path / f"{stem}.tsv", rows)
     out = gametext.changes(tmp_path)
-    assert set(out) == {gametext.EVP, gametext.EXE, *gametext.SINGLES.values()}
+    assert set(out) == {gametext.EVP, gametext.EXE, engine.EVENT, engine.FONT, *gametext.SINGLES.values()}
     after = dict(archive.Archive(out[gametext.EVP]).items())
     assert {slot for slot in scripts if after[slot] != scripts[slot]} == {0, 201, 202}
     for slot, name in gametext.SINGLES.items():
         assert after[slot][:len(out[name])] == out[name]
-    assert gametext.title(out[gametext.EXE]) == "Sailor Moon World"
+    assert gametext.title(out[gametext.EXE]) == "Ｓａｉｌｏｒ　Ｍｏｏｎ　Ｗｏｒｌｄ"
     before = (gametext.TREE / gametext.EXE).read_bytes()
-    slot = range(gametext.TITLE_AT, gametext.TITLE_AT + gametext.TITLE_SIZE)
-    assert all(a == b for i, (a, b) in enumerate(zip(before, out[gametext.EXE], strict=True)) if i not in slot)
+    slots = [range(gametext.TITLE_AT, gametext.TITLE_AT + gametext.TITLE_SIZE),
+             *(range(lo - 0x8000F800, hi - 0x8000F800) for lo, hi in engine.CODES[gametext.EXE][1])]
+    assert all(a == b for i, (a, b) in enumerate(zip(before, out[gametext.EXE], strict=True))
+               if not any(i in slot for slot in slots))
 
 
 def test_nothing_japanese_is_left_out(game):

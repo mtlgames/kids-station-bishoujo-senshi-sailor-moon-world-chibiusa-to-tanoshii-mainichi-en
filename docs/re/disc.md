@@ -37,6 +37,15 @@ Files are looked up by name (`CdSearchFile`, file names in the EXE and overlays)
 and the health notice moved to the end of the disc; every scene, save and line of `tools/debug/check.py` passes on it.
 The voice file's index `XA_H.XAH` holds (offset, size) pairs.
 
+## Movies: drawing over them - verified (`tools/recon/movie_overlay.lua`)
+
+A movie is shown in 24-bit colour, decoded into strips 16 px wide and 240 high (0x2D00 bytes, 48 a row, B-G-R order not
+checked). In `EVENT.BIN` the callback at 0x80066350 sends each finished strip to the screen with the `jal LoadImage`
+(0x8002A914) at **0x800664A8**: a0 = its rectangle (x in 24ths: x / 24 = strip number), a1 = its pixels. A routine put
+in place of that call painted a bar across the dance movie at full speed. So captions need no re-encoded footage: draw
+1-bit text into the strips, by frame number. The karaoke lines stand in a plain red bar and can be painted over. `OPENING.BIN`
+has its own copy of the player for `OP_01`, with the same call at 0x80067DE8 (found in the code, not tried).
+
 ## Rebuilding the disc
 
 `mkpsxiso` rebuilds the unpacked disc byte-identical, voice and movie sectors included (`build.py --identity`).

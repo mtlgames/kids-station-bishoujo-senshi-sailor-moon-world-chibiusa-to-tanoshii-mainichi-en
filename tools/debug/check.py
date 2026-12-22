@@ -50,7 +50,7 @@ def main():
         evp.parent.mkdir(parents=True, exist_ok=True)
         evp.write_bytes(disc.read(Path(a.rom).with_suffix(".bin"), "DATA/EVE_M.EVP"))
         scripts = ["--evp", str(evp)]
-    text_jobs = max(1, a.jobs // 4)
+    text_jobs = max(1, a.jobs // (2 if a.rom else 4))  # longer English lines take the viewer as long as the scenes
     jobs = {
         "scenes": [str(Path(SKILL) / "scripts/scene_states.py"), "regen", str(ROOT / "tools/debug/scenes.tsv"),
                    "--rom", rom, "--warp", str(ROOT / "tools/debug/warp.lua"), "--out", str(ROOT / "work/states"),
