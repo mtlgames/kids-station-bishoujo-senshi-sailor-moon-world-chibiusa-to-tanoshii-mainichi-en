@@ -6,7 +6,10 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 build.py`        -> build/sailor_moon_world_en.cue (checks the dump against `rom.sha1` first; build.py arrives in phase 3)
 - Check:    `python -X utf8 tools/check.py`  (ROM hash, tests, lint, run in parallel; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailor_moon_world_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (before the first build: the same on the `.cue` in `rom/`)
-- Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailor_moon_world_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 900 --sheet` (scenes: `tools/debug/scenes.tsv`, phase 2; never ask the user to play to a scene)
+- Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailor_moon_world_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 16000 --sheet` (names: `tools/debug/scenes.tsv`; the run ends by itself at the scene, `--var STAY=1` goes on; never ask the user to play to a scene)
+- Scenes:   `python -X utf8 tools/debug/check.py [build/sailor_moon_world_en.cue]` (runs `scene_states.py regen` over all scenes and edited saves, and types every line; states and proof shots in `work/states`; default image: `rom/`)
+- Line:     `python -X utf8 tools/debug/viewer.py 202:048d [--script 1] [--rom CUE --evp EVE_M.EVP]` (any dialogue line in the game's own box; ids: `tools/evscript.py text`)
+- Save:     `python -X utf8 tools/debug/save.py make OUT.mcd --stories --stickers` (memory card with any progress; load it with `--sav OUT.mcd --route tools/routes/load.txt`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
@@ -20,7 +23,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Subagents: dispatch the agent types (translator, reviewer, visual-qa, playtester, graphics) shipped by the plugin as `translate-retro-game:<type>` (Claude Code), `.codex/agents/` (Codex) or `.opencode/agents/` (opencode), never general-purpose: their short tool list cuts each agent's start-up context from ~43k to ~9k tokens.
 - The user's decisions, with the options and reasons: `docs/decisions.md`. Read it before asking the user anything; add each new ruling there the same session.
 - Player bug reports: GitHub issues (`gh issue list --label bug`). Copy the attached save into `work/states/`, reproduce in the emulator, fix, commit with `Fixes #N`, and update `docs/status.md`.
-- Boot: logos and notices run to ~frame 3200, then circle advances three notices (circle = yes, cross = no) into the opening movie. Earlier presses did nothing. `tools/routes/boot.txt` does this and ends on the title logo.
+- Boot: logos and notices run to ~frame 3200, then circle advances three notices (circle = yes, cross = no) into the opening movie. Earlier presses did nothing. `tools/routes/boot.txt` does this and ends on the title logo. Cross skips the opening movie.
 - Never pipe `emu.py` through tail/head (the guard blocks it): redirect to a file and read its exit code. Run independent emulator jobs in parallel (`pool.py`, or `&` + `wait` on each PID).
 
 ## Status

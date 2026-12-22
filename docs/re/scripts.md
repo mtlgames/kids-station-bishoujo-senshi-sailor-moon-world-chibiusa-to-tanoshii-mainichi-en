@@ -4,8 +4,8 @@ Verified: `python -X utf8 tools/evscript.py check` decodes all 45 scripts to the
 start, and scripts 0 and 201 end exactly at the sizes of `EVE_000.EVE` (0x980) and `EVE_201.EVE` (0x1E84).
 Interpreter: EXE 0x80016E94; commands: EVENT.BIN, table of 94 handlers at RAM 0x80072E78.
 
-Scripts: 0 main menu, 1 story select, 2 talk, 3 the talk's answers, 4 sticker album, 5 mini-game album, 6 other games
-and the kana chart, 7 goodbye (time is up), 201 button lesson, 202-225 everyday stories, 226-237 Sailor battles.
+Scripts: 0 main menu, 1 story select, 2 talk, 3 kana chart (choice of team, then the chart), 4 sticker album, 5 mini-game
+album, 6 other games (menu for 2, 3, 5 and the dance movie), 7 goodbye (time is up), 201 button lesson, 202-225 everyday stories, 226-237 Sailor battles.
 
 After the last reachable instruction an entry holds stale bytes of an older build: stop at the end `reach()` finds.
 
@@ -45,5 +45,15 @@ Argument layouts are the `ARGS` table and `extra()` in `tools/evscript.py`, read
 | 96 | MINI entry, -1, BGM name, volume, -1 | set up the scene; first command of an event |
 | A3, BF, C9, CA | slot, sub-code, more by sub-code | move and animate sprites |
 | 93, C6 | string, expression | debug print, never shown |
+| 91 | byte, byte | read the pad: 20 circle, 40 cross, 80 square, 10 triangle |
+| A6 | expression | yes/no question; the script then tests variable 0 of bank 14 |
+| CC, B8, CD | expression; -; - | load a script into the spare buffer; still loading?; enter it |
+| B7 | expression | load a MINI entry in advance |
+| D5 | expression | movie: 0-5 = `MK_00`-`MK_05`, 6 = `DC_00` |
+| CB | - | "well done" animation of a mini-game |
+| 9C | expression | save to the memory card |
+| 98 | - | is the play time over? |
+| 9E | byte | back to the title |
 
-Debug strings show the bank names: `f[...]` is bank 14 (`f[100]` = the stage step), `p[...]` a parameter bank.
+Debug strings show the bank names: `f[...]` is bank 14 (`f[100]` = the stage step), `p[...]` a parameter bank. Bank 11
+is saved: its variables are in `debug.md`.

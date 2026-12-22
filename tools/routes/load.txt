@@ -1,0 +1,14 @@
+# Cold boot with a memory card that holds a save (tools/debug/save.py): load it and go to the main menu.
+3400 -
+6 circle
+# "Loading finished, press circle" (~frame 3320 on), then the notice about the saving mark.
+700 -
+6 circle
+500 -
+6 circle
+# Cross skips the opening movie (circle and start don't); circle on the title enters the game.
+500 -
+6 cross
+500 -
+6 circle
+1800 -

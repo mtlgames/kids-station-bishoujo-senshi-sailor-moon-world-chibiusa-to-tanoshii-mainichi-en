@@ -36,8 +36,9 @@ until a rebuilt disc with a grown file boots. The voice file's index `XA_H.XAH` 
 
 - 0x800177F0, 0x100 bytes: the unpacked text of the current line. The script's return stack follows at 0x800178F0, so
   **an unpacked line must stay under 256 bytes** (verified in code: 0x8001771C, 0x80016F90).
-- 0x801E7FF8: the current script. The largest is 0xC000 bytes (event 3). The zeros from 0x801F7FFC suggest a 64 KB
-  buffer (**guess**); jump targets are 16-bit, so 64 KB is the hard limit anyway.
+- 0x801E7FF8: one of two script buffers (`debug.md`). The largest script is 0xC000 bytes (3). The warp and the viewer
+  use offsets up to F000 and more in them without harm, and jump targets are 16-bit: a script may grow to 64 KB
+  (that `CC` loads one that long: **guess** until a grown script runs).
 - 0x80076528-0x800A0000 and 0x800A0007-0x80100000 read as zero during event 201: **guess**, not proven free.
 - EXE zero runs: file 0x27448 (1056 bytes), 0x27DED (4203 bytes), 0x2E945 (1723 bytes, up to the end). **Guess**: they may be live
   tables; fill with a trap and tour before use.
