@@ -58,10 +58,10 @@ local function enter(p, n) phase, since = p, n; L.log("PHASE " .. p .. " frame "
 local function tap(key, gap) if L.route_done() then L.press(key, 6); L.press("-", gap) end end
 
 -- The bytes [from, to) of the mark's instruction: the nth with that opcode, or the nth place that reads the pad
--- (reads closer than 0x40 bytes belong to one place).
+-- (reads closer than 0x40 bytes belong to one place). With m.any, a list of all of them.
 local mark
 local function find_mark(m)
-  local ops, count, last = WALK(ffi.string(mem + M.u32(VM_BASE) % 0x200000, STUB)), 0, -0x40
+  local ops, count, last, all = WALK(ffi.string(mem + M.u32(VM_BASE) % 0x200000, STUB)), 0, -0x40, {}
   for i, op in ipairs(ops) do
     local hit = false
     if m.pads then
@@ -69,11 +69,14 @@ local function find_mark(m)
       if op.pads then last = op.at end
     else hit = op.op == m.op and (m.arg == nil or M.u16(M.u32(VM_BASE) + op.at + 2) == m.arg) end
     if hit then count = count + 1 end
-    if hit and count == (m.nth or 1) then
+    if hit and (m.any or count == (m.nth or 1)) then
       local after = ops[math.min(i + (m.pads and 3 or 1), #ops)]
-      return { from = op.at, to = after.at + 1 }
+      local range = { from = op.at, to = after.at + 1 }
+      if not m.any then return range end
+      all[#all + 1] = range
     end
   end
+  if #all > 0 then return all end
   error(string.format("warp.lua: %s: no such mark in script %s", SCENE, tostring(scene.script)), 0)
 end
 
@@ -99,7 +102,10 @@ local function at_mark()
   if not scene.mark then return true end
   mark = mark or find_mark(scene.mark)
   local pc = M.pc()
-  return pc >= mark.from and pc <= mark.to
+  for _, range in ipairs(scene.mark.any and mark or { mark }) do
+    if pc >= range.from and pc <= range.to then return true end
+  end
+  return false
 end
 
 local function opening(n)
@@ -125,11 +131,15 @@ local function opening(n)
   if not (scene and scene.state == st and (st ~= 0x11 or at_mark())) then tap("circle", 24) end
 end
 
-local function jump(n)
-  local base = M.u32(VM_BASE)
-  for _, v in ipairs(scene.vars or {}) do
+local function set(vars)
+  for _, v in ipairs(vars or {}) do
     for i = v[2], v[4] or v[2] do M.w16(M.var(v[1], i), v[3]) end
   end
+end
+
+local function jump(n)
+  local base = M.u32(VM_BASE)
+  set(scene.vars)
   if scene.eyecatch then  -- stories draw one of entries 171-178 at random: make all eight the wanted one
     local t = M.u32(MINI_TABLE)
     local off, size = M.u32(t + scene.eyecatch * 8), M.u32(t + scene.eyecatch * 8 + 4)
@@ -167,6 +177,7 @@ L.on_frame(function(n)
     end
   end
   if scene and not reached then
+    if phase == "there" then set(scene.hold) end  -- what the script drew at random, until the scene is reached
     if scene.via and phase == "there" then at_via() end
     if at_mark() then reached = n; L.log("REACHED frame " .. n)
     elseif phase == "there" and L.route_done() then

@@ -29,8 +29,20 @@ image per part. A part is named `MINI/209.12` (entry.part).
 Command 96's first argument is the event's MINI entry: event N uses entry N for 201-225, but 226→237, 227→232, 228→235,
 229→236, 230→233, 231→234, 232→227, 233→229, 234→230, 235→231, 236→228, 237→226; 0→0, 1→1, 2→10, 3→75, 4→80, 5→79, 6→19.
 
-Files are looked up by name (`CdSearchFile`, file names in the EXE and overlays), so they may move or grow: **guess**
-until a rebuilt disc with a grown file boots. The voice file's index `XA_H.XAH` holds (offset, size) pairs.
+Entries lie back to back in slot order; an empty slot's offset is 0 or the first entry's. `tools/archive.py` packs all 5
+archives and the 123 nested ones back byte-identical (`tests/test_build.py`).
+
+Files are looked up by name (`CdSearchFile`, file names in the EXE and overlays), so they may move and grow - **verified**:
+`tools/recon/moved.py` builds a disc with every script and every MINI entry a sector longer and all archives, the font
+and the health notice moved to the end of the disc; every scene, save and line of `tools/debug/check.py` passes on it.
+The voice file's index `XA_H.XAH` holds (offset, size) pairs.
+
+## Rebuilding the disc
+
+`mkpsxiso` rebuilds the unpacked disc byte-identical, voice and movie sectors included (`build.py --identity`).
+`tools/disc.py` writes a disc with changed files: one that outgrows its old sectors moves to the filler at the end, every
+other file keeps its sectors (`tests/test_build.py` compares the images sector by sector). Voice and movie files must
+keep their size.
 
 ## Memory
 
@@ -42,4 +54,5 @@ until a rebuilt disc with a grown file boots. The voice file's index `XA_H.XAH` 
 - 0x80076528-0x800A0000 and 0x800A0007-0x80100000 read as zero during event 201: **guess**, not proven free.
 - EXE zero runs: file 0x27448 (1056 bytes), 0x27DED (4203 bytes), 0x2E945 (1723 bytes, up to the end). **Guess**: they may be live
   tables; fill with a trap and tour before use.
-- Disc space: `ZZZ3M.DMY` can shrink by whatever the archives grow.
+- Disc space: `ZZZ3M.DMY` is 13,500 sectors of zeros and shrinks by the size of every file that moves there. Even
+  `MINI.CHM` (9,245 sectors) fits with all the other archives.

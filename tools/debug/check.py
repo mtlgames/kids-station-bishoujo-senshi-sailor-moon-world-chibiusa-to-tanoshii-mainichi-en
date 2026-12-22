@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
+import disc  # noqa: E402
 from skill import SKILL  # noqa: E402
 
 PY = [sys.executable, "-X", "utf8"]
@@ -43,13 +44,19 @@ def main():
     subprocess.run(PY + [str(ROOT / "tools/debug/save.py"), "cases", str(ROOT / "work/saves")], check=True)
     route = (ROOT / "tools/routes/load.txt").read_text(encoding="utf-8").splitlines()
     route = ";".join(line for line in route if line and not line.startswith("#"))
+    scripts = []
+    if a.rom:  # the viewer types that image's own lines
+        evp = ROOT / "work/qa/EVE_M.EVP"
+        evp.parent.mkdir(parents=True, exist_ok=True)
+        evp.write_bytes(disc.read(Path(a.rom).with_suffix(".bin"), "DATA/EVE_M.EVP"))
+        scripts = ["--evp", str(evp)]
     text_jobs = max(1, a.jobs // 4)
     jobs = {
         "scenes": [str(Path(SKILL) / "scripts/scene_states.py"), "regen", str(ROOT / "tools/debug/scenes.tsv"),
                    "--rom", rom, "--warp", str(ROOT / "tools/debug/warp.lua"), "--out", str(ROOT / "work/states"),
                    "--jobs", str(a.jobs - text_jobs), "--sav-cases", str(ROOT / "work/saves/stress_*.mcd"),
                    "--sav-route", route, "--sav-flag", "8003E68A=01"] + ["--resume"] * a.resume,
-        "lines": [str(ROOT / "tools/debug/viewer.py"), "--all", "--no-shots", "--jobs", str(text_jobs), "--rom", rom],
+        "lines": [str(ROOT / "tools/debug/viewer.py"), "--all", "--no-shots", "--jobs", str(text_jobs), "--rom", rom] + scripts,
     }
     (ROOT / "work/qa").mkdir(parents=True, exist_ok=True)
     logs = {name: ROOT / f"work/qa/debug_{name}.log" for name in jobs}

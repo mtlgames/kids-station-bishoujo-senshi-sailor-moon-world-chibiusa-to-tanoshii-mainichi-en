@@ -4,6 +4,8 @@
 --   mark     the place in the script: { op = 0xA6, nth = 2 [, arg = first word after the opcode's 10] } or
 --            { pads = true, nth = 1 } (the nth place that reads the pad). The warp presses `keys` (default circle, `gap`
 --            frames apart) until the script gets there. No mark: reached once the scene's images are loaded.
+--            any = true instead of nth: any of the places will do
+--   hold     like vars, but written every frame until the mark is reached: what the script draws at random
 --   via      { mark = .., press = { keys } }: an earlier place, and the keys to press there (a menu on the way)
 --   after    keys pressed once at the mark, `after_gap` frames apart, to go further (menu pages, submenus)
 --   settle   frames from there to the end of the run: the shot and the state are taken then
@@ -104,15 +106,22 @@ for n = 202, 237 do
     scenes["game_" .. n] = { script = n, vars = event(n, 1), mark = { pads = true, nth = nth } }
   end
 end
+-- The questions come in random order and the draw depends on loading times, so on another build: no scene may count on
+-- one button being right. The keys go round; 220 draws one of three fortunes, each with its own CB; in 235 f[1] is the
+-- colour asked for (0 = orange) and f[2]-f[4] are the doors (2 = the orange one).
+local ROUND = { "triangle", "square", "circle" }
+local function doors(content) return { { 0x14, 1, 0 }, { 0x14, 2, content, 4 } } end
 for _, n in ipairs({ 202, 203, 212, 213, 215, 216, 217, 219, 220, 221, 222, 223, 224, 235 }) do
-  scenes["win_" .. n] = { script = n, vars = event(n, n == 219 and 0 or n == 223 and 0 or 1), mark = { op = 0xCB },
-                          settle = 45 }
+  scenes["win_" .. n] = { script = n, vars = event(n, n == 219 and 0 or n == 223 and 0 or 1),
+                          mark = { op = 0xCB, any = true }, settle = 45, keys = ROUND,
+                          hold = n == 235 and doors(2) or nil }
 end
--- Yes/no questions inside events. 235 and 236 ask "try again?" after a lost game: slow presses miss the doors of
--- 235, square is the wrong button in 236. 207 asks at once when it is only a mini-game.
+-- Yes/no questions inside events. 232 and 234-237 ask "try again?" after a lost game: square is the wrong button in
+-- 236, 235 has no right door here, and in 232 and 234 the choice (bank 12 [CE]) is one that is never right. 207 asks at once when it is only a mini-game.
 for _, n in ipairs({ 204, 207, 232, 233, 234, 235, 236, 237 }) do
   scenes["ask_" .. n] = { script = n, vars = event(n, n == 207 and 1 or 0), mark = { op = 0xA6 }, settle = 45,
-                          keys = { n == 236 and "square" or "circle" }, gap = n == 235 and 200 or 20 }
+                          keys = n == 236 and { "square" } or ROUND,
+                          hold = n == 235 and doors(0) or (n == 232 or n == 234) and { { 0x12, 0xCE, 8 } } or nil }
 end
 -- Movies inside events: MK_00-MK_05, and the dance (DC_00)
 for movie, n in pairs({ [0] = 234, [1] = 229, [2] = 227, [3] = 226, [4] = 230, [5] = 228 }) do

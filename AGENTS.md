@@ -3,7 +3,7 @@
 Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: `~/.claude/plugins/marketplaces/retro-translation/skills/translate-retro-game/SKILL.md`; `python tools/skill.py` prints its directory). Read it before ROM, text or QA work. Once after cloning: `git config core.hooksPath tools/hooks`.
 
 ## Commands (run from repo root)
-- Build:    `python -X utf8 build.py`        -> build/sailor_moon_world_en.cue (checks the dump against `rom.sha1` first; build.py arrives in phase 3)
+- Build:    `python -X utf8 build.py`        -> build/sailor_moon_world_en.cue (checks the dump against `rom.sha1` first; `--identity` proves the unedited rebuild equals the dump)
 - Check:    `python -X utf8 tools/check.py`  (ROM hash, tests, lint, run in parallel; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailor_moon_world_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (before the first build: the same on the `.cue` in `rom/`)
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/sailor_moon_world_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 16000 --sheet` (names: `tools/debug/scenes.tsv`; the run ends by itself at the scene, `--var STAY=1` goes on; never ask the user to play to a scene)
@@ -15,7 +15,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Paths
 - Original disc: the one `.cue` + `.bin` in `rom/` (single MODE2/2352 track; gitignored; SHA-1s in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own PCSX-Redux QA fork in `tools/pcsx/` (release `qa-2`, `https://github.com/mtlgames/pcsx-redux/releases/download/qa-2/pcsx-redux-qa-70bd9f85-win64.zip`; gitignored), BIOS `tools/bios/scph5500.bin`. Disc tools: `tools/mkpsxiso/` (v2.30), `tools/armips/` (v0.11.0), `tools/xdelta3/` (v3.1.0). All come from the skill's `fetch_emu.py`; each has a `SOURCE.txt`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Unpacked disc: `work/disc/tree` (`python -X utf8 tools/unpack.py`). Event scripts: `tools/evscript.py`; DVE images: `tools/dve.py`; graphics-text rows: `docs/re/graphics.tsv`; recon helpers: `tools/recon/`.
+- Unpacked disc: `work/disc/tree` (`python -X utf8 tools/unpack.py`; never edit it: changed files go through `changes()` in `build.py`). Archives: `tools/archive.py`; disc writer: `tools/disc.py`. Event scripts: `tools/evscript.py`; DVE images: `tools/dve.py`; graphics-text rows: `docs/re/graphics.tsv`; recon helpers: `tools/recon/`.
 - Text: `script/` (TSV). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
