@@ -80,8 +80,8 @@ for n, (d, pre, gold, post) in WORDS.items():
             add(name, "-", box(small, piece, origin + small.getlength(before) / 6 + extra, 16), SIZE, "wordgame_word",
                 piece)
 
-# the two buttons: catch her, or let her go
-for n, style, text in ((73, "wordgame_red", "No escape!"), (74, "wordgame_blue", "Let go")):
+# the two buttons: catch her, or let her go (names from glossary.md; `gfx.py check` compares them)
+for n, style, text in ((73, "wordgame_red", "Don't Let Go"), (74, "wordgame_blue", "Let Go")):
     add(f"229.{n}", "empty:42,0,118,25;flat:42,25,112,4", "43,1,112,30", 22, style, text)
 
 with open("gfx/wordgame.tsv", "w", encoding="utf-8", newline="\n") as f:

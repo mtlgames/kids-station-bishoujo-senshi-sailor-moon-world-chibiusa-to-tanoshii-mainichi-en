@@ -42,6 +42,19 @@ def test_split_skips_repeats_and_merge_fills_them(repo):
     assert batches.index()["201:0004"]["en"] == "Yes."  # it read as the first did, so it follows
 
 
+def test_reviewers_read_the_shipped_text(repo):
+    """pairs shows script/'s English, not the translator's first output; that fills in only before the merge."""
+    out(GOOD)
+    batches.pairs(["b001"], repo / "p.txt")
+    assert "doing great" in (repo / "p.txt").read_text(encoding="utf-8")
+    batches.main(["merge", "b001"])
+    (repo / "fix.tsv").write_text("201:0001\tChibiusa is fine.\n", encoding="utf-8")
+    assert batches.main(["fix", "fix.tsv"]) == 0
+    batches.pairs(["b001"], repo / "p.txt")
+    text = (repo / "p.txt").read_text(encoding="utf-8")
+    assert "Chibiusa is fine." in text and "doing great" not in text
+
+
 @pytest.mark.parametrize("line, en, problem", [
     ("201:0001", "Rini is great.", "glossary"),
     ("201:0001", "Chibiusa\\nis\\ngreat.", "3 lines"),

@@ -79,7 +79,7 @@ for n, text in ((13, "Tulip"), (14, "Sunflower"), (15, "Carnation"), (16, "Dande
     add(f"203.{n}", ";".join(pastes(f"MINI/203.{n}", (5, 13, 62, 38), want, pics)), "5,22,62,22", 15, "story_card", text)
 
 want, pics, _, _ = clean_plate(BIG)
-for n, text in ((9, "Say you\\nneed the\\ntoilet"), (10, "Don't\\nmention\\nit")):
+for n, text in ((9, "Say you\\nneed to use\\nthe toilet"), (10, "Don't say\\nanything")):
     add(f"206.{n}", ";".join(pastes(f"MINI/206.{n}", (7, 7, 82, 78), want, pics)), "7,8,82,76", 19, "story_manners", text)
 for n, text in enumerate(("Good\\nmorning", "Hello", "Good\\nevening", "Thank\\nyou", "I'm\\nsorry"), 17):
     add(f"232.{n}", ";".join(pastes(f"MINI/232.{n}", (6, 22, 84, 42), want, pics)), "7,18,82,50", 21,

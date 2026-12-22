@@ -20,6 +20,11 @@ the screens can now be reached with the warp (`debug.md`); phase 8 checks each r
 | `DC_00` | 172 s | stage show: event title, song title, **karaoke captions** in a red bar through the song | song |
 | `MK_00`-`MK_05` | 12-14 s each | none | transformation calls |
 
+Every movie has rows in `gfx/movies/captions.tsv`: frames, place, Japanese and English of each caption and voice line, or
+why it is kept. `python -X utf8 tools/movies.py check` proves none is missing; phase 7 draws them (D10). The frame numbers
+come from `tools/recon/movie_frames.py` (karaoke) and from subtracting `OP_00` from `OP_01` (cast: the same footage without
+captions). The calls in `MK_02`-`MK_05` were heard by taking away the music the four movies share.
+
 `OP_00` plays at boot, then `OP_01` and `OP_00` in turns while nobody leaves the title. `DC_00` is the おまけ of the
 other-games menu, second page. Scenes for all of them: `opening_movie_1`, `opening_movie_2`, `dance_movie`, `transform_0`-`5`.
 

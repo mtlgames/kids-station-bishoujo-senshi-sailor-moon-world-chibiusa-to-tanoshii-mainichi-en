@@ -54,6 +54,16 @@ def test_text_is_drawn_inside_its_box():
     assert not changed.any()
 
 
+def test_drawn_buttons_carry_the_glossary_names():
+    names = gfx.binding("# G\n## Stories (menu cards)\n- おかいもの Shopping; おまけ Bonus (spoken: Extra).\n"
+                        "## Buttons drawn as pictures (x)\n- にがさない Don't Let Go; にがす Let Go; NEW.\n- 花: ひまわり Sunflower.\n")
+    assert names == {"おかいもの": "Shopping", "おまけ": "Bonus", "にがさない": "Don't Let Go", "にがす": "Let Go",
+                     "ひまわり": "Sunflower"}
+    rows = [{"id": "A", "jp": "にがさない"}, {"id": "B", "jp": "おか いもの"}, {"id": "C", "jp": "ほか"}]
+    drawn = {"A": [row("1,1,9,9", "No escape!")], "B": [row("1,1,9,9", "Shop\\nping")], "C": [row("1,1,9,9", "Else")]}
+    assert [p.split(":")[0] for p in gfx.misnamed(rows, drawn, names)] == ["A"]
+
+
 def test_text_too_long_is_refused():
     with pytest.raises(gfx.Bad):
         gfx.put(plate(), row("5,5,30,20", "A much longer label"))

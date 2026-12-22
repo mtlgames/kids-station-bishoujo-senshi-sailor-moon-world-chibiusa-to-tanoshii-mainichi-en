@@ -33,9 +33,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
     every English line's pixels. Captions over the movies at run time are proven (`docs/re/disc.md`, decision D10), not
     built yet.
   - Phase 6: all 3,204 lines in English (`script/`, `glossary.md`, `docs/style-reference.md`) and every row of the graphics
-    survey redrawn from the tables in `gfx/` or kept on purpose (`gfx/keep.tsv`, D13), proven by
-    `python -X utf8 tools/translated.py`. Every batch and every story chapter was read by the review agent
-    (`tools/review.py`; reports in `work/qa/review`, `work/qa/story`) and all findings are fixed. Change a line with
+    survey redrawn from the tables in `gfx/` or kept on purpose (`gfx/keep.tsv`, D13), and the captions and voices of all
+    10 movies in English or kept (`gfx/movies/captions.tsv`, D14), proven by `python -X utf8 tools/translated.py`. Every
+    batch, every story chapter and the captions were read by the review agent on the text as it ships
+    (`tools/review.py`; reports in `work/qa/review`, `work/qa/story`); findings are fixed, waived Minors are in
+    `docs/polish.md`. After any text change the check fails until `tools/translated.py stale` is empty again: run
+    `tools/review.py batch` and `story` (only what changed is read again), then each with `verdicts`. Change a line with
     `python -X utf8 tools/batches.py fix FILE` (id, tab, English; it also changes the line's repeats), a picture in its
     table, then `python -X utf8 tools/gfx.py sheet OUT.png NAME`.
 - **Next:** Phase 7:
@@ -43,14 +46,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
      A picture may be larger than the original's bytes: archives can grow, but check the game's load buffers.
   2. `tools/wordtiles.py`: the tile order of the riddles in event 221 (offsets and values in `docs/wordgames.md`). Until then
      the tiles there spell nonsense.
-  3. Captions of the movies, not translated yet: the karaoke in `DC_00.STR` and the cast in `OP_01.STR` (D10): 1-bit text
-     drawn into the strips by frame number; room for code and text still to be found.
+  3. Captions of the movies, written and reviewed in `gfx/movies/captions.tsv` (D10, D14), to be drawn: 1-bit text put into
+     the strips by frame number; room for code and text still to be found. The cast captions need the Japanese below them
+     covered or the frame's own background (OP_00 has the same footage without captions).
   4. The one-command check: `romdiff`-style proof that only the intended files changed, and `tools/check.py` green.
 - **To look at in the emulator (phase 8):** the shiritori plates (MINI/229: the gold last sound is laid over the word at the
-  game's own offset); CON-GRA-TUL-ATI-ONS (K_PAK/11-15) as they fly in; the split sticker lines of script 004.
+  game's own offset); CON-GRA-TUL-ATI-ONS (K_PAK/11-15) as they fly in; the split sticker lines of script
+  004; the call in `MK_01` (Moon Cosmic Power: loud music, heard only by a speech model); who speaks `004:1cf6` (voice `7b:b`; the English fits either speaker).
 - **Open bugs:** none.
 - **Waiting on the user:** (not blocking)
   - Check that the PCSX-Redux window in `tools/pcsx/` takes your keyboard; unattended runs only prove headless input.
   - Captions in the movies (karaoke in `DC_00.STR`, cast in `OP_01.STR`) will be drawn at run time, without re-encoded
     footage in the patch (D10). Say so if you want them left alone.
+  - The karaoke captions say what each part of the song is about, in our own words, instead of translating the lyrics of a
+    commercial song (D14). The other choice is to leave the Japanese karaoke as it is.
   - README placeholders stay until phase 9.

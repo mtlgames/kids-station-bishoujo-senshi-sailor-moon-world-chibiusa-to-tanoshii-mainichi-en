@@ -29,6 +29,7 @@ import argparse
 import csv
 import hashlib
 import math
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -86,6 +87,29 @@ def specs(groups=()):
 
 def kept():
     return {r["id"]: r["reason"] for r in table(GFX / "keep.tsv")}
+
+
+def binding(text):
+    """Japanese -> English of the drawn cards and buttons, from those two sections of glossary.md."""
+    parts = [s for s in text.split("\n## ") if s.startswith(("Stories (", "Buttons drawn as pictures"))]
+    if len(parts) != 2:
+        raise Bad("glossary.md: the sections 'Stories (' and 'Buttons drawn as pictures' are not both there")
+    body = re.sub(r"\([^)]*\)", "", " ".join(line for s in parts for line in s.split("\n")[1:]))
+    pairs = re.findall(r"([ぁ-ヿ０-９～一-鿿]+)\s+([A-Za-z][^;,.]*)", body)
+    return {jp: " ".join(en.split()) for jp, en in pairs}
+
+
+def misnamed(rows, every, names):
+    """Problems: a picture whose whole Japanese is a glossary name and whose English is another one. Line breaks, and
+    words split over steps or letters set below each other, don't count; capitals do."""
+    bad = []
+    for r in rows:
+        want = names.get(re.sub(r"\s", "", r["jp"]))
+        if want and r["id"] in every:
+            text = "".join(s["text"] for s in every[r["id"]] if s["text"] != "-")
+            if text.replace("\\n", "").replace(" ", "") not in (want.replace(" ", ""), want.replace(" ", "").upper()):
+                bad.append(f"{r['id']}: drawn as {text!r}, glossary.md has {want!r} for {r['jp']}")
+    return bad
 
 
 def colour(text):
@@ -391,9 +415,10 @@ def check():
             bad.append(f"{n} ({r['group']}): neither in gfx/*.tsv nor in gfx/keep.tsv: {r['jp']}")
     bad += [f"{n}: in gfx/keep.tsv and drawn too" for n in keep if n in every]
     bad += [f"{n}: not in docs/re/graphics.tsv (add it through tools/recon/survey_rows.txt)" for n in every if n not in ids]
+    bad += misnamed(rows, every, binding((ROOT / "glossary.md").read_text(encoding="utf-8")))
     for name, steps in every.items():
         try:
-            new, old = dve.decode(encoded(name, steps)), images.load(name)
+            new, old =dve.decode(encoded(name, steps)), images.load(name)
             if new[2] == old[2]:
                 bad.append(f"{name}: the English picture is the original")
             if new[:2] != old[:2]:

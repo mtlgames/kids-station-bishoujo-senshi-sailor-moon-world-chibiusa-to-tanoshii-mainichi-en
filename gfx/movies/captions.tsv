@@ -1,0 +1,25 @@
+movie	first	last	kind	who	box	jp	en	note
+KIDS_PS	1	325	kept	-	0,0,320,240	キッズ・ステーション	-	company logo: its Latin half already reads KIDS STATION, the kana under it repeats the name; the jingle has no words to translate
+OP_00	1	1530	kept	-	0,0,320,240	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	game logo, no official English version (D5, D13); the opening song is not subtitled (D14)
+OP_01	41	83	lettering	-	74,92,218,53	うさぎ・セーラームーン\n三石琴乃	Usagi / Sailor Moon\nKotono Mitsuishi	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	111	153	lettering	-	74,92,218,53	ちびうさ・ちびムーン\n荒木香恵	Chibiusa / Chibi Moon\nKae Araki	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	628	670	lettering	-	74,158,218,53	レイ・セーラーマーズ\n富沢美智恵	Rei / Sailor Mars\nMichie Tomizawa	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	675	716	lettering	-	74,158,218,53	あみ・セーラーマーキュリー\n久川綾	Ami / Sailor Mercury\nAya Hisakawa	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	723	765	lettering	-	74,158,218,53	まこと・セーラージュピター\n篠原恵美	Makoto / Sailor Jupiter\nEmi Shinohara	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	773	815	lettering	-	74,158,218,53	みなこ・セーラーヴィーナス\n深見梨加	Minako / Sailor Venus\nRika Fukami	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	1059	1101	lettering	-	74,92,218,53	ルナ\n潘恵子	Luna\nKeiko Han	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	1220	1262	lettering	-	74,92,218,53	まもる・タキシードかめん\n古谷徹	Mamoru / Tuxedo Mask\nToru Furuya	cast: role and voice actor, white with a dark edge, furigana over the actor, ends at x 290; the box is where the Japanese stands
+OP_01	330	420	kept	-	0,0,320,240	美少女戦士セーラームーンワールド ちびうさとたのしいまいにち	-	the same logo as in OP_00
+DC_00	28	96	lettering	-	85,22,230,22	2001年6月ファン感謝イベントより	From the June 2001 Fan Appreciation Event	top right, white on the dark hall
+DC_00	28	170	lettering	-	110,182,205,34	テレビアニメ主題歌\n♪ムーンライト伝説	TV anime theme song\n♪ Moonlight Densetsu	bottom right, second line on an orange stripe
+DC_00	263	669	lettering	-	10,192,300,36	[歌詞 1番 (8 captions)]	♪ A shy girl lies awake, missing\nthe one she loves.	karaoke in a plain red bar (rows 188-231): what this part of the song is about, not its words (D14)
+DC_00	670	1091	lettering	-	10,192,300,36	[歌詞 サビ (4 captions)]	♪ She is sure the moon will always\nbring the two of them together.	karaoke in a plain red bar (rows 188-231): what this part of the song is about, not its words (D14)
+DC_00	1180	1384	lettering	-	10,192,300,36	[歌詞 2番 (4 captions)]	♪ She wishes for a happy ending\nwith him.	karaoke in a plain red bar (rows 188-231): what this part of the song is about, not its words (D14)
+DC_00	1385	1802	lettering	-	10,192,300,36	[歌詞 サビ (4 captions)]	♪ She treasures the day they met,\nand knows she would find him again.	karaoke in a plain red bar (rows 188-231): what this part of the song is about, not its words (D14)
+DC_00	2013	2545	lettering	-	10,192,300,36	[歌詞 サビ (5 captions)]	♪ She believes in the miracle\nof their love.	karaoke in a plain red bar (rows 188-231): what this part of the song is about, not its words (D14)
+MK_00	11	84	voice	Chibi Moon	10,200,300,34	ムーン・プリズム・パワー\nメイク・アップ！	Moon Prism Power,\nMake Up!	transformation call; Make Up from about frame 50
+MK_01	28	100	voice	Sailor Moon	10,200,300,34	ムーン・コズミック・パワー\nメイク・アップ！	Moon Cosmic Power,\nMake Up!	transformation call; Make Up from about frame 70. Loud music: the words are the best match of a speech model and fit the Cosmic Heart Compact on screen, so listen once in phase 8
+MK_02	34	96	voice	Sailor Mercury	10,200,300,34	マーキュリー・スター・パワー\nメイク・アップ！	Mercury Star Power,\nMake Up!	transformation call; power name from frame 34, Make Up from about 65
+MK_03	34	96	voice	Sailor Mars	10,200,300,34	マーズ・スター・パワー\nメイク・アップ！	Mars Star Power,\nMake Up!	transformation call; power name from frame 34, Make Up from about 65
+MK_04	34	96	voice	Sailor Jupiter	10,200,300,34	ジュピター・スター・パワー\nメイク・アップ！	Jupiter Star Power,\nMake Up!	transformation call; power name from frame 34, Make Up from about 65
+MK_05	34	96	voice	Sailor Venus	10,200,300,34	ヴィーナス・スター・パワー\nメイク・アップ！	Venus Star Power,\nMake Up!	transformation call; power name from frame 34, Make Up from about 65

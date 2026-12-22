@@ -275,7 +275,9 @@ def glossary():
 def problems(entry, en, terms):
     """Every rule, on one line of English."""
     jp = entry["jp"]
-    if entry["id"] == "exe:save_title":  # 23 letters: no room for every name in it
+    # save title: 23 letters, no room for every name in it. 202:0ce9: the "blue" of a traffic light, left out of the
+    # lesson on blue because the English calls that light green (glossary.md)
+    if entry["id"] in ("exe:save_title", "202:0ce9"):
         terms = []
     if not en.strip():
         return ["empty English"] if TOKEN.sub("", jp).strip(BLANK) else []  # blank padding stays blank
@@ -510,7 +512,8 @@ def reviewed(name):
 
 
 def pairs(names, out, lang2=None):
-    """Reviewer pairs file: `>> id | JP` / EN for each batch entry, neighbours within 2 lines as context."""
+    """Reviewer pairs file: `>> id | JP` / EN for each batch entry, neighbours within 2 lines as context. The English is
+    script/'s; the batch output fills in only for lines not merged yet."""
     want, new = set(), {}
     for b in names:
         want |= {r[0] for r in read_tsv(TL / f"{b}.tsv")}
@@ -527,14 +530,14 @@ def pairs(names, out, lang2=None):
                 text.append("   ...")
             e, k = entries[n], keys[n]
             text.append(f"{'>>' if k in want else '  '} {k} | {e['jp']}")
-            text.append(f"   {new.get(k, e.get('en', ''))}")
+            text.append(f"   {e.get('en') or new.get(k, '')}")
             if lang2:
                 text.append(f"   [{lang2}] {e.get(lang2, '')}")
     text.append(f"## END - {len(want)} entries")  # reviewers stop after one Read pass; this tells them they did
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
     # the English each reviewed line had, so `fix --since` won't put a fix over a line edited after the review
-    shown = {k: new.get(k, entries_by_key.get(k, "")) for k in want}
+    shown = {k: entries_by_key.get(k) or new.get(k, "") for k in want}
     (out.parent / f"{out.name}.hashes").write_text("".join(f"{k}\t{digest(v)}\n" for k, v in sorted(shown.items())),
                                                    encoding="utf-8", newline="\n")
     print(f"{len(want)} entries to {out}")
