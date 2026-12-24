@@ -56,8 +56,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
     chats with all eight characters and all 32 sticker talks; every report is fixed or ruled in `docs/bugs.md`. Proven by
     `python -X utf8 tools/release.py --version 1.0 --force`: build, tests, smoke, no Japanese left, the phase 8 gate, patch
     made, applied again and compared, audited for original data, zipped with `docs/patch/README.md`.
-- **Next:** nothing is open. Publishing (repo public, GitHub release with the zip) is the user's step. Player reports: GitHub
-  issues, see AGENTS.md. Any new disc needs phase 8 again (about an hour):
+- **Published:** v1.0 on 2026-12-24 (public repo, GitHub release), after a short play session by the user with no reports.
+- **Next:** nothing is open. Player reports: GitHub issues, see AGENTS.md. `build/`, `work/` and the emulator are deleted
+  after publishing (`tools/clean.py`): rebuild and fetch them first (AGENTS.md, Commands and Paths). Any new disc needs phase 8 again (about an hour):
   `sh tools/routes/everything.sh 5` (300 MB an emulator, fewer if memory is short; it skips finished runs),
   `tools/tour.py pictures --missing`, `tools/qa.py sheets`, the review command it prints, the gate. So collect fixes before
   building. The patch (`xdelta3 -9 -B` with the
@@ -65,7 +66,6 @@ Updated at the end of every session. Keep it to what the next session needs; his
   would end up in the patch.
 - **Open bugs:** none.
 - **Waiting on the user:** (not blocking)
-  - Publishing: the GitHub release with `release/Sailor_Moon_World_EN_v1.0.zip`, and the repo's visibility.
   - The "go" traffic lights are tinted green to match the English (D16); the original draws them sky blue. Delete the rows
     of `gfx/tints/tints.tsv` if you want the original colour.
   - Not tested on a real console.
